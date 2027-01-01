@@ -32,6 +32,9 @@ anything is sent.
 The conversation is kept on your computer only while Settings ▸ AI ▸ **Keep a log of what was sent** is on ([the
 request log](hub-review.md#the-request-log)); with it off, nothing of it is written to disk.
 
+While an answer is on its way, **Stop** is in the place of **Ask**. It ends the answer and puts your question back in the box, so
+you can ask it another way.
+
 ## Answers
 
 ![An answer with sources](images/hub-ask.png "Answers cite their sources; with nothing to cite, Ask says so")

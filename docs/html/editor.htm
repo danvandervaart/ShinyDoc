@@ -6,7 +6,7 @@
 <title>Editor: light bulb, diagnostics and the comment trigger - ShinyDoc</title>
 <meta name="Help.Id" content="editor">
 <meta name="description" content="The code editor is where you document most of the time. ShinyDoc adds three things to it: its actions in Visual Studio's light bulb, documentation and spelling findings underlined in the code, and a comment written for you when you type /// (or ''' in Visual Basic).">
-<meta name="generator" content="ShinyDoc 0.1.26">
+<meta name="generator" content="ShinyDoc 0.1.27">
 <link rel="icon" href="../icons/favicon.ico">
 <link rel="stylesheet" href="../css/shinydoc.css">
 <link rel="stylesheet" href="../css/site.css">
@@ -74,7 +74,7 @@
 <p>The actions outside the AI group write from your templates and work with AI switched off. They are the same commands as in the code window's <strong>Shiny Doc</strong> submenu, which also has Document File, the file header, and moving a comment back from the external file. While AI is on, <strong>Document with AI...</strong> takes the place of <strong>Document This</strong>: a small popup with <strong>Use AI</strong> ticked and a tick for an example (<a href="howto-document.htm#with-ai">how</a>).</p>
 <p><strong>The preview</strong> of a template action shows the lines that go (<code>-</code>) and the lines that come (<code>+</code>). The preview of an AI action says what it will do: apply directly, open in Review, or change nothing.</p>
 <blockquote>
-<p><strong>Note:</strong> <strong>Sync comment with signature</strong> keeps your text for every parameter that is still there. A renamed parameter counts as a new one: its old text goes, and the template writes a new one. The fix in <a href="hub-health.htm">Health</a> carries the text over and lets you review it first.</p>
+<p><strong>Note:</strong> <strong>Sync comment with signature</strong> keeps your text for every parameter that is still there, also for one you renamed. When you also added or removed a parameter, the new name gets new text. The fix in <a href="hub-health.htm">Health</a> carries the text over and lets you review it first.</p>
 </blockquote>
 <p><strong>What happens when you pick an AI action:</strong></p>
 <ul>

@@ -58,7 +58,7 @@ A line under a setting tells you when its value comes from somewhere else:
 |---|---|
 | **Writing** | The comment trigger, ghost text, what Document This writes for inherited members, and which members a whole type or file includes |
 | **AI** | The **AI engine**, its **Model** ([more](welcome.md#the-model)), your **Account** (**Sign in...** or **Reauthorize...**, [more](welcome.md#sign-in)), **What is sent with a request**, **Files never sent**, **Hide passwords and keys before sending**, **Ask me before the first request from a solution** (with your answers for this solution and **Forget**, [more](notifications.md#the-consent-question)), and **Keep a log of what was sent** ([more](howto-request-log.md)). The engine **None (AI is off)** turns AI off |
-| **Team and files** | The team file (the solution's `.shinydoc\` folder), exporting and importing a [settings bundle](import-and-share.md), and the messages you chose not to see again |
+| **Team and files** | The team file (the solution's `.shinydoc\` folder), this solution's own rules for AI ([more](howto-share-settings.md#the-solutions-ai-policy)), exporting and importing a [settings bundle](import-and-share.md), and the messages you chose not to see again |
 | **About** | Version, licence, third-party notices, the privacy statement |
 
 A few rarely needed settings are not on the screen. Values already saved for them keep working.

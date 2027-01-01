@@ -6,7 +6,7 @@
 <title>Fix comments that went stale after a rename - ShinyDoc</title>
 <meta name="Help.Id" content="howto-stale-comments">
 <meta name="description" content="You renamed a parameter, added one, or changed what a method returns, and the comment still describes the old signature. ShinyDoc calls such a comment outdated, marks it in the editor and lists it in Health. There are three ways to fix it; the first keeps the text you wrote.">
-<meta name="generator" content="ShinyDoc 0.1.26">
+<meta name="generator" content="ShinyDoc 0.1.27">
 <link rel="icon" href="../icons/favicon.ico">
 <link rel="stylesheet" href="../css/shinydoc.css">
 <link rel="stylesheet" href="../css/site.css">
@@ -79,7 +79,7 @@
 <li>Choose <strong>Sync comment with signature</strong>. The preview shows the lines that go (<code>-</code>) and come (<code>+</code>).</li>
 </ol>
 <blockquote>
-<p><strong>Note:</strong> Sync treats a renamed parameter as a new one: the old parameter's text goes and the template writes new text. When you want to keep the text, use Health's fix above, or press <strong>Ctrl+Z</strong> after Sync.</p>
+<p><strong>Note:</strong> Sync keeps the text of a parameter you renamed. When you also added or removed one, it cannot tell which is which and writes new text for the new name. To keep your text then, use Health's fix above, or press <strong>Ctrl+Z</strong> after Sync.</p>
 </blockquote>
 <h2 id="let-ai-rewrite-what-no-longer-fits">Let AI rewrite what no longer fits</h2>
 <p>With an AI engine chosen:</p>

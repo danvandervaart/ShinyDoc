@@ -60,6 +60,8 @@ What you change on any tab, and the site's title and look in Solution Settings, 
 - **Build** saves your changes first, so the site is always what you see.
 - **Each site** keeps its own unsaved changes when you switch to another one.
 - **Solution Settings** shows the same unsaved changes, and its **Save** saves them too.
+- **Closing the editor:** Visual Studio asks what to do with unsaved changes. VS Code cannot ask when its whole window closes: your
+  changes are there again the next time, still not saved.
 - **Closing the window** loses nothing: your changes are still there when you open it again.
 - **Closing the solution or Visual Studio** asks *Save the changes to the help site?* first: **Save**, **Don't save** or
   **Cancel**.

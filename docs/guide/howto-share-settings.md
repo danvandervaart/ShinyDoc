@@ -72,7 +72,8 @@ patterns but not remove the team's, with a lock or without.
 ## The solution's AI policy
 
 `.shinydoc\shinydoc.json` limits what AI may do in this solution, whatever anyone's settings say. ShinyDoc always applies
-the stricter of the two:
+the stricter of the two. **Settings ▸ Team and files ▸ This solution's own rules for AI** shows what it says, and **Open**
+opens the file:
 
 ```json
 {

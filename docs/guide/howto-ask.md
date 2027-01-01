@@ -36,6 +36,7 @@ ask again**.
 ## Good to know
 
 - Ask never edits anything.
+- **Stop** ends an answer that takes too long. Your question goes back in the box.
 - **New chat** starts over; the bin clears the conversation and keeps the scope you chose.
 - Your questions and answers are kept on your computer only while **Settings ▸ AI ▸ Keep a log of what was sent** is
   on ([the request log](howto-request-log.md)).

@@ -6,7 +6,7 @@
 <title>Troubleshooting and FAQ - ShinyDoc</title>
 <meta name="Help.Id" content="troubleshooting">
 <meta name="description" content="What to do when something does not work as expected, and answers to common questions. When ShinyDoc reports an error, its InfoBar has Copy details and Open log, and the details also go to the ShinyDoc pane of Visual Studio's Output window.">
-<meta name="generator" content="ShinyDoc 0.1.26">
+<meta name="generator" content="ShinyDoc 0.1.27">
 <link rel="icon" href="../icons/favicon.ico">
 <link rel="stylesheet" href="../css/shinydoc.css">
 <link rel="stylesheet" href="../css/site.css">
@@ -63,7 +63,7 @@
 <p><strong>Document This leaves an element unchanged and says its template is switched off.</strong> Turn the kind on in <strong>Solution Settings ▸ Templates</strong>. The file header and namespaces are off by default.</p>
 <p><strong>An existing comment is not updated and a warning suggests Re-Document This.</strong> The comment is not well-formed XML. <strong>Shiny Doc ▸ Comments ▸ Re-Document This</strong> or <strong>Document with AI...</strong> replaces it; <a href="hub-health.htm">Health</a> lists every one.</p>
 <p><strong>A whole run went wrong.</strong> One <strong>Ctrl+Z</strong> undoes a whole Document Project or Document Changed Files run. Changes applied from Review are in <strong>Review ▸ History</strong>, with <strong>Revert</strong>.</p>
-<p><strong>Sync comment with signature lost my text for a renamed parameter.</strong> Sync treats a renamed parameter as a new one. Press <strong>Ctrl+Z</strong>, then use Health's fix, which keeps the text (<a href="howto-stale-comments.htm">how</a>).</p>
+<p><strong>Sync comment with signature wrote a new text for a renamed parameter.</strong> It keeps your text when only names changed. When you also added or removed a parameter, it cannot tell which is which: press <strong>Ctrl+Z</strong>, then use Health's fix (<a href="howto-stale-comments.htm">how</a>).</p>
 <p><strong>I want ShinyDoc to stay quiet in one solution.</strong> Turn on <strong>Settings ▸ Writing ▸ Pause for this solution</strong>: no findings in the editor, no <code>///</code> trigger and no ghost text there until you turn it off.</p>
 <h2 id="ai">AI</h2>
 <p><strong>ShinyDoc says Claude is not installed.</strong> Choose <strong>Get Claude Code</strong> in <strong>Extensions ▸ Shiny Doc ▸ Set Up AI...</strong>: it opens the official install page. Come back when it is installed, and choose <strong>Sign in</strong>.</p>

@@ -48,13 +48,13 @@ An API reference says what each part does. A page of your own says where to begi
    is for, and approve the outline.
 3. Write a few lines, with an example:
 
-   ````markdown
+   ~~~markdown
    Ask for a rate, then book the parcel.
 
    ```csharp
    var rate = new RateCalculator().CalculateRate(2.5m, isExpress: true);
    ```
-   ````
+   ~~~
 
 4. Tick **Published**, and move the page to the top with **Alt+Up**.
 5. Choose **Build** again, then **Open site**.

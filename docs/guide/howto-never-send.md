@@ -38,7 +38,7 @@ Ask sends documentation only, unless you choose **Include code** for a session.
 
 A solution's `.shinydoc\shinydoc.json` can limit all of this for everyone, including which engines are allowed
 ([the solution's AI policy](howto-share-settings.md#the-solutions-ai-policy)). ShinyDoc always applies the stricter
-value.
+value. **Settings ▸ Team and files ▸ This solution's own rules for AI** says what the file allows.
 
 ## Good to know
 

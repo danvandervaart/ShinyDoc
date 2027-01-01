@@ -29,9 +29,9 @@ ticked and a tick for an example ([how](howto-document.md#with-ai)).
 **The preview** of a template action shows the lines that go (`-`) and the lines that come (`+`). The preview of an AI
 action says what it will do: apply directly, open in Review, or change nothing.
 
-> **Note:** **Sync comment with signature** keeps your text for every parameter that is still there. A renamed parameter
-> counts as a new one: its old text goes, and the template writes a new one. The fix in [Health](hub-health.md) carries the
-> text over and lets you review it first.
+> **Note:** **Sync comment with signature** keeps your text for every parameter that is still there, also for one you
+> renamed. When you also added or removed a parameter, the new name gets new text. The fix in [Health](hub-health.md)
+> carries the text over and lets you review it first.
 
 **What happens when you pick an AI action:**
 

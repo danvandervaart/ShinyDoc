@@ -34,8 +34,8 @@ so it is deleted and written again: in Health with **Write 1 again with Claude**
    **Ctrl+.**.
 2. Choose **Sync comment with signature**. The preview shows the lines that go (`-`) and come (`+`).
 
-> **Note:** Sync treats a renamed parameter as a new one: the old parameter's text goes and the template writes new
-> text. When you want to keep the text, use Health's fix above, or press **Ctrl+Z** after Sync.
+> **Note:** Sync keeps the text of a parameter you renamed. When you also added or removed one, it cannot tell which is which
+> and writes new text for the new name. To keep your text then, use Health's fix above, or press **Ctrl+Z** after Sync.
 
 ## Let AI rewrite what no longer fits
 

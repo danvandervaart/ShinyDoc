@@ -3,6 +3,29 @@
 All notable changes to ShinyDoc. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions are `major.minor.build`: 0.x for the previews, 1.0.0 for the first release in the Marketplace.
 
+## [0.1.27] - 2026-12-31
+
+### Added
+
+- **Ask has a Stop button.** It ends an answer that takes too long and puts your question back in the box.
+- **Settings ▸ Team and files shows this solution's own rules for AI.** They come from `.shinydoc\shinydoc.json` and were applied without being shown. **Open** opens the file, and creates it when there is none.
+
+### Changed
+
+- **Sync comment with signature keeps your text when a parameter is renamed.** It wrote a new text before.
+- **A batch sends nothing for a file that cannot be changed.** It says so, and **Retry failed** works once the file can be changed.
+- **An import is one version in the settings' history**, not one for each setting.
+
+### Fixed
+
+- **Health ▸ Help site only lists what is on your site.** It counted namespaces and types of every project, also of those you did not tick.
+- **Undo in Review ▸ History never takes the same comment of yours from another place in the file.**
+- **Comments in an external file:** a folder with `#` in its name works, a read-only file is checked first and nothing is changed then, and when the code could not be changed the external file is put back as it was.
+- **A solution in a folder below one named `bin` or `obj` is no longer taken for generated code.**
+- **Settings:** a change made by somebody else in the same moment is kept, an entry of **Files to skip** without a pattern is refused instead of switching the list off, and an empty settings file counts as none.
+- **Cancel during a site build returns at once.** The window could stand still for up to 15 seconds.
+- **Retry failed, pressed at the very end of a batch, always runs.**
+
 ## [0.1.26] - 2026-12-31
 
 ### Changed

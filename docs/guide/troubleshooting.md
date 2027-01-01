@@ -26,8 +26,8 @@ Basic files, on the element at the caret. Put the caret on the declaration or in
 **A whole run went wrong.** One **Ctrl+Z** undoes a whole Document Project or Document Changed Files run. Changes applied
 from Review are in **Review ▸ History**, with **Revert**.
 
-**Sync comment with signature lost my text for a renamed parameter.** Sync treats a renamed parameter as a new one.
-Press **Ctrl+Z**, then use Health's fix, which keeps the text ([how](howto-stale-comments.md)).
+**Sync comment with signature wrote a new text for a renamed parameter.** It keeps your text when only names changed. When you also
+added or removed a parameter, it cannot tell which is which: press **Ctrl+Z**, then use Health's fix ([how](howto-stale-comments.md)).
 
 **I want ShinyDoc to stay quiet in one solution.** Turn on **Settings ▸ Writing ▸ Pause for this solution**: no
 findings in the editor, no `///` trigger and no ghost text there until you turn it off.

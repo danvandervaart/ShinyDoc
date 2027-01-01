@@ -40,3 +40,4 @@ of the open file (within the members setting of [Document a type or file](howto-
 - To write every new comment to the external file from the start, turn on **Settings ▸ Writing ▸ Write new comments to
   an external file**.
 - Commit the external file with your code.
+- When the external file is read-only and cannot be checked out, nothing is changed, and a message says so.
