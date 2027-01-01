@@ -61,7 +61,7 @@ you already have: **GhostDoc**, **Sandcastle** and **DocFX**.
 | **Three builders, eight page styles** | ShinyDoc's own fast one, Sandcastle or DocFX. Take colours and logo from your website with one button. |
 | **Word, Markdown and compiled help** | A Word document with every page, Markdown files, and with Sandcastle also `.chm`. |
 | **Your team's way** | Templates, style guide, dictionary and help sites live in one folder beside the solution. Commit it, and everybody has them, in both editors. |
-| **Builds on a server too** | A command line builds, checks and publishes the site on Windows, Linux and macOS. |
+| **A site that updates itself** | You don't have to press Build. ShinyDoc comes with a small program, `shinydoc`, that GitHub Actions or Azure can run after every commit, so the site always matches the code. [How to set it up](docs/guide/howto-command-line.md#build-a-site-on-github-or-azure). Tested on Windows; Linux and macOS are new. |
 | **Themes** | Browncoat, Alliance and Classic, or blend in with the editor's own colours. |
 | **No telemetry** | ShinyDoc collects nothing, and every AI answer says what was sent for it. |
 
