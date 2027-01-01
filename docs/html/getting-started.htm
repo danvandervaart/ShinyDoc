@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started - ShinyDoc</title>
+<meta name="Help.Id" content="getting-started">
+<meta name="description" content="From installing ShinyDoc to your first documented member, in about ten minutes. You need Visual Studio 2026 and a C# or Visual Basic solution; an AI engine is optional.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="getting-started.htm" aria-current="page">Getting started</a></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Getting started</h1>
+<div class="sd-summary sd-text">From installing ShinyDoc to your first documented member, in about ten minutes. You need Visual Studio 2026 and a C# or Visual Basic solution; an AI engine is optional.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#install">Install</a></li>
+<li><a href="#first-run-turn-on-ai">First run: turn on AI</a></li>
+<li><a href="#choosing-an-ai-engine-or-none">Choosing an AI engine, or none</a></li>
+<li><a href="#your-first-comment">Your first comment</a></li>
+<li><a href="#your-first-example">Your first example</a></li>
+<li><a href="#undo">Undo</a></li>
+<li><a href="#where-to-go-next">Where to go next</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p>Working in VS Code? See <a href="getting-started-vscode.htm">Getting started in VS Code</a>.</p>
+</blockquote>
+<h2 id="install">Install</h2>
+<p>ShinyDoc runs in <strong>Visual Studio 2026</strong>, version 18.13 or later (Community, Professional or Enterprise), with one of its .NET workloads, such as <strong>.NET desktop development</strong>. They install .NET 10, which help sites and GitHub Copilot need.</p>
+<ol>
+<li>Close Visual Studio.</li>
+<li>Open the <strong>ShinyDoc.vsix</strong> file (double-click it). Visual Studio's extension installer opens: choose <strong>Install</strong>. If your organisation offers ShinyDoc through <strong>Extensions ▸ Manage Extensions</strong>, install it from there instead.</li>
+<li>Start Visual Studio and open a solution.</li>
+</ol>
+<p>ShinyDoc adds a <strong>Shiny Doc</strong> menu under <strong>Extensions</strong>, and a <strong>Shiny Doc</strong> submenu to the code window's right-click menu.</p>
+<blockquote>
+<p><strong>Tip:</strong> For AI you need one of these on the same computer, with your own sign-in: <strong>Claude Code</strong> (for Claude) or a <strong>GitHub Copilot</strong> subscription. You can add either later; everything else works without them.</p>
+</blockquote>
+<h2 id="first-run-turn-on-ai">First run: turn on AI</h2>
+<p>The first time ShinyDoc starts, one small screen asks two things: which AI to use (Claude or GitHub Copilot), and, if you like, how it should phrase your docs. If the AI is not signed in yet, choose <strong>Sign in</strong> right there (<a href="welcome.htm#sign-in">how</a>). Choose <strong>Turn on AI</strong>, and you can document. <strong>Not now</strong> is fine too.</p>
+<figure class="sd-image"><img src="../media/dialog-welcome.png" width="659" height="551" alt="Turn on AI"><figcaption>Which AI, and how it should phrase your docs</figcaption></figure>
+<p>Open it again any time from <strong>Extensions ▸ Shiny Doc ▸ Set Up AI...</strong> (<a href="welcome.htm">more</a>). The first line of that menu says whether AI is on.</p>
+<h2 id="choosing-an-ai-engine-or-none">Choosing an AI engine, or none</h2>
+<p>ShinyDoc works fully without AI: templates, Health, Review, spelling and help sites need no engine. If you chose <strong>Not now</strong>, the first AI command you use asks the same questions again.</p>
+<ul>
+<li>To change the engine or its <a href="welcome.htm#the-model">model</a>, or turn AI off (<strong>None (AI is off)</strong>), use <strong>Settings ▸ AI</strong>.</li>
+<li>Turning AI on covers the solution that is open. In any other solution ShinyDoc asks once before anything is sent (<a href="notifications.htm#the-consent-question">the consent question</a>).</li>
+</ul>
+<h2 id="your-first-comment">Your first comment</h2>
+<ol>
+<li>Open a C# or Visual Basic file and go to the line above a method that has no comment.</li>
+<li>Type <code>///</code> (or <code>'''</code> in Visual Basic).</li>
+<li>The comment is written: the summary, each parameter, the return value and the exceptions the method throws. While AI is on, AI writes it in a few seconds, and a grey note says so. While AI is off, your templates write it at once.</li>
+</ol>
+<figure class="sd-image"><img src="../media/n1-editor-document.png" width="1100" height="648" alt="The light bulb on a method without a comment"><figcaption>Document This in the light bulb, with its preview</figcaption></figure>
+<p>Two other ways to get it, with the caret on the method:</p>
+<ul>
+<li>Press <strong>Ctrl+Shift+D</strong>, or right-click and choose <strong>Shiny Doc ▸ Document with AI...</strong> (<strong>Document This</strong> while AI is off).</li>
+<li>Press <strong>Ctrl+.</strong> for the light bulb.</li>
+</ul>
+<h2 id="your-first-example">Your first example</h2>
+<ol>
+<li>Put the caret on a method and press <strong>Ctrl+Shift+D</strong> while AI is on. While it is off, choose <strong>Extensions ▸ Shiny Doc ▸ Document with AI...</strong>.</li>
+<li>Tick <strong>Include an example</strong>.</li>
+<li>Press <strong>Enter</strong>, or choose <strong>Document</strong>. If AI is still off, the popup first asks which AI to use and how it should phrase your docs, and the button is <strong>Turn on AI and document</strong>.</li>
+</ol>
+<p><a href="howto-document.htm#with-ai">More about Document with AI</a>.</p>
+<h2 id="undo">Undo</h2>
+<p>Every change ShinyDoc makes to your code can be taken back:</p>
+<ul>
+<li><strong>Ctrl+Z</strong> undoes a Document This, a light bulb action or a typed <code>///</code> comment in one step, and a whole <strong>Document Project</strong> or <strong>Document Changed Files</strong> run in one step too.</li>
+<li><strong>Document with AI...</strong> is one undo step for the comment, and one more for the example if you ticked it.</li>
+<li>Everything applied from Review, and every AI change, is listed in <strong>Docs hub ▸ Review ▸ History</strong>, where <strong>Revert</strong> takes it back as long as the text is still what ShinyDoc wrote.</li>
+<li>Settings change only when you choose <strong>Save</strong>. <strong>Earlier versions</strong>, at the top right, brings back what was saved before.</li>
+</ul>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><a href="features.htm">What ShinyDoc does</a>: every feature in plain words.</li>
+<li><a href="howto-document.htm">Document a type, a file or a whole project</a>.</li>
+<li><a href="howto-stale-comments.htm">Check your documentation's health</a> and fix what is outdated.</li>
+<li><a href="howto-build-site.htm">Build a help site</a> from your comments.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="index.htm"><small>Previous</small><span>ShinyDoc user guide</span></a>
+<a class="sd-next" rel="next" href="getting-started-vscode.htm"><small>Next</small><span>Getting started in VS Code</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

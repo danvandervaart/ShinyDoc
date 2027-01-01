@@ -1,0 +1,15 @@
+:root {
+    --sd-header-background: light-dark(#e7edf5, #130e0a);
+    --sd-header-text: light-dark(#1a2a3a, #eadfcb);
+    --sd-page-background: light-dark(#f3f6fa, #1a130e);
+    --sd-heading: light-dark(#1a2a3a, #e0a347);
+    --sd-text: light-dark(#1a2a3a, #eadfcb);
+    --sd-link: light-dark(#1d5fa8, #f2c27a);
+    --sd-code-background: light-dark(#e7edf5, #241a13);
+    --sd-primary: light-dark(#2b6cb0, #e0a347);
+    --sd-header-mark: light-dark(#2b6cb0, #e0a347);
+    --sd-header-link: light-dark(#1a2a3a, #e0a347);
+    --sd-band: light-dark(#d7e3f0, #362716);
+    --sd-band-line: light-dark(#b1becc, #5a4c3a);
+    --sd-logo-height: 36px;
+}

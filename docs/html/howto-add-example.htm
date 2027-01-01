@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a code example with AI - ShinyDoc</title>
+<meta name="Help.Id" content="howto-add-example">
+<meta name="description" content="Let your AI engine write a short example of how to call a member. ShinyDoc compiles it against each target framework of the project before it goes into the comment, and an example that does not compile is never inserted.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-add-example.htm" aria-current="page">Add a code example with AI</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Add a code example with AI</h1>
+<div class="sd-summary sd-text">Let your AI engine write a short example of how to call a member. ShinyDoc compiles it against each target framework of the project before it goes into the comment, and an example that does not compile is never inserted.</div>
+</header>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Add Example</strong> is under right-click ▸ <strong>ShinyDoc</strong>, and in the light bulb.</p>
+</blockquote>
+<p>You need an AI engine (<a href="getting-started.htm#choosing-an-ai-engine-or-none">Getting started</a>).</p>
+<figure class="sd-image"><img src="../media/hub-comment-edit.png" width="1100" height="820" alt="Adding an example in the Comment tab"><figcaption>The example compiles for every target and is inserted as one undo step</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Put the caret on the member, for example <code>ShipmentBuilder.Build()</code>.</li>
+<li>Right-click and choose <strong>Shiny Doc ▸ Add Example</strong>, or <strong>Add Example</strong> in the light bulb (<strong>Ctrl+.</strong>). There is nothing to fill in: ShinyDoc writes a short, typical call, compiles it for the project's target frameworks and, when needed, repairs it and compiles it again.</li>
+<li><strong>When it compiles</strong>, it is inserted into the comment's <code>&lt;example&gt;</code> at once, as one undo step.</li>
+<li><strong>When it does not compile</strong> after the repair rounds, nothing is inserted and you are told.</li>
+</ol>
+<p>To write the comment and the example together, choose <strong>Document with AI...</strong> and tick <strong>Include an example</strong> (<a href="howto-document.htm#with-ai">how</a>).</p>
+<p><strong>Add example</strong> in the Docs hub's <strong>Comment</strong> tab does the same for the member it shows. It also shows the example, the frameworks it compiled for and what was checked; when the example does not compile, it shows the compiler's errors and <strong>Try again</strong>.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Examples for many members at once: <a href="batch-run.htm">Batch Run...</a> with the task <strong>Add examples to public methods and types</strong>. A list shows which get one, and you can untick any of them; the results wait in <a href="howto-review-proposals.htm">Review</a>.</li>
+<li><strong>Health</strong> counts the public methods and types without an example, and lists them. It counts only <a href="batch-run.htm#what-gets-an-example">those whose signature does not show how to call them</a>.</li>
+<li>What was sent for the example (the member's code and its context) shows in the trust strip at the bottom of the Docs hub (<a href="howto-request-log.htm">See what was sent</a>).</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-stale-comments.htm"><small>Previous</small><span>Fix comments that went stale after a rename</span></a>
+<a class="sd-next" rel="next" href="howto-improve-comment.htm"><small>Next</small><span>Improve a comment</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts - ShinyDoc</title>
+<meta name="Help.Id" content="concepts">
+<meta name="description" content="The ideas behind ShinyDoc's screens: how templates decide what is written, where settings live, how AI is used and what it may see, how review works, what Health measures, and how help sites are organised.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="concepts.htm" aria-current="page">Concepts</a></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Concepts</h1>
+<div class="sd-summary sd-text">The ideas behind ShinyDoc's screens: how templates decide what is written, where settings live, how AI is used and what it may see, how review works, what Health measures, and how help sites are organised.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#templates-and-rules">Templates and rules</a></li>
+<li><a href="#settings-scopes-and-locks">Settings scopes and locks</a></li>
+<li><a href="#how-ai-is-used">How AI is used</a></li>
+<li><a href="#the-review-queue">The review queue</a></li>
+<li><a href="#health">Health</a></li>
+<li><a href="#help-site-profiles">Help-site profiles</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<h2 id="templates-and-rules">Templates and rules</h2>
+<p>A <strong>template</strong> is what ShinyDoc writes, without AI, for one kind of element. There is one per kind: method, constructor, property, indexer, event, field, class, struct, interface, enum, delegate, namespace, the file header and so on. Each can be switched on or off; by default the file header and namespaces are off.</p>
+<p>Each template is a list of <strong>rules</strong>. A rule has a condition (<strong>Is for</strong>, for example <em>name starts with Is and returns Boolean</em>) and the text it writes. For each element, the <strong>first rule that applies</strong> writes the comment; the last rule has no condition and covers everything else.</p>
+<p>The text of a rule turns the element's name and signature into sentences: <code>GetZoneAsync(Address destination)</code> becomes a summary about getting the zone, a <code>&lt;param&gt;</code> for <code>destination</code> and a <code>&lt;returns&gt;</code>. <strong>Solution Settings ▸ Comments ▸ Words</strong> decides how names become words: <strong>Short forms</strong> (<code>Url</code> reads as <em>URL</em>, <code>qty</code> as <em>quantity</em>) and <strong>Prefixes to ignore in names</strong>. Your company name, which a file header writes, is with the template: <strong>Templates ▸ File header</strong>.</p>
+<ul>
+<li>The templates of <strong>This solution</strong> live in <code>.shinydoc\templates.json</code> and win for everyone who works on it. Those for <strong>All my solutions</strong> are only yours.</li>
+<li>Every saved change is a version; <strong>Earlier versions</strong> brings one back.</li>
+<li>AI can write a rule from a sentence (<strong>Describe a rule...</strong>) or a whole template from examples (<strong>Teach by example...</strong>), but the result is still a template: it writes without AI afterwards.</li>
+</ul>
+<p>A comment that still reads exactly as a template wrote it counts as <strong>template text</strong> until someone reviews it. Health lists such comments, and <strong>Mark Comments as Edited</strong> or editing the text makes them count as reviewed.</p>
+<p>How-tos: <a href="howto-customise-template.htm">Customise a template</a>, <a href="howto-teach-template.htm">Teach a template by example</a>.</p>
+<h2 id="settings-scopes-and-locks">Settings scopes and locks</h2>
+<p>A setting can have a value for one of these <strong>scopes</strong>:</p>
+<div class="sd-table"><table>
+<thead><tr><th>Scope</th><th>Applies to</th><th>Kept in</th></tr></thead>
+<tbody>
+<tr><td><strong>All my solutions</strong></td><td>You, in every solution you open</td><td>Your user settings (<code>%APPDATA%\ShinyDoc</code>)</td></tr>
+<tr><td><strong>This solution</strong></td><td>Everyone who opens this solution</td><td><code>.shinydoc\settings.json</code> beside the solution, committed</td></tr>
+</tbody></table></div>
+<p>The solution's value wins over yours; without either, ShinyDoc's default counts. For ghost text and for what is sent to an AI engine, a solution's value counts only where it is stricter than yours: a team can never make them looser for you. <strong>Applies to</strong>, at the top of <a href="settings.htm">Settings</a> and <a href="solution-settings.htm">Solution Settings</a>, chooses the one you change. A line under a setting says when its value comes from the other one.</p>
+<p>A value can also be yours in one solution only: an account or a name that is not for the team, or something an import brought. It says <em>Only you, in this solution</em>, is kept in the solution's <code>.vs</code> folder, never committed, and wins over the other two. What decides what is sent to an AI engine is kept outside the solution instead, in <code>%LOCALAPPDATA%\ShinyDoc\solutions</code>: a <code>.vs</code> folder that came from somebody else can only make it stricter, as a team can.</p>
+<p>A <strong>lock</strong> in the team file (the <code>"locks"</code> list of <code>.shinydoc\settings.json</code>) keeps a setting at the team's value. A setting that has a stricter direction, as the privacy settings do, can still be made stricter by anyone, never looser; a looser value is refused. The team's patterns in <strong>Files never sent</strong> and your own always count together.</p>
+<p>A change to a setting counts when you choose <strong>Save</strong>. Every saved version is kept under <strong>Earlier versions</strong>, where you can bring it back.</p>
+<p>How-to: <a href="howto-share-settings.htm">Share settings with your team</a>.</p>
+<h2 id="how-ai-is-used">How AI is used</h2>
+<p>ShinyDoc does not contain an AI model and holds no keys. It talks to an engine you already have, with your own sign-in:</p>
+<ul>
+<li><strong>Claude</strong>, through your own Claude Code installation, started as a separate process;</li>
+<li><strong>GitHub Copilot</strong>, through a ShinyDoc helper process that uses your own Copilot sign-in (it needs the .NET 10 runtime).</li>
+</ul>
+<p>The first AI command you use asks which engine to use. <strong>Settings ▸ AI ▸ AI engine</strong> has the choice too, and <strong>Model</strong> under it the models that engine has for you (<a href="welcome.htm#the-model">more</a>). <strong>None (AI is off)</strong> turns AI off; everything without AI keeps working.</p>
+<p><strong>When a model is called.</strong> Only for an action you start: Document with AI, Add Example, Improve, a batch run with AI, Ask, Does it still fit?, a page draft, Improve readability and the like. Scanning, hovering, opening the light bulb and building a site never call a model. The one exception is ghost text, which is off by default: while it is on, typing <code>///</code> sends that element's code.</p>
+<p><strong>The consent question.</strong> The first time an engine would receive something from a solution, ShinyDoc asks first. When you turn AI on, the screen says that the open solution's code is sent to the AI you choose, so that solution is not asked again. There are four kinds of data, from the least to the most:</p>
+<div class="sd-table"><table>
+<thead><tr><th>Kind</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td>Settings and rules</td><td>What you typed, with the settings, rules or templates it is about; nothing from the solution's files</td></tr>
+<tr><td>Names</td><td>Names of help pages, namespaces, types and files</td></tr>
+<tr><td>Documentation</td><td>Comments, signatures and help pages; no method bodies</td></tr>
+<tr><td>Code</td><td>Declarations and method bodies with their comments</td></tr>
+</tbody></table></div>
+<p><strong>Yes</strong> allows that kind and those above it, for that engine in that solution. A request that sends more asks again. <strong>No</strong> refuses that kind and those below it. Your answers are kept for you only, on this computer, and listed in <strong>Settings ▸ AI</strong>, with <strong>Forget</strong>. A solution that you moved or renamed is asked about again.</p>
+<p><strong>The privacy guarantees.</strong></p>
+<ul>
+<li>Requests go only to the engine you chose, or to the one your team named while you have chosen none or when the team locks it; ShinyDoc then always asks you first. <strong>None (AI is off)</strong> stays off, whatever a team says.</li>
+<li>Files on the list <strong>Files never sent</strong> are never sent, not even as context; <code>**/Secrets/**</code> is on it by default.</li>
+<li>Secrets found in the code are blanked before sending (on by default).</li>
+<li>For a comment, the engine gets the element's code and, by default, its type's member signatures and your style guide. Ask sends documentation only unless you include code for the session.</li>
+<li>Every result says <strong>what was sent</strong>; the optional request log keeps every request on your computer.</li>
+<li>A team can make all of this stricter for a solution, in the team settings and in <code>.shinydoc\shinydoc.json</code>, never looser: ShinyDoc applies the stricter value of yours and the team's.</li>
+<li>No telemetry, no accounts. Usage is counted in requests and tokens on your computer, never as money.</li>
+</ul>
+<p>How-tos: <a href="howto-never-send.htm">Keep code away from AI</a>, <a href="howto-request-log.htm">See and clear what was sent</a>.</p>
+<h2 id="the-review-queue">The review queue</h2>
+<p>ShinyDoc writes directly only when the change is small and yours to undo: Document This, a light bulb action, Document with AI on one element, an example that compiles. Everything else is <strong>proposed</strong>: batch runs, improvements and consistency passes (they change text a person wrote), Health fixes, and changes to the style guide, templates and settings.</p>
+<p>A <strong>proposal</strong> belongs to one element and has <strong>parts</strong>, one per tag of the comment. Each part can be accepted or rejected on its own, and says why it is there. Proposals come in <strong>queues</strong>: one per batch, improvement or Health fix, kept until you decide, also when you close the editor.</p>
+<p>Each accept is one undo step. Every applied change goes to <strong>History</strong> for 90 days, with <strong>Revert</strong> while the text is still what was written; a batch can be undone as a whole.</p>
+<p>How-to: <a href="howto-review-proposals.htm">Review and accept AI proposals</a>.</p>
+<h2 id="health">Health</h2>
+<p><strong>Health</strong> measures the documentation of what you choose to scan (a project, the whole solution, the open documents, the current document, or the changed files). A scan reads your code, changes nothing and sends nothing:</p>
+<ul>
+<li><strong>coverage:</strong> how much of the public API is documented, and how that changed since an earlier scan of the same project or solution;</li>
+<li><strong>outdated comments:</strong> comments that no longer match the code (parameters, return value, thrown exceptions), and malformed ones;</li>
+<li><strong>template text</strong> nobody has reviewed;</li>
+<li><strong>public methods and types without an example</strong>, where <a href="batch-run.htm#what-gets-an-example">the signature does not show how to call them</a>, <strong>namespaces without a summary</strong>;</li>
+<li><strong>possible misspellings</strong>;</li>
+<li><strong>help-site issues</strong> from the last build.</li>
+</ul>
+<p>Problems are ranked, most important first, each with how many elements it affects and its fixes: without AI where a fix is certain, with AI (through Review) where it is not. <strong>Solution Settings ▸ Comments ▸ What needs a comment</strong> decides what counts as a problem, for example which members need a comment and whether AI may be asked if a comment still fits.</p>
+<p>How-to: <a href="howto-stale-comments.htm">Fix comments that no longer match the code</a>.</p>
+<h2 id="help-site-profiles">Help-site profiles</h2>
+<p>A <strong>site profile</strong> is one help website: what it publishes from your code, your own pages, its look, and how and where it is built. A solution can have several, for example a public API reference and an internal handbook that also shows internal types. Add the second one in Solution Settings, with <strong>Add another help site to this solution</strong>. With more than one site, a <strong>Help site</strong> list at the top of the Help site window switches between them.</p>
+<p>Profiles are saved in <code>.shinydoc\sites\</code> beside the solution, so your team builds the same sites, and the command line (<code>shinydoc.exe</code>) builds them on a build server. The title, version, header and footer text, builder, page style, logo, fonts and colours are in <a href="solution-settings.htm">Solution Settings</a>. The rest has its own tab in the Help site window:</p>
+<ul>
+<li><strong>What to include:</strong> the projects, and which of their namespaces, types and members are published;</li>
+<li><strong>Pages:</strong> the pages you write yourself (Markdown or MAML) and the table of contents, tokens, images and snippets. The files of the pages stay where they are in your repository;</li>
+<li><strong>Build:</strong> the output folder, the place <strong>Publish</strong> copies the site to, the formats and the build options.</li>
+</ul>
+<p>The last tab, <strong>Log</strong>, shows the lines of the running or the last build.</p>
+<p>The site is built from the profile by <a href="solution-settings.htm#site-builder">the builder you choose</a>: ShinyDoc itself, Sandcastle or DocFX. What the builder reads is kept in the solution's <code>.vs</code> folder and made again on every build, so the profile is the only thing to keep. ShinyDoc's own builder, DocFX and the command line run on .NET 10 or later, which every .NET workload of Visual Studio 2026 installs.</p>
+<p>How-tos: <a href="howto-build-site.htm">Build a help site</a>, <a href="howto-publish-site.htm">Publish it</a>, <a href="howto-choose-published.htm">Choose what is and isn't published</a>.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-theme.htm"><small>Previous</small><span>Change the theme</span></a>
+<a class="sd-next" rel="next" href="welcome.htm"><small>Next</small><span>Welcome</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document only the files you changed - ShinyDoc</title>
+<meta name="Help.Id" content="howto-changed-files">
+<meta name="description" content="Before you commit, document what you touched and nothing else. ShinyDoc asks your source control (Git or Subversion) which files have changes.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-changed-files.htm" aria-current="page">Document only the files you changed</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Document only the files you changed</h1>
+<div class="sd-summary sd-text">Before you commit, document what you touched and nothing else. ShinyDoc asks your source control (Git or Subversion) which files have changes.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#with-the-templates-in-one-step">With the templates, in one step</a></li>
+<li><a href="#with-your-own-choice-or-with-ai">With your own choice, or with AI</a></li>
+<li><a href="#check-the-same-files-first">Check the same files first</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Document Changed Files</strong> and <strong>Batch Run...</strong> are behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<h2 id="with-the-templates-in-one-step">With the templates, in one step</h2>
+<ol>
+<li>Right-click the solution in Solution Explorer and choose <strong>Document Changed Files</strong> (or <strong>Extensions ▸ Shiny Doc ▸ Document Changed Files</strong>).</li>
+<li>The question says how many files that is. Choose <strong>Yes</strong>. When nothing has changed, ShinyDoc says so instead.</li>
+<li>Every changed C# and Visual Basic file is documented as with <strong>Document File</strong>. Generated files and the <a href="howto-exclude.htm#keep-files-out-of-batch-runs">files to skip</a> are left out and not counted.</li>
+</ol>
+<p>One <strong>Ctrl+Z</strong> takes the whole run back.</p>
+<h2 id="with-your-own-choice-or-with-ai">With your own choice, or with AI</h2>
+<p>The batch run lets you choose what to write and how.</p>
+<ol>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Batch Run...</strong> (or right-click the solution ▸ <strong>Batch Run...</strong>).</li>
+<li><strong>Where:</strong> choose <strong>Changed files</strong>. The numbers behind the jobs then count those files only.</li>
+<li><strong>What to do:</strong> for example <strong>Write missing comments</strong> and <strong>Rewrite outdated comments</strong>.</li>
+<li><strong>How:</strong> <strong>From the templates</strong> writes the comments at once. <strong>With AI</strong> (Claude or GitHub Copilot) puts proposals in <a href="howto-review-proposals.htm">Review</a>; nothing is written before you accept.</li>
+<li>The last line says how many comments it is and about how long it takes. Choose <strong>Start</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/dialog-batch-scope.png" width="659" height="589" alt="Batch run on the changed files"><figcaption>Where: the files changed in source control</figcaption></figure>
+<h2 id="check-the-same-files-first">Check the same files first</h2>
+<p>In <strong>Docs hub ▸ Health</strong>, choose <strong>Changed files</strong> under <strong>What to scan</strong>, then <strong>Scan changed files</strong>. It lists the documentation problems of the files you changed: missing comments, outdated comments and misspellings, with their fixes. See <a href="hub-health.htm">Health</a>.</p>
+<blockquote>
+<p><strong>Tip:</strong> Without Git or Subversion, "changed" means the solution's files modified since the last batch run (or in the last 24 hours, before the first one).</p>
+</blockquote>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-document.htm"><small>Previous</small><span>Document a member, a type, a file or a whole project</span></a>
+<a class="sd-next" rel="next" href="howto-stale-comments.htm"><small>Next</small><span>Fix comments that went stale after a rename</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

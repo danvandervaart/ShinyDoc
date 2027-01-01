@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish your help site - ShinyDoc</title>
+<meta name="Help.Id" content="howto-publish-site">
+<meta name="description" content="Publish copies the last built site to where your readers find it: a folder, a file share or a local IIS folder. The site works opened from disk and from any web server.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-publish-site.htm" aria-current="page">Publish your help site</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Publish your help site</h1>
+<div class="sd-summary sd-text"><strong>Publish</strong> copies the last built site to where your readers find it: a folder, a file share or a local IIS folder. The site works opened from disk and from any web server.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#set-the-publish-location-once">Set the publish location (once)</a></li>
+<li><a href="#publish">Publish</a></li>
+<li><a href="#from-the-command-line">From the command line</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Build Help Site</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/helpsite-overview-published.png" width="1100" height="724" alt="The site published"><figcaption>Publish copies the last built site to the publish location</figcaption></figure>
+<h2 id="set-the-publish-location-once">Set the publish location (once)</h2>
+<ol>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Build Help Site</strong> and open the <strong>Build</strong> tab.</li>
+<li>Fill in <strong>Publish to</strong>, for example <code>\\docserver\docs\pelican</code> or <code>C:\inetpub\wwwroot\pelican-docs</code>.</li>
+<li>If you want old pages removed, tick <strong>Delete the old pages there first</strong>: ShinyDoc then deletes the pages it published there last time, and the pages of a Sandcastle site that was there before. Your own files always stay.</li>
+<li>Choose <strong>Save</strong> at the top right of the window.</li>
+</ol>
+<h2 id="publish">Publish</h2>
+<ol>
+<li><a href="howto-build-site.htm">Build</a> the site.</li>
+<li>In <strong>Build</strong>, choose <strong>Publish</strong>. <strong>Cancel</strong> stops between files; what was copied stays.</li>
+<li>The card says how many files went where, or why it stopped.</li>
+</ol>
+<p><strong>Publish</strong> shows once <strong>Publish to</strong> is filled in, and works once that is saved.</p>
+<h2 id="from-the-command-line">From the command line</h2>
+<p>On a build server, publish after the build:</p>
+<figure class="sd-code">
+<pre><code>shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API"
+shinydoc publish-site --solution Pelican.Shipping.sln --profile "Public API"</code></pre>
+</figure>
+<p><code>--to &lt;folder&gt;</code> publishes somewhere else than the profile says. See <a href="howto-command-line.htm">the command line</a>.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>A failed or cancelled build never replaces what was published.</li>
+<li>Is a page there open in another program, or is the disk full? Then nothing is copied, and the message names the file or the disk.</li>
+<li>Is there another site, or a file of yours with the name of a page? Then nothing is copied either, and the message names it.</li>
+<li>The address of a page comes from the name of the type or member. It stays the same from build to build, also when you choose another builder, so links and bookmarks keep working.</li>
+<li>The publish location belongs to the site profile, so it is shared with your team through <code>.shinydoc\sites\</code>.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-build-site.htm"><small>Previous</small><span>Build a help site</span></a>
+<a class="sd-next" rel="next" href="howto-choose-published.htm"><small>Next</small><span>Choose what is and isn't published</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use ShinyDoc from the command line - ShinyDoc</title>
+<meta name="Help.Id" content="howto-command-line">
+<meta name="description" content="shinydoc.exe builds, checks and publishes your help sites outside Visual Studio, for example on a build server. It uses the same site profiles as the Help site editor (.shinydoc\sites\), so a site you set up in Visual Studio builds the same way from a script. It needs no Visual Studio window, and it runs on Windows, Linux and macOS.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-command-line.htm" aria-current="page">Use ShinyDoc from the command line</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Use ShinyDoc from the command line</h1>
+<div class="sd-summary sd-text"><code>shinydoc.exe</code> builds, checks and publishes your help sites outside Visual Studio, for example on a build server. It uses the same site profiles as the Help site editor (<code>.shinydoc\sites\</code>), so a site you set up in Visual Studio builds the same way from a script. It needs no Visual Studio window, and it runs on Windows, <a href="#on-linux-and-macos">Linux and macOS</a>.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#what-it-needs">What it needs</a></li>
+<li><a href="#find-the-program">Find the program</a></li>
+<li><a href="#build-and-publish-a-site">Build and publish a site</a></li>
+<li><a href="#the-commands">The commands</a></li>
+<li><a href="#exit-codes">Exit codes</a></li>
+<li><a href="#on-linux-and-macos">On Linux and macOS</a></li>
+<li><a href="#build-a-site-on-github-or-azure">Build a site on GitHub or Azure</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<figure class="sd-image"><img src="../media/helpsite-build.png" width="1100" height="724" alt="The Build tab of the Build Help Site window"><figcaption>What the command line builds: the profile's output, formats and projects</figcaption></figure>
+<h2 id="what-it-needs">What it needs</h2>
+<ul>
+<li><strong>On a computer with Visual Studio 2026:</strong> nothing more. <code>shinydoc.exe</code> runs on .NET 10 or later, which every .NET workload of Visual Studio 2026 installs.</li>
+<li><strong>On a build server:</strong> the <a href="https://dotnet.microsoft.com/download">.NET SDK</a>, version 10 or later. It is enough for sites built with ShinyDoc's own builder or with DocFX.</li>
+<li><strong>Visual Studio 2026 or its Build Tools</strong> as well when the site is built with Sandcastle, or when a project in it can only be built by Visual Studio's MSBuild, such as an ASP.NET Web Forms application.</li>
+</ul>
+<p>The projects you document can be for any .NET, also for .NET Framework. With ShinyDoc's own builder nothing is downloaded for the site; Sandcastle and DocFX are downloaded on the first build with them.</p>
+<h2 id="find-the-program">Find the program</h2>
+<p><code>shinydoc.exe</code> comes with the extension, in the <code>Cli</code> subfolder of ShinyDoc's extension folder. Visual Studio chooses that folder's name when it installs the extension; this PowerShell line finds it:</p>
+<figure class="sd-code" data-lang="PowerShell">
+<figcaption>PowerShell</figcaption>
+<pre><code><span class="sd-a">$shinydoc</span> = Get-ChildItem <span class="sd-s">"$env:LOCALAPPDATA\Microsoft\VisualStudio"</span> <span class="sd-a">-Recurse</span> <span class="sd-a">-Filter</span> shinydoc.exe | Select-Object <span class="sd-a">-First</span> <span class="sd-n">1</span> <span class="sd-a">-ExpandProperty</span> FullName</code></pre>
+</figure>
+<p>A newer ShinyDoc replaces that folder, so look the path up again after an update, or copy the <code>Cli</code> folder somewhere of your own. For a build server without ShinyDoc, copy it there. Always copy the whole folder: <code>shinydoc.exe</code> needs the files beside it.</p>
+<p>On a computer with an Arm64 processor, start <code>shinydoc.dll</code> in the same folder instead, for example <code>dotnet &lt;folder&gt;\shinydoc.dll list-sites</code>. ShinyDoc for VS Code has the same files in its folder <code>server</code>.</p>
+<h2 id="build-and-publish-a-site">Build and publish a site</h2>
+<figure class="sd-code">
+<pre><code>shinydoc list-sites --solution Pelican.Shipping.sln
+shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API"
+shinydoc check-site --solution Pelican.Shipping.sln --profile "Public API"
+shinydoc publish-site --solution Pelican.Shipping.sln --profile "Public API"</code></pre>
+</figure>
+<p>Without <code>--solution</code>, the only <code>.sln</code> or <code>.slnx</code> in the current folder is used; without <code>--profile</code>, the first profile. A solution without a saved help site gets one with the standard settings, built with ShinyDoc's own builder.</p>
+<h2 id="the-commands">The commands</h2>
+<div class="sd-table"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>list-sites</code></td><td>Lists the solution's site profiles, with the output folder and the builder of each</td></tr>
+<tr><td><code>build-site</code></td><td>Builds a site profile. <code>--builder shinydoc|sandcastle|docfx</code> builds with <a href="solution-settings.htm#site-builder">another builder</a> than the profile names, this time only; <code>--configuration</code>, <code>--platform</code>, <code>--output</code> and <code>--msbuild</code> override the profile; <code>--build-projects never|stale|always</code> decides whether projects are built first (with <code>never</code>, ShinyDoc makes no <a href="troubleshooting.htm#help-sites">documentation file</a> for them either); <code>--no-publish</code> builds but leaves the output folder as it is; <code>--generate-only</code> writes only what the builder reads, and builds nothing; <code>--detailed</code> shows more of the build</td></tr>
+<tr><td><code>check-site</code></td><td>Checks the links of a built site (the profile's output folder, or <code>--site &lt;folder&gt;</code>): every link into the site must name a file that exists</td></tr>
+<tr><td><code>publish-site</code></td><td>Copies the last built site to the profile's publish location, or to <code>--to &lt;folder&gt;</code></td></tr>
+<tr><td><code>import-site</code></td><td>Imports a GhostDoc help configuration into a site profile of the same name, with its content. Without <code>--replace</code>, it shows the plan and changes nothing</td></tr>
+</tbody></table></div>
+<h2 id="exit-codes">Exit codes</h2>
+<div class="sd-table"><table>
+<thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Success</td></tr>
+<tr><td>1</td><td>The build failed (or MSBuild's own exit code), or <code>check-site</code> found a broken link</td></tr>
+<tr><td>2</td><td>Wrong arguments</td></tr>
+<tr><td>3</td><td>Nothing to build or publish: a wrong site, a project that is not built, a folder that is not for a site, a site that is being built already, or a program the build needs is not on the computer</td></tr>
+</tbody></table></div>
+<h2 id="on-linux-and-macos">On Linux and macOS</h2>
+<p>The folder is the same for every system. Start <code>shinydoc.dll</code> in it with <code>dotnet</code>; the commands and options are those above:</p>
+<figure class="sd-code" data-lang="Bash">
+<figcaption>Bash</figcaption>
+<pre><code>dotnet tools/shinydoc/shinydoc.dll build-site <span class="sd-a">--solution</span> Pelican.Shipping.sln <span class="sd-a">--profile</span> <span class="sd-s">"Public API"</span></code></pre>
+</figure>
+<p>The <a href="https://dotnet.microsoft.com/download">.NET SDK</a>, version 10 or later, is all it needs. The site is made to be the same as the one built on Windows. These things are different:</p>
+<ul>
+<li><strong>The builder.</strong> ShinyDoc's own and DocFX run everywhere, Sandcastle on Windows only. For a site that is set to Sandcastle, add <code>--builder shinydoc</code>: that builds it with ShinyDoc's own builder and changes nothing in the site's file.</li>
+<li><strong>The projects.</strong> The .NET SDK builds the projects made for it, also those for .NET Framework and for Windows Forms or WPF. A project of the old style, such as an ASP.NET Web Forms application, needs Windows: build the site there, or leave that project out of it.</li>
+<li><strong>Upper and lower case.</strong> On Linux <code>Logo.png</code> and <code>logo.png</code> are two files. Write the names in a site as the files are called. The build finds a file with other capitals too, and warns about it, because other programs on Linux would not.</li>
+<li><strong>Your own commands</strong>, before and after the build, run in <code>/bin/sh</code>; on Windows they run in <code>cmd.exe</code>. A script that both can start, such as <code>python tools/version.py</code>, serves every system.</li>
+<li><strong>Letters.</strong> A small Linux image can lack ICU, .NET's tables of letters. The site is built, but its search then finds a word with an accent only when it is typed with the accent. The build warns about it and names the package to install.</li>
+</ul>
+<p>Paths in a site's file may have <code>/</code> or <code>\</code>, whatever system reads them.</p>
+<h2 id="build-a-site-on-github-or-azure">Build a site on GitHub or Azure</h2>
+<p>Copy the <code>Cli</code> folder of the extension into your repository, here to <code>tools/shinydoc</code>. Then a build server needs nothing but the .NET SDK. Both examples build the site on Linux, check its links and keep it with the build. They stop at the first command that fails.</p>
+<p>GitHub Actions, for example in <code>.github/workflows/help-site.yml</code>:</p>
+<figure class="sd-code" data-lang="YAML">
+<figcaption>YAML</figcaption>
+<pre><code>name: Help site
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build the help site
+        run: |
+          shinydoc="dotnet tools/shinydoc/shinydoc.dll"
+          $shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API" --output "$RUNNER_TEMP/site"
+          $shinydoc check-site --solution Pelican.Shipping.sln --site "$RUNNER_TEMP/site"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: help-site
+          path: ${{ runner.temp }}/site</code></pre>
+</figure>
+<p>Azure Pipelines, for example in <code>azure-pipelines.yml</code>:</p>
+<figure class="sd-code" data-lang="YAML">
+<figcaption>YAML</figcaption>
+<pre><code>trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseDotNet@2
+    inputs:
+      version: 10.0.x
+  - script: |
+      set -e
+      shinydoc="dotnet tools/shinydoc/shinydoc.dll"
+      $shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API" --output "$(Agent.TempDirectory)/site"
+      $shinydoc check-site --solution Pelican.Shipping.sln --site "$(Agent.TempDirectory)/site"
+    displayName: Build the help site
+  - publish: $(Agent.TempDirectory)/site
+    artifact: help-site</code></pre>
+</figure>
+<p>To put the site where your readers find it, add <code>publish-site --to &lt;folder&gt;</code>, or a step of your web host after these.</p>
+<p>Run <code>shinydoc</code> without arguments to see every option.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-choose-published.htm"><small>Previous</small><span>Choose what is and isn't published</span></a>
+<a class="sd-next" rel="next" href="howto-share-settings.htm"><small>Next</small><span>Share settings with your team</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

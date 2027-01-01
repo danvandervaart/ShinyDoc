@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution Settings - ShinyDoc</title>
+<meta name="Help.Id" content="solution-settings">
+<meta name="description" content="In Solution Settings you set how this solution's docs look and read: your help site, the templates and the comments. It is kept with your code, so the whole team gets it.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">Reference: the screens</span>
+<ul>
+<li><a class="sd-entry" href="solution-settings.htm" aria-current="page">Solution Settings</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>Reference: the screens</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Solution Settings</h1>
+<div class="sd-summary sd-text">In <strong>Solution Settings</strong> you set how this solution's docs look and read: your help site, the templates and the comments. It is kept with your code, so the whole team gets it.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#save-and-discard">Save and Discard</a></li>
+<li><a href="#share-it-with-your-team">Share it with your team</a></li>
+<li><a href="#site-builder">Site builder</a><ul><li><a href="#page-styles">Page styles</a></li></ul></li>
+<li><a href="#title-header-and-footer">Title, header and footer</a></li>
+<li><a href="#logo-and-colours">Logo and colours</a><ul><li><a href="#match-your-website">Match your website</a></li><li><a href="#colours">Colours</a></li></ul></li>
+<li><a href="#css-and-javascript">CSS and JavaScript</a></li>
+<li><a href="#templates">Templates</a></li>
+<li><a href="#comments">Comments</a><ul><li><a href="#word-lists">Word lists</a></li></ul></li>
+<li><a href="#tags">Tags</a></li>
+<li><a href="#looking-for-a-setting">Looking for a setting?</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Solution Settings...</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/vscode-site-builder.png" width="1180" height="902" alt="Solution Settings in VS Code"><figcaption>Builder and page style, in VS Code</figcaption></figure>
+<p><strong>For example:</strong> type <em>Pelican Parcel</em> in <strong>Title</strong>, choose <strong>Save</strong> and build your help site. The name now stands in the bar at the top of every page.</p>
+<p>Open it from <strong>Extensions ▸ Shiny Doc ▸ Solution Settings...</strong>, or right-click the solution and choose <strong>ShinyDoc Settings...</strong>. The solution must be open.</p>
+<figure class="sd-image"><img src="../media/solution-title.png" width="1100" height="724" alt="Solution Settings"><figcaption>Seven pages on the left, one Save for all of them</figcaption></figure>
+<div class="sd-table"><table>
+<thead><tr><th>Page</th><th>What you set there</th></tr></thead>
+<tbody>
+<tr><td><a href="#site-builder">Site builder</a></td><td>What builds your help site, and its page style</td></tr>
+<tr><td><a href="#title-header-and-footer">Title, header and footer</a></td><td>Its texts</td></tr>
+<tr><td><a href="#logo-and-colours">Logo and colours</a></td><td>Its look, with a sample page</td></tr>
+<tr><td><a href="#css-and-javascript">CSS and JavaScript</a></td><td>Your own, for every page</td></tr>
+<tr><td><a href="#templates">Templates</a></td><td>What <strong>Document This</strong> writes when you don't use AI</td></tr>
+<tr><td><a href="#comments">Comments</a></td><td>How your comments read, words, spelling, and what needs a comment</td></tr>
+<tr><td><a href="#tags">Tags</a></td><td>The tags that mark code, such as <code>&lt;internal/&gt;</code>, so a help site can leave it out</td></tr>
+</tbody></table></div>
+<p>What is only yours, such as your AI, the theme and how the editor behaves, is in <a href="settings.htm">Settings</a>.</p>
+<h2 id="save-and-discard">Save and Discard</h2>
+<p>Change what you like, on any page. Nothing is kept until you choose <strong>Save</strong> (or press <strong>Ctrl+S</strong>).</p>
+<ul>
+<li><strong>Save</strong> keeps everything you changed, on all pages.</li>
+<li><strong>Discard changes</strong> puts it all back. Changed your mind? Choose <strong>Undo</strong> in the bar at the top.</li>
+<li><strong>Closing the window</strong> loses nothing. Closing the solution or Visual Studio asks first.</li>
+<li><strong>Earlier versions</strong>, on <strong>Templates</strong> and <strong>Comments</strong>, brings back what was saved before.</li>
+<li>If something cannot be saved, a bar says what and why. The rest is saved.</li>
+</ul>
+<p>The help site shows its changes after the next build: <strong>Go to Build</strong> opens it.</p>
+<h2 id="share-it-with-your-team">Share it with your team</h2>
+<p>Everything here goes into the folder <code>.shinydoc</code> beside your solution. <strong>Commit that folder</strong>, and everyone who gets the code has the same docs.</p>
+<p><strong>Templates</strong> and <strong>Comments</strong> have a choice at the top, <strong>Applies to</strong>:</p>
+<ul>
+<li><strong>This solution</strong>: everyone who works on it.</li>
+<li><strong>All my solutions</strong>: only you, in every solution that has no setting of its own.</li>
+</ul>
+<p>A line under a setting tells you when the other choice matters. When it says a value is yours, <strong>Use it for everyone here</strong> gives it to the team.</p>
+<ul>
+<li><strong>Locked by your team</strong>: the setting is greyed. <strong>Change it for everyone</strong> opens it.</li>
+<li><strong>On this computer only</strong>: the setting is not shared.</li>
+<li><strong>A teammate changed the same thing:</strong> when their change arrives, a line says so. <strong>Save</strong> keeps yours, <strong>Discard changes</strong> takes theirs. Theirs stays in <strong>Earlier versions</strong>.</li>
+</ul>
+<p>More: <a href="howto-share-settings.htm">Share settings with your team</a>.</p>
+<h2 id="site-builder">Site builder</h2>
+<figure class="sd-image"><img src="../media/solution-builder.png" width="1100" height="724" alt="Site builder"><figcaption>The three builders, and pictures of the page styles of the chosen one</figcaption></figure>
+<p>What turns your comments and pages into the site, and what its pages look like. Under <strong>Build the site with</strong> is a box for each builder. Choose the box of the one you want: click anywhere in it. The chosen box has another colour. Below the boxes you see what it means, and pictures of its page styles. For example, choose the box <strong>ShinyDoc</strong>, then <strong>Portal</strong> under <strong>Page style</strong>. <strong>Save</strong>, then build.</p>
+<p>Take <strong>ShinyDoc</strong> unless you need something only another one has. New sites start with it; the sites you had before version 0.1.12 stay with <strong>Sandcastle</strong> until you change them.</p>
+<div class="sd-table"><table>
+<thead><tr><th></th><th>ShinyDoc</th><th>Sandcastle</th><th>DocFX</th></tr></thead>
+<tbody>
+<tr><td><strong>Choose it for</strong></td><td>A fast website</td><td>Compiled help (<code>.chm</code>), Help Viewer, or declarations in C++, F# or JavaScript too</td><td>The look many open source projects have</td></tr>
+<tr><td><strong>Works</strong></td><td>From disk and on any web server</td><td>From disk (<strong>Modern</strong>) and on any web server</td><td>From disk and on any web server</td></tr>
+<tr><td><strong>Page styles</strong></td><td><a href="#page-styles">Eight</a>, light and dark</td><td><a href="#with-sandcastle">Three</a></td><td>One, light and dark</td></tr>
+<tr><td><strong>You install</strong></td><td>Nothing</td><td>Nothing; only compiled help (<code>.chm</code>) needs Microsoft's HTML Help Workshop</td><td>Nothing</td></tr>
+<tr><td><strong>ShinyDoc downloads on the first build</strong></td><td>Nothing</td><td>The Sandcastle Help File Builder</td><td>DocFX, 60 MB</td></tr>
+<tr><td><strong>Runs on</strong></td><td>.NET 10 or later</td><td>Visual Studio's MSBuild</td><td>.NET 10 or later</td></tr>
+</tbody></table></div>
+<p>All three also make a Word document, IntelliSense files and Markdown files. Every .NET workload of Visual Studio 2026 installs .NET 10, so there is nothing to set up.</p>
+<p>Change your mind whenever you like: choose another box, <strong>Save</strong> and build. Your pages, texts, colours and the addresses of the pages stay as they are. What only the earlier builder can do, such as compiled help or a page style, is kept and comes back with it.</p>
+<h3 id="page-styles">Page styles</h3>
+<p>The builder decides which styles there are: ShinyDoc has eight, Sandcastle three, DocFX one. Choose the builder's box, then the picture you like under <strong>Page style</strong>.</p>
+<figure class="sd-image"><img src="../media/solution-builder-portal.png" width="1100" height="724" alt="Page styles"><figcaption>A picture of each page style, and the chosen one large</figcaption></figure>
+<p>The pictures show a real example site in the style's own colours. The chosen style is below them, larger: its start page and the page of a class. Click one to see it in full size; <strong>Back</strong> or Esc closes it. How your own logo and colours look is on the page <a href="#logo-and-colours">Logo and colours</a>.</p>
+<p>A site built with <strong>ShinyDoc</strong> has eight:</p>
+<div class="sd-table"><table>
+<thead><tr><th></th><th>What it is like</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td><strong>Shiny Doc</strong></td><td>The start page and the menus across the top of <strong>Portal</strong>, with one card that leads to all of the API, and a menu beside every other page as in <strong>Standard</strong></td><td>Guides and a library on one site, with every page in reach</td></tr>
+<tr><td><strong>Standard</strong></td><td>A menu beside every page</td><td>Most sites</td></tr>
+<tr><td><strong>Compact</strong></td><td>Small type, much on one screen</td><td>People who look things up all day</td></tr>
+<tr><td><strong>Classic</strong></td><td>A coloured bar, bands and tables</td><td>Readers who know printed manuals and older help</td></tr>
+<tr><td><strong>Book</strong></td><td>Book type and wide margins</td><td>Sites that are read from start to end</td></tr>
+<tr><td><strong>Side by side</strong></td><td>The text on the left, its code beside it on a dark panel</td><td>Libraries with many examples</td></tr>
+<tr><td><strong>Portal</strong></td><td>Menus across the top, a start page with a search box and cards</td><td>Guides and a library on one site</td></tr>
+<tr><td><strong>Explorer</strong></td><td>The contents in columns above the page: namespace, type, member</td><td>Large libraries</td></tr>
+</tbody></table></div>
+<p>They use the width of the window; <strong>Book</strong> keeps short lines. All of them have light and dark mode, search, and a menu that opens over the page on a phone. Each has colours of its own; the ones you set, or take from your website, go with every style. The page addresses are the same in each, so you can change the style of a published site.</p>
+<h4 id="with-sandcastle">With Sandcastle</h4>
+<p>Sites built with Sandcastle have three others. DocFX has one look, so there is nothing to choose.</p>
+<ul>
+<li><strong>Modern</strong> has a menu of the whole site beside every page, and light and dark mode.</li>
+<li><strong>Classic</strong> is for compiled help. Its menu shows one section at a time.</li>
+<li><strong>Default 2022</strong> is a website style that comes with Sandcastle.</li>
+</ul>
+<h2 id="title-header-and-footer">Title, header and footer</h2>
+<p>The texts on every page of your help site. For example, type <em>Copyright 2026 Pelican Parcel</em> in <strong>Copyright</strong>: it stands at the bottom of every page.</p>
+<p>The <strong>Sample page</strong> beside the fields follows what you type, and looks like the <a href="#page-styles">page style</a> you chose. <strong>Shiny Doc</strong> and <strong>Portal</strong> show two pages: the start page, and what every other page looks like. Each field has a number, and the same number stands where your pages show it. A number by itself marks a place that is still empty.</p>
+<div class="sd-table"><table>
+<thead><tr><th></th><th>Field</th><th>Where you see it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Title</strong></td><td>In the bar at the top of every page. <strong>Shiny Doc</strong> and <strong>Portal</strong> also have it large on the start page</td></tr>
+<tr><td>2</td><td><strong>Project website</strong></td><td>A link in that bar, and one at the bottom of the page. <strong>Modern</strong> pages have an icon in the bar</td></tr>
+<tr><td>3</td><td><strong>Header text</strong></td><td>In the bar, after the title; with Sandcastle a faint line above the text</td></tr>
+<tr><td>4</td><td><strong>Footer text</strong></td><td>At the bottom of every page</td></tr>
+<tr><td>5</td><td><strong>Copyright</strong></td><td>Below the footer text</td></tr>
+<tr><td>6</td><td><strong>Feedback address</strong></td><td>An e-mail link at the bottom of every page</td></tr>
+<tr><td>7</td><td><strong>Version</strong></td><td>Only where the header or footer text says <code>{Version}</code></td></tr>
+<tr><td>8</td><td><strong>Company</strong></td><td>Only where the header or footer text says <code>{CompanyName}</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>No title?</strong> With a logo, only the logo shows; <strong>Classic</strong> pages have it beside the page's heading, not in the bar. Without a logo, the bar shows the solution's name. The start page of <strong>Shiny Doc</strong> and <strong>Portal</strong> then shows the solution's name in large letters: type a title here to have your own. The browser tab always has a name.</li>
+<li><strong>Show "Built with ShinyDoc":</strong> clear it to leave that line out of the footer. The page source always names ShinyDoc.</li>
+<li><strong>Language:</strong> the language of the words the pages add themselves, such as <em>Properties</em>.</li>
+</ul>
+<p>No help site yet? Choose <strong>Add a help site</strong> and type a name. For a second one, choose <strong>Add another help site to this solution</strong> at the bottom. With more than one, <strong>Help site</strong> at the top says which one you are changing: each has its own title, look and pages.</p>
+<h2 id="logo-and-colours">Logo and colours</h2>
+<figure class="sd-image"><img src="../media/solution-look.png" width="1100" height="724" alt="Logo and colours"><figcaption>Your logo, fonts and colours, with a sample page beside them</figcaption></figure>
+<p>How your help site looks. For example, type <code>#1d5c63</code> beside <strong>Header background</strong>: the bar at the top of the sample page gets that colour. The <strong>Sample page</strong> looks like the page style you chose, and shows every change at once, in light and dark mode.</p>
+<ul>
+<li><strong>Match your website:</strong> type its address, and ShinyDoc takes the colours and the logo (<a href="#match-your-website">below</a>).</li>
+<li><strong>Logo:</strong> the image, where it stands, and the text a screen reader reads (empty: the site's name). The <strong>Favicon</strong> is the small icon in the browser tab.</li>
+<li><strong>Text font</strong> and <strong>Code font:</strong> pick one or type a name. Empty: the pages' own.</li>
+<li><strong>Colours:</strong> what each one changes (<a href="#colours">below</a>).</li>
+</ul>
+<h3 id="match-your-website">Match your website</h3>
+<p>Type your website's address and choose <strong>Use its colours and logo</strong>. The sample page shows them, and a line says what was taken. <strong>Undo</strong> puts everything back.</p>
+<ul>
+<li>Colours that would be hard to read are made darker or lighter.</li>
+<li>When the website has no dark colours, ShinyDoc works them out from the light ones.</li>
+<li>Every colour is taken, also one that only other page styles use. So the result is the same whatever you choose under <a href="#site-builder">Site builder</a>, and it stays when you choose something else later.</li>
+<li>The builder and the page style stay the ones you chose. <strong>Classic</strong> and <strong>Default 2022</strong> have no dark mode: the pages stay light, also when the website is dark, and the line says so.</li>
+<li>The images go into <code>.shinydoc\images\</code>. Commit them with your code.</li>
+<li>Some websites cannot be read. ShinyDoc says so and changes nothing. Try another page of the website, or set the colours and the logo yourself.</li>
+</ul>
+<p>ShinyDoc contacts the website only when you press the button, and sends nothing about you or your code.</p>
+<h3 id="colours">Colours</h3>
+<figure class="sd-image"><img src="../media/solution-look-colours.png" width="1100" height="724" alt="Colours"><figcaption>Each colour has a number, on its line and on the sample page</figcaption></figure>
+<p>Each colour has a number. The same number stands on that part of the sample page.</p>
+<div class="sd-table"><table>
+<thead><tr><th></th><th>Colour</th><th>Where you see it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Header background</strong></td><td>The bar at the top of every page</td></tr>
+<tr><td>2</td><td><strong>Header text</strong></td><td>The title and the other texts in that bar</td></tr>
+<tr><td>3</td><td><strong>Page background</strong></td><td>Behind the text and the menu</td></tr>
+<tr><td>4</td><td><strong>Headings</strong></td><td>The page's title, the titles of its sections, and the page you are on in the menu</td></tr>
+<tr><td>5</td><td><strong>Body text</strong></td><td>The text of the page, the menu and the footer</td></tr>
+<tr><td>6</td><td><strong>Links</strong></td><td>Links</td></tr>
+<tr><td>7</td><td><strong>Code background</strong></td><td>Behind blocks of code</td></tr>
+<tr><td>8</td><td><strong>Marks</strong></td><td>The small marks beside the page you are on in the menu, and beside a summary</td></tr>
+</tbody></table></div>
+<p>Some page styles show a colour in another place; the line of the colour says where. In <strong>Portal</strong>, for example, the <strong>Header background</strong> is also behind the page's title.</p>
+<p>Sandcastle and DocFX pages have no <strong>Marks</strong>. There, the page you are on in the menu has the colour of the links, and in <strong>Classic</strong> the whole menu.</p>
+<p>Type a value such as <code>#1d5c63</code>, or choose the button beside the box. An empty box shows, in grey, what the pages have there.</p>
+<p>Your colours go with every builder. <strong>Classic</strong> and <strong>Default 2022</strong> have no dark mode, so each colour has one box there; your dark colours are kept.</p>
+<h2 id="css-and-javascript">CSS and JavaScript</h2>
+<figure class="sd-image"><img src="../media/solution-code.png" width="1100" height="724" alt="CSS and JavaScript"><figcaption>Two boxes: what you put in them goes into every page</figcaption></figure>
+<p>Your own CSS and JavaScript, for every page of your help site. Something to hide, move or add? Write or paste it here, <strong>Save</strong>, and build the site. Two examples to copy are below: one hides a column, one adds a banner.</p>
+<ul>
+<li><strong>CSS</strong> comes after ShinyDoc's own styles, so your rules win.</li>
+<li><strong>JavaScript</strong> runs in the reader's browser, on every page, after the page has loaded. ShinyDoc itself never runs it, and the <strong>Sample page</strong> doesn't show your CSS: look at the built site.</li>
+<li><strong>Open in the editor</strong> opens the file in Visual Studio. It is there once you have saved something.</li>
+<li><strong>The files</strong> are in <code>.shinydoc\sites\</code>, beside the help site they belong to. Commit them with your code. An empty box means no file.</li>
+<li><strong>A file that is gone:</strong> a site of an earlier version can name a file of its own. When it is not there any more, a line says so: write your CSS anew, or choose <strong>Forget this file</strong>.</li>
+<li><strong>Tab</strong> indents. To leave the box with the keyboard, press <strong>Esc</strong>, then <strong>Tab</strong>.</li>
+</ul>
+<p>Two examples. This CSS hides the list <strong>On this page</strong> beside the text:</p>
+<figure class="sd-code" data-lang="CSS">
+<figcaption>CSS</figcaption>
+<pre><code><span class="sd-t">.sd-onpage</span> {
+    <span class="sd-a">display</span>: none;
+}</code></pre>
+</figure>
+<p>The names in it are those of ShinyDoc's own builder. With Sandcastle's <strong>Modern</strong> page style, the same is:</p>
+<figure class="sd-code" data-lang="CSS">
+<figcaption>CSS</figcaption>
+<pre><code><span class="sd-t">#InThisArticleColumn</span> {
+    <span class="sd-a">display</span>: none;
+}
+
+<span class="sd-t">#TopicContent</span> {
+    <span class="sd-a">flex</span>: <span class="sd-n">4</span>;
+    <span class="sd-a">width</span>: auto;
+}</code></pre>
+</figure>
+<p>This JavaScript puts a banner with a link above every page, with every builder:</p>
+<figure class="sd-code" data-lang="JavaScript">
+<figcaption>JavaScript</figcaption>
+<pre><code><span class="sd-k">const</span> banner = document.createElement(<span class="sd-s">"div"</span>);
+banner.style.cssText = <span class="sd-s">"padding: 0.5rem; text-align: center; background: #ffe08a; color: #333"</span>;
+banner.innerHTML = <span class="sd-s">'This is the help of version 3. &lt;a href="https://docs.example.com/v4/"&gt;Read about version 4&lt;/a&gt;'</span>;
+document.body.prepend(banner);</code></pre>
+</figure>
+<p>To find the name of another part, right-click it in your browser and choose <strong>Inspect</strong>.</p>
+<p>Both are for a website. Compiled help and Help Viewer get the CSS without the JavaScript; Markdown and Word get neither. The build log says what was left out.</p>
+<h2 id="templates">Templates</h2>
+<p>A template holds the sentences <strong>Document This</strong> writes when you don't use AI. There is one for each kind of code: methods, properties, classes and so on.</p>
+<p><strong>For example</strong>, the template <strong>Method</strong> says <code>[What it does].</code> Change it to <code>[What it does] for the shipping desk.</code>, and the comment of <code>CalculateWeight</code> becomes <em>Calculates the weight for the shipping desk.</em> The words in <code>[brackets]</code> come from your code. More examples, one for each button: <a href="howto-customise-template.htm">Customise a template</a>.</p>
+<figure class="sd-image"><img src="../media/solution-templates.png" width="1100" height="724" alt="Templates"><figcaption>The templates with their switches; the sentences of the selected one</figcaption></figure>
+<ul>
+<li><strong>The switch</strong> turns a kind on or off. A kind that is off gets no comments. File headers and namespaces start off.</li>
+<li><strong>Sentences:</strong> what you change most. A kind can have more than one: <strong>Normally</strong>, <strong>Async methods</strong> and <strong>Tests</strong> for methods. The line under each box shows an example.</li>
+<li><strong>Try it on my code</strong> shows what it writes, before you save.</li>
+<li><strong>Whole template</strong>, beside <strong>Sentences</strong>, has the rest: parameters, return value, remarks.</li>
+<li><strong>File header</strong>, once it is on, also asks for the <strong>User name</strong> and <strong>Company name</strong> it writes, and your own <strong>Named values</strong>.</li>
+<li><strong>Earlier versions</strong> brings back a saved text. <strong>Back to ShinyDoc's own</strong> drops yours.</li>
+</ul>
+<p>Three buttons do more:</p>
+<ul>
+<li><strong>Add a rule:</strong> another sentence for some of them, for example for <a href="howto-customise-template.htm#a-rule-for-a-special-case">names that start with <em>Load</em></a>.</li>
+<li><strong>Describe a rule...</strong> (AI): say it in your own words, and AI <a href="howto-customise-template.htm#add-a-rule-by-describing-it">writes the rule</a>.</li>
+<li><strong>Teach by example...</strong> (AI): show comments you like, and AI <a href="howto-teach-template.htm">writes the template</a>.</li>
+</ul>
+<blockquote>
+<p><strong>Tip:</strong> In the code, right-click a method and choose <strong>Shiny Doc ▸ Edit the Template for This</strong>. It opens the template that writes its comment.</p>
+</blockquote>
+<h2 id="comments">Comments</h2>
+<p>How your comments read, and which code needs one. For example, under <strong>Words to use and avoid</strong>, type <em>customer</em> and what to say instead, <em>client</em>. The comment of <code>DeleteCustomer</code> is then <em>Deletes the client.</em></p>
+<figure class="sd-image"><img src="../media/solution-comments.png" width="1100" height="724" alt="Comments"><figcaption>How your docs should read, and the words to use</figcaption></figure>
+<div class="sd-table"><table>
+<thead><tr><th>Part</th><th>What you set</th></tr></thead>
+<tbody>
+<tr><td><strong>How your docs should read</strong></td><td>Say it in your own words; AI follows it in every comment. The <strong>Language</strong> of the comments, which spelling follows, and their <strong>Line width</strong>. <strong>Edit the style guide</strong> opens the <a href="style-guide.htm">style guide assistant</a></td></tr>
+<tr><td><strong>Words</strong></td><td><strong>Words to use and avoid</strong>: type the word, and what to say instead. <strong>Short forms</strong> and <strong>Prefixes to ignore in names</strong> (<a href="#word-lists">below</a>)</td></tr>
+<tr><td><strong>Spelling</strong></td><td>Your <strong>Dictionaries</strong>, and the <a href="howto-spelling.htm#choose-what-is-checked">spell checker</a></td></tr>
+<tr><td><strong>What needs a comment</strong></td><td>Which members need one, the <strong>Files to skip</strong>, whether AI may be asked if a comment still fits, and how findings show in the editor</td></tr>
+</tbody></table></div>
+<p>Point at a setting to read what it does. The arrow beside a changed setting puts it back.</p>
+<h3 id="word-lists">Word lists</h3>
+<p>They decide how names become words. <strong>Edit list</strong> opens one.</p>
+<ul>
+<li><strong>Short forms:</strong> what stays in capitals (<code>Url</code> reads as <em>URL</em>) and what is written out (<code>qty</code> reads as <em>quantity</em>). It starts with ShinyDoc's own list; add or remove some, and from then on the list is yours. The arrow puts ShinyDoc's list back.</li>
+<li><strong>Prefixes to ignore in names:</strong> such as <code>m_</code> or <code>s_</code>.</li>
+</ul>
+<figure class="sd-image"><img src="../media/solution-comments-words.png" width="1100" height="724" alt="Word lists"><figcaption>Words to use and avoid, and a word list</figcaption></figure>
+<h2 id="tags">Tags</h2>
+<p>Tags mark code in its comment, for example code that is only for your own team:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;Writes the raw carrier response to the log.&lt;/summary&gt;</span>
+<span class="sd-c">/// &lt;internal/&gt;</span>
+<span class="sd-k">public void</span> DumpResponse()</code></pre>
+</figure>
+<p>In <strong>Build Help Site ▸ What to include</strong> you tick which tags the site includes (<a href="howto-choose-published.htm#mark-code-in-its-comment">how</a>). Code with a tag you did not tick is left out.</p>
+<figure class="sd-image"><img src="../media/solution-tags.png" width="1100" height="724" alt="Tags"><figcaption>The tags of the solution, and a box to add one</figcaption></figure>
+<p>The list starts with <code>&lt;developer/&gt;</code> and <code>[Obsolete]</code>. Type a name and choose <strong>Add</strong>:</p>
+<ul>
+<li><code>internal</code> is a tag in the comment: <code>&lt;internal/&gt;</code>.</li>
+<li><code>[Beta]</code> is an attribute in the code.</li>
+</ul>
+<p>Every help site leaves a new tag's code out until you tick it there. <strong>Remove</strong> takes a tag off the list; it then marks nothing any more.</p>
+<h2 id="looking-for-a-setting">Looking for a setting?</h2>
+<p>Search for it in <a href="settings.htm">Settings</a>. What is in Solution Settings shows there too, under <strong>In Solution Settings</strong>, and <strong>Open</strong> takes you to it. The <a href="palette.htm">command palette</a> (<strong>Ctrl+Shift+Alt+D</strong>) finds it as well.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="help-site.htm"><small>Previous</small><span>Help site</span></a>
+<a class="sd-next" rel="next" href="settings.htm"><small>Next</small><span>Settings</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

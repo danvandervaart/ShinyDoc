@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Your first comments - ShinyDoc</title>
+<meta name="Help.Id" content="tutorial-first-comments">
+<meta name="description" content="First time out in the black. You document one class: first from the templates, then with AI, then with an example that is compiled before it goes in.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="tutorials.htm">Tutorials</a>
+<ul>
+<li><a class="sd-entry" href="tutorial-first-comments.htm" aria-current="page">1. Your first comments</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><a href="tutorials.htm">Tutorials</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>1. Your first comments</h1>
+<div class="sd-summary sd-text"><em>First time out in the black.</em> You document one class: first from the templates, then with AI, then with an example that is compiled before it goes in.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#1-pick-a-class-without-comments">1. Pick a class without comments</a></li>
+<li><a href="#2-type-three-slashes">2. Type three slashes</a></li>
+<li><a href="#3-let-the-light-bulb-do-it">3. Let the light bulb do it</a></li>
+<li><a href="#4-turn-on-ai">4. Turn on AI</a></li>
+<li><a href="#5-ask-for-the-comment-and-an-example">5. Ask for the comment and an example</a></li>
+<li><a href="#6-see-what-readers-will-see">6. See what readers will see</a></li>
+<li><a href="#7-break-it-on-purpose">7. Break it on purpose</a></li>
+<li><a href="#shiny-what-now">Shiny. What now?</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<p><strong>You need</strong> ShinyDoc installed in <a href="getting-started.htm">Visual Studio</a> or <a href="getting-started-vscode.htm">VS Code</a>, and a C# solution. Steps 1 to 3 need no AI.</p>
+<h2 id="1-pick-a-class-without-comments">1. Pick a class without comments</h2>
+<p>Any class of yours will do. To follow along word for word, add this one:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-k">public class</span> <span class="sd-t">RateCalculator</span>
+{
+    <span class="sd-k">public decimal</span> CalculateRate(<span class="sd-k">decimal</span> weightInKilograms, <span class="sd-k">bool</span> isExpress)
+    {
+        <span class="sd-k">if</span> (weightInKilograms &lt;= <span class="sd-n">0</span>)
+        {
+            <span class="sd-k">throw new</span> <span class="sd-t">ArgumentOutOfRangeException</span>(<span class="sd-k">nameof</span>(weightInKilograms));
+        }
+        <span class="sd-k">return</span> isExpress ? <span class="sd-n">12.50m</span> + weightInKilograms * <span class="sd-n">2</span> : <span class="sd-n">4.95m</span> + weightInKilograms;
+    }
+}</code></pre>
+</figure>
+<h2 id="2-type-three-slashes">2. Type three slashes</h2>
+<p>On the line above <code>CalculateRate</code>, type <code>///</code>. In Visual Basic it is <code>'''</code>.</p>
+<p>While AI is off, your templates write the comment at once. It has a summary made from the name, a line for each parameter, the return value, and the exception the method throws. Nobody had to look that exception up: ShinyDoc read it in the code.</p>
+<p>Press <strong>Ctrl+Z</strong> once. The whole comment is gone. Every ShinyDoc command undoes like that.</p>
+<h2 id="3-let-the-light-bulb-do-it">3. Let the light bulb do it</h2>
+<ol>
+<li>Put the caret on <code>CalculateRate</code> and press <strong>Ctrl+.</strong>.</li>
+<li>Point at <strong>Document This</strong>: the preview shows the lines that come.</li>
+<li>Press <strong>Enter</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/n1-editor-document.png" width="1100" height="648" alt="Document This in the light bulb"><figcaption>The preview shows the comment before it is written</figcaption></figure>
+<h2 id="4-turn-on-ai">4. Turn on AI</h2>
+<p>Templates only know names. AI reads the method, too.</p>
+<ol>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Set Up AI...</strong>. In VS Code, click <strong>ShinyDoc</strong> in the status bar.</li>
+<li>Choose <strong>Claude</strong> or <strong>GitHub Copilot</strong>. If it says <em>Not signed in</em>, choose <strong>Sign in</strong> and finish in your browser.</li>
+<li>Pick how it should phrase your docs, for example <strong>Short and plain</strong>, and choose <strong>Turn on AI</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/dialog-welcome.png" width="659" height="551" alt="Turn on AI"><figcaption>Which AI, and how it should phrase your docs</figcaption></figure>
+<p>This also agrees to send code of the open solution to that AI. In any other solution ShinyDoc asks first (<a href="concepts.htm#how-ai-is-used">how AI is used</a>).</p>
+<blockquote>
+<p>No AI on this boat? Skip to <a href="#6-see-what-readers-will-see">step 6</a>. Everything else works without it.</p>
+</blockquote>
+<h2 id="5-ask-for-the-comment-and-an-example">5. Ask for the comment and an example</h2>
+<ol>
+<li>Delete the comment of step 3, and put the caret on <code>CalculateRate</code>.</li>
+<li>Press <strong>Ctrl+Shift+D</strong>, or right-click and choose <strong>Shiny Doc ▸ Document with AI...</strong> (in VS Code: <strong>ShinyDoc ▸ Document with AI...</strong>).</li>
+<li>Tick <strong>Include an example</strong> and press <strong>Enter</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/dialog-document-ai.png" width="659" height="256" alt="Document with AI"><figcaption>Use AI is ticked; tick Include an example too</figcaption></figure>
+<p>After a few seconds the comment is there. Now it can say that express parcels cost more and that the weight must be above zero, because that is in the code. The example follows once it compiles for your project. One that does not compile is never inserted.</p>
+<h2 id="6-see-what-readers-will-see">6. See what readers will see</h2>
+<p>Choose <strong>Extensions ▸ Shiny Doc ▸ Docs Hub</strong> and the <strong>Comment</strong> tab. It shows the comment at the caret as your help site will, and lets you edit each part as a field.</p>
+<figure class="sd-image"><img src="../media/hub-comment.png" width="1100" height="820" alt="The Comment tab"><figcaption>The comment at the caret, as your readers will see it</figcaption></figure>
+<h2 id="7-break-it-on-purpose">7. Break it on purpose</h2>
+<p>Type <code>isPriority</code> over the parameter <code>isExpress</code>, in the signature and the code but not in the comment. Dots appear under the method's name: the comment no longer fits. Press <strong>Ctrl+.</strong> and choose <strong>Sync comment with signature</strong>.</p>
+<p>That is the point of ShinyDoc: it writes the comment, and it notices when the code moves on without it.</p>
+<h2 id="shiny-what-now">Shiny. What now?</h2>
+<ul>
+<li>The other 400 methods: <a href="tutorial-whole-solution.htm">Document a whole solution</a>.</li>
+<li>Other words from the templates: <a href="howto-customise-template.htm">Customise a template</a>.</li>
+<li>Files AI must never see: <a href="howto-never-send.htm">Keep code away from AI</a>.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="tutorials.htm"><small>Previous</small><span>Tutorials</span></a>
+<a class="sd-next" rel="next" href="tutorial-whole-solution.htm"><small>Next</small><span>2. Document a whole solution</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

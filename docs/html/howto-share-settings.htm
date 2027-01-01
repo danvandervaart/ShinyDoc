@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share settings with your team - ShinyDoc</title>
+<meta name="Help.Id" content="howto-share-settings">
+<meta name="description" content="Everything your team should agree on (the templates, the style guide, word lists, the team dictionary, the privacy rules, the help site) can live in one folder beside the solution, .shinydoc\, committed with your code. Everyone who opens the solution gets it, and a team can lock privacy settings so nobody loosens them.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-share-settings.htm" aria-current="page">Share settings with your team</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Share settings with your team</h1>
+<div class="sd-summary sd-text">Everything your team should agree on (the templates, the style guide, word lists, the team dictionary, the privacy rules, the help site) can live in one folder beside the solution, <strong><code>.shinydoc\</code></strong>, committed with your code. Everyone who opens the solution gets it, and a team can lock privacy settings so nobody loosens them.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#your-docs-share-them-with-save">Your docs: share them with Save</a></li>
+<li><a href="#other-settings-ai-and-writing">Other settings: AI and writing</a></li>
+<li><a href="#what-else-goes-in-shinydoc">What else goes in .shinydoc\</a></li>
+<li><a href="#lock-a-setting">Lock a setting</a></li>
+<li><a href="#the-solutions-ai-policy">The solution's AI policy</a></li>
+<li><a href="#hand-settings-to-one-colleague">Hand settings to one colleague</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Solution Settings...</strong> and <strong>Settings</strong> are behind the <strong>ShinyDoc icon in the left bar</strong>. The files are the same, so a team can use both editors.</p>
+</blockquote>
+<h2 id="your-docs-share-them-with-save">Your docs: share them with Save</h2>
+<ol>
+<li>Open <strong>Extensions ▸ Shiny Doc ▸ Solution Settings...</strong>.</li>
+<li>Change what you like and choose <strong>Save</strong>. On <strong>Templates</strong> and <strong>Comments</strong>, leave <strong>Applies to</strong> at <strong>This solution</strong>.</li>
+<li>Commit the <code>.shinydoc</code> folder with your code.</li>
+</ol>
+<p>That is all: the help site's look, the templates, the words and what needs a comment are now the same for everyone. More: <a href="solution-settings.htm#share-it-with-your-team">Solution Settings</a>.</p>
+<h2 id="other-settings-ai-and-writing">Other settings: AI and writing</h2>
+<figure class="sd-image"><img src="../media/n14-settings.png" width="1100" height="724" alt="Settings"><figcaption>Applies to: All my solutions, or This solution for everyone who works on it</figcaption></figure>
+<ol>
+<li>Open <strong>Extensions ▸ Shiny Doc ▸ Settings</strong>.</li>
+<li>At the top, set <strong>Applies to</strong> to <strong>This solution</strong>.</li>
+<li>Change the setting and choose <strong>Save</strong>. The values are saved in <code>.shinydoc\settings.json</code> beside the solution.</li>
+<li>Commit the <code>.shinydoc</code> folder with your code.</li>
+</ol>
+<p>Your team's value wins over what a colleague has set for <strong>All my solutions</strong>. A line under the setting then says <em>Set by your team</em>.</p>
+<p>For ghost text and what is sent to an AI engine, a team's value counts only where it is stricter than your colleague's own. What is looser stays out of the team's file: ShinyDoc keeps it for you only, or does not change it. An <strong>AI engine</strong> you choose for the solution is for colleagues who have chosen none, and ShinyDoc asks each of them before anything is sent. See <a href="concepts.htm#settings-scopes-and-locks">scopes and locks</a>.</p>
+<blockquote>
+<p><strong>Tip:</strong> <strong>Settings ▸ Team and files ▸ Team settings file ▸ Create...</strong> creates the <code>.shinydoc</code> folder when the solution has none yet.</p>
+</blockquote>
+<h2 id="what-else-goes-in-shinydoc">What else goes in <code>.shinydoc\</code></h2>
+<div class="sd-table"><table>
+<thead><tr><th>File or folder</th><th>What it holds</th><th>Written by</th></tr></thead>
+<tbody>
+<tr><td><code>settings.json</code></td><td>The team's settings and locks</td><td>Solution Settings ▸ Comments, and Settings, with <strong>This solution</strong></td></tr>
+<tr><td><code>templates.json</code></td><td>The team's templates and rules</td><td>Solution Settings ▸ Templates</td></tr>
+<tr><td><code>style.json</code></td><td>The style guide</td><td>The <a href="howto-style-guide.htm">style guide assistant</a></td></tr>
+<tr><td><code>dictionary.txt</code></td><td>The team dictionary, one word per line</td><td><strong>Add to the team dictionary</strong></td></tr>
+<tr><td><code>tags.json</code></td><td>The <a href="solution-settings.htm#tags">tags</a> that mark code</td><td>Solution Settings ▸ Tags</td></tr>
+<tr><td><code>namespaces.json</code></td><td>Namespace summaries for the help site</td><td>Help site ▸ What to include ▸ Namespaces</td></tr>
+<tr><td><code>sites\</code>, <code>images\</code></td><td>The help sites, their logos</td><td>Solution Settings and the <a href="howto-build-site.htm">Help site</a> window</td></tr>
+<tr><td><code>shinydoc.json</code></td><td>The solution's AI policy</td><td>You, by hand (below)</td></tr>
+</tbody></table></div>
+<h2 id="lock-a-setting">Lock a setting</h2>
+<p>A lock in the team file keeps a setting at the team's value for everyone. Where a setting has a stricter direction, as the privacy settings do, people can still make it stricter, never looser.</p>
+<ol>
+<li>Set the value for <strong>This solution</strong> (above).</li>
+<li>Open <code>.shinydoc\settings.json</code>. Your value is under <code>"values"</code>, by its id, for example <code>"ai.blankSecrets": true</code>.</li>
+<li>
+<p>Add the same id to the <code>"locks"</code> list beside <code>"values"</code> (create the list when the file has none, and leave the rest of the file as it is):</p>
+<figure class="sd-code" data-lang="JSON">
+<figcaption>JSON</figcaption>
+<pre><code>  <span class="sd-a">"values"</span>: { <span class="sd-a">"ai.blankSecrets"</span>: <span class="sd-k">true</span> },
+  <span class="sd-a">"locks"</span>: [ <span class="sd-s">"ai.blankSecrets"</span> ]</code></pre>
+</figure>
+</li>
+<li>Commit the file.</li>
+</ol>
+<p>A locked value says <em>Locked by your team</em>. In Solution Settings, <strong>Change it for everyone</strong> stands beside it. Trying to loosen it is refused with "The team's settings lock this value: it can be made stricter here, not looser." For the <strong>Files never sent</strong> list, people can add patterns but not remove the team's, with a lock or without.</p>
+<h2 id="the-solutions-ai-policy">The solution's AI policy</h2>
+<p><code>.shinydoc\shinydoc.json</code> limits what AI may do in this solution, whatever anyone's settings say. ShinyDoc always applies the stricter of the two:</p>
+<figure class="sd-code" data-lang="JSON">
+<figcaption>JSON</figcaption>
+<pre><code>{
+  <span class="sd-a">"version"</span>: <span class="sd-n">1</span>,
+  <span class="sd-a">"policy"</span>: {
+    <span class="sd-a">"allowedProviders"</span>: [ <span class="sd-s">"claude"</span> ],
+    <span class="sd-a">"neverSend"</span>: [ <span class="sd-s">"**/Keys/**"</span> ],
+    <span class="sd-a">"confirmAbove"</span>: <span class="sd-n">50</span>,
+    <span class="sd-a">"blankSecrets"</span>: <span class="sd-k">true</span>,
+    <span class="sd-a">"allowRequestLog"</span>: <span class="sd-k">false</span>,
+    <span class="sd-a">"allowChatCode"</span>: <span class="sd-k">false</span>
+  }
+}</code></pre>
+</figure>
+<ul>
+<li><code>allowedProviders</code>: the engines allowed in this solution (<code>claude</code>, <code>copilot</code>);</li>
+<li><code>neverSend</code>: more never-send patterns, added to everyone's list;</li>
+<li><code>confirmAbove</code>: batches above this many elements ask first (the smaller of this and the setting wins);</li>
+<li><code>blankSecrets</code>, <code>requireConsent</code>: <code>true</code> forces them on;</li>
+<li><code>allowRequestLog</code>: <code>false</code> forbids the <a href="howto-request-log.htm">request log</a> and Ask's kept history;</li>
+<li><code>allowChatCode</code>: <code>false</code> stops Ask from sending code.</li>
+</ul>
+<h2 id="hand-settings-to-one-colleague">Hand settings to one colleague</h2>
+<p>For settings that are not the team's, export a <strong>settings bundle</strong>: <strong>Settings ▸ Team and files ▸ Settings bundle ▸ Export or import...</strong>. Choose the categories and scopes, save the file, and your colleague imports it there and ticks what to take. See <a href="import-and-share.htm">Settings bundles</a>.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-command-line.htm"><small>Previous</small><span>Use ShinyDoc from the command line</span></a>
+<a class="sd-next" rel="next" href="howto-import-ghostdoc.htm"><small>Next</small><span>Import your GhostDoc settings</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

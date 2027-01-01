@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customise a template - ShinyDoc</title>
+<meta name="Help.Id" content="howto-customise-template">
+<meta name="description" content="A template holds the sentences ShinyDoc writes while AI is off, or when you take the tick from Use AI. There is one for each kind of code: methods, properties, classes and so on. Change a sentence, and new comments use it.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-customise-template.htm" aria-current="page">Customise a template</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Customise a template</h1>
+<div class="sd-summary sd-text">A template holds the sentences ShinyDoc writes while AI is off, or when you take the tick from <strong>Use AI</strong>. There is one for each kind of code: methods, properties, classes and so on. Change a sentence, and new comments use it.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#one-example">One example</a></li>
+<li><a href="#edit-a-template">Edit a template</a><ul><li><a href="#async-methods">Async methods</a></li><li><a href="#tests">Tests</a></li></ul></li>
+<li><a href="#a-rule-for-a-special-case">A rule for a special case</a></li>
+<li><a href="#add-a-rule-by-describing-it">Add a rule by describing it</a></li>
+<li><a href="#teach-by-example">Teach by example</a></li>
+<li><a href="#whole-template">Whole template</a></li>
+<li><a href="#for-the-solution-or-for-all-yours">For the solution or for all yours</a></li>
+<li><a href="#undo-a-change">Undo a change</a></li>
+<li><a href="#switch-a-kind-off">Switch a kind off</a></li>
+<li><a href="#words-the-templates-use">Words the templates use</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Solution Settings...</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>; <strong>Edit the Template for This</strong> is under right-click ▸ <strong>ShinyDoc</strong>.</p>
+</blockquote>
+<h2 id="one-example">One example</h2>
+<p><strong>1. Your code.</strong> A method without a comment:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-k">public decimal</span> CalculateWeight(<span class="sd-t">Parcel</span> parcel)</code></pre>
+</figure>
+<p><strong>2. The sentence.</strong> On the <strong>Templates</strong> page, <strong>Method</strong> has this sentence under <strong>Normally</strong>:</p>
+<blockquote>
+<p>[What it does].</p>
+</blockquote>
+<p>The words in <code>[brackets]</code> come from your code: here, from the name <code>CalculateWeight</code>. The other words are yours to change. Type some behind the bracket:</p>
+<blockquote>
+<p>[What it does] for the shipping desk.</p>
+</blockquote>
+<p>The line below the box shows at once how it reads: <em>For example: Calculates the weight for the shipping desk.</em></p>
+<p><strong>3. The comment.</strong> Choose <strong>Save</strong>, put the caret on the method and press <strong>Ctrl+Shift+D</strong>:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;</span>
+<span class="sd-c">/// Calculates the weight for the shipping desk.</span>
+<span class="sd-c">/// &lt;/summary&gt;</span>
+<span class="sd-c">/// &lt;param name="parcel"&gt;The parcel.&lt;/param&gt;</span>
+<span class="sd-c">/// &lt;returns&gt;The weight.&lt;/returns&gt;</span>
+<span class="sd-k">public decimal</span> CalculateWeight(<span class="sd-t">Parcel</span> parcel)</code></pre>
+</figure>
+<p>Every method you document from now on gets the new sentence. Comments you already have stay as they are.</p>
+<h2 id="edit-a-template">Edit a template</h2>
+<ol>
+<li>Open <strong>Extensions ▸ Shiny Doc ▸ Solution Settings...</strong> and choose <strong>Templates</strong>. Or right-click the code and choose <strong>Shiny Doc ▸ Edit the Template for This</strong>: it opens the template that writes this comment.</li>
+<li>Pick the kind, for example <strong>Property</strong>.</li>
+<li>Change a sentence.</li>
+<li>Choose <strong>Try it on my code</strong> to see what it writes for your own code. Nothing is changed yet.</li>
+<li>Choose <strong>Save</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/solution-templates.png" width="1100" height="724" alt="Templates"><figcaption>The kinds of code on the left; the sentences of the selected one on the right</figcaption></figure>
+<p>A bracket is one piece. Leave it as it is, move it or take it out, but don't change the words inside it. A capital in the bracket gives a capital in the comment: <code>[What it does]</code> writes <em>Calculates</em>, <code>[what it does]</code> writes <em>calculates</em>.</p>
+<h3 id="async-methods">Async methods</h3>
+<p>Some kinds have more than one sentence. A method that can be awaited gets the one under <strong>Async methods</strong>.</p>
+<p><strong>1. Your code:</strong></p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-k">public</span> <span class="sd-t">Task</span>&lt;<span class="sd-t">Shipment</span>&gt; SendParcelAsync(<span class="sd-t">Parcel</span> parcel, <span class="sd-t">CancellationToken</span> cancellationToken)</code></pre>
+</figure>
+<p><strong>2. The sentence.</strong> ShinyDoc's own is <code>Asynchronously [what it does].</code> Change it:</p>
+<blockquote>
+<p>[What it does] without blocking the caller.</p>
+</blockquote>
+<p><strong>3. The comment.</strong> Its summary was <em>Asynchronously sends the parcel.</em> Now it is:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;</span>
+<span class="sd-c">/// Sends the parcel without blocking the caller.</span>
+<span class="sd-c">/// &lt;/summary&gt;</span></code></pre>
+</figure>
+<h3 id="tests">Tests</h3>
+<p>A method marked as a test, for example with <code>[Fact]</code>, <code>[Test]</code> or <code>[TestMethod]</code>, gets the sentence under <strong>Tests</strong>.</p>
+<p><strong>1. Your code:</strong></p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code>[<span class="sd-t">Fact</span>]
+<span class="sd-k">public void</span> EmptyParcelIsRefused()</code></pre>
+</figure>
+<p><strong>2. The sentence.</strong> ShinyDoc's own is <code>Tests that [what the name says].</code> Change it:</p>
+<blockquote>
+<p>Checks that [what the name says].</p>
+</blockquote>
+<p><strong>3. The comment:</strong></p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;</span>
+<span class="sd-c">/// Checks that [empty parcel is refused].</span>
+<span class="sd-c">/// &lt;/summary&gt;</span></code></pre>
+</figure>
+<p>Here the brackets stay in the comment. ShinyDoc took the words straight from the name, so read them, make them a good sentence and delete the brackets.</p>
+<h2 id="a-rule-for-a-special-case">A rule for a special case</h2>
+<p><strong>Add a rule</strong> gives some of your code its own sentence. For example: every method whose name starts with <em>Load</em> reads from the database, and the comment should say so.</p>
+<p><strong>1. Your code:</strong></p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-k">public</span> <span class="sd-t">Shipment</span> LoadShipment(<span class="sd-k">string</span> trackingNumber)</code></pre>
+</figure>
+<p><strong>2. The rule.</strong> Pick <strong>Method</strong>, choose <strong>Add a rule</strong> and fill in three boxes:</p>
+<div class="sd-table"><table>
+<thead><tr><th>Box</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><strong>Rule</strong></td><td><code>Load methods</code> (a name for you to recognise it)</td></tr>
+<tr><td><strong>Is for</strong></td><td><code>name starts with Load</code></td></tr>
+<tr><td><strong>Normally</strong></td><td><code>[What it does] from the database.</code></td></tr>
+</tbody></table></div>
+<p><strong>3. The comment.</strong> After <strong>Save</strong>, the summary is no longer <em>Loads the shipment.</em> but:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;</span>
+<span class="sd-c">/// Loads the shipment from the database.</span>
+<span class="sd-c">/// &lt;/summary&gt;</span></code></pre>
+</figure>
+<p><code>CalculateWeight</code> does not start with <em>Load</em>, so it keeps its sentence.</p>
+<ul>
+<li><strong>The first rule that fits writes the comment.</strong> The arrows beside the list move a rule up or down. The last rule is for everything else.</li>
+<li><strong>A new rule starts as a copy</strong> of the rule you had selected, with all its sentences. If you also have async <em>Load</em> methods, change <strong>Async methods</strong> in the rule too.</li>
+<li><strong>Other things to type in Is for:</strong> <code>returns void</code>, <code>type is bool</code>, <code>access is public</code>, <code>is static</code>. Join two with <code>and</code>: <code>name starts with Load and returns value</code>.</li>
+</ul>
+<h2 id="add-a-rule-by-describing-it">Add a rule by describing it</h2>
+<p><strong>Describe a rule...</strong> lets AI write the rule. You say in your own words what you want.</p>
+<p><strong>1. Your code:</strong></p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-k">public bool</span> IsDelivered { <span class="sd-k">get</span>; <span class="sd-k">set</span>; }</code></pre>
+</figure>
+<p><strong>2. What you say.</strong> Choose <strong>Describe a rule...</strong> and type, for example:</p>
+<blockquote>
+<p>The comment of a Boolean property starts with "True when"</p>
+</blockquote>
+<p>AI proposes a rule, and you see what it does to your own code before you take it. An example of a proposal (yours can differ):</p>
+<div class="sd-table"><table>
+<tbody>
+<tr><td>For</td><td>Boolean properties</td></tr>
+<tr><td>How many</td><td>Matches 23 elements in this solution</td></tr>
+<tr><td><code>Shipment.IsDelivered</code>, before</td><td>Gets or sets a value indicating whether the shipment is delivered.</td></tr>
+<tr><td><code>Shipment.IsDelivered</code>, with the rule</td><td>True when the shipment is delivered.</td></tr>
+</tbody></table></div>
+<p>Not quite right? Say what to change, for example <em>only public properties</em>, and choose <strong>Refine</strong>.</p>
+<p><strong>3. The comment.</strong> Choose <strong>Add the rule</strong>. It stands on the page, before the other rules. Choose <strong>Save</strong> to keep it. From then on <strong>Document This</strong> writes, without AI:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;</span>
+<span class="sd-c">/// True when the shipment is delivered.</span>
+<span class="sd-c">/// &lt;/summary&gt;</span></code></pre>
+</figure>
+<figure class="sd-image"><img src="../media/dialog-add-rule.png" width="659" height="613" alt="Adding a rule by describing it"><figcaption>A proposal: what the rule is for, what it writes, and your own code before and after</figcaption></figure>
+<h2 id="teach-by-example">Teach by example</h2>
+<p><strong>Teach by example...</strong> goes the other way round: you show comments you like, and AI finds the sentence behind them.</p>
+<p><strong>1. Your code, with the comments you want:</strong></p>
+<div class="sd-table"><table>
+<thead><tr><th>Property</th><th>The comment you type</th></tr></thead>
+<tbody>
+<tr><td><code>TrackingNumber</code></td><td><code>&lt;summary&gt;Holds the tracking number.&lt;/summary&gt;</code></td></tr>
+<tr><td><code>DeliveryDate</code></td><td><code>&lt;summary&gt;Holds the delivery date.&lt;/summary&gt;</code></td></tr>
+</tbody></table></div>
+<p><strong>2. The sentence.</strong> AI writes a template from them, and ShinyDoc checks that it gives your comments back. An example of a result:</p>
+<blockquote>
+<p>Holds [the name].</p>
+</blockquote>
+<p><strong>3. The comment.</strong> Choose <strong>Use this template</strong>, then <strong>Save</strong>. A property AI never saw, <code>TotalWeight</code>, gets:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;</span>
+<span class="sd-c">/// Holds the total weight.</span>
+<span class="sd-c">/// &lt;/summary&gt;</span></code></pre>
+</figure>
+<p>All the steps: <a href="howto-teach-template.htm">Teach a template by example</a>.</p>
+<h2 id="whole-template">Whole template</h2>
+<p><strong>Sentences</strong> has what most people change. <strong>Whole template</strong>, beside it, has the rest of the comment too: parameters, return value, exceptions and remarks. For example, the text for a cancellation token.</p>
+<p><strong>1. Your code:</strong></p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-k">public</span> <span class="sd-t">Task</span>&lt;<span class="sd-t">Shipment</span>&gt; SendParcelAsync(<span class="sd-t">Parcel</span> parcel, <span class="sd-t">CancellationToken</span> cancellationToken)</code></pre>
+</figure>
+<p><strong>2. The template.</strong> Pick <strong>Method</strong>, choose <strong>Whole template</strong> and find these two lines:</p>
+<figure class="sd-code">
+<pre><code>{{ else if p.role is cancellation }}
+The token to monitor for cancellation requests.</code></pre>
+</figure>
+<p>Change the second one to <code>Stops the work when it is cancelled.</code></p>
+<p><strong>3. The comment.</strong> After <strong>Save</strong>, that line of the comment is:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;param name="cancellationToken"&gt;Stops the work when it is cancelled.&lt;/param&gt;</span></code></pre>
+</figure>
+<p>What stands in <code>{{ }}</code> comes from your code, or decides which line is written. <strong>How to write a template</strong>, below the box, lists all of it. If something is wrong, a red line says what.</p>
+<h2 id="for-the-solution-or-for-all-yours">For the solution or for all yours</h2>
+<p><strong>Applies to</strong>, at the top of the page, says who gets your change:</p>
+<ul>
+<li><strong>This solution:</strong> everyone who works on it. It is saved in the <code>.shinydoc</code> folder; commit that with your code.</li>
+<li><strong>All my solutions:</strong> only you, in every solution that has no template of its own.</li>
+</ul>
+<h2 id="undo-a-change">Undo a change</h2>
+<ul>
+<li><strong>Discard changes</strong> puts back what was saved last.</li>
+<li><strong>Earlier versions</strong> shows what you saved before. Choose <strong>Show</strong> beside one, then <strong>Save</strong>.</li>
+<li><strong>Back to ShinyDoc's own</strong> drops your version.</li>
+</ul>
+<h2 id="switch-a-kind-off">Switch a kind off</h2>
+<p>The switch beside a kind turns it off: ShinyDoc then writes no comments for it. For example, switch <strong>Field</strong> off when you don't comment fields. <strong>File header</strong> and <strong>Namespace</strong> start switched off.</p>
+<h2 id="words-the-templates-use">Words the templates use</h2>
+<p>ShinyDoc makes words of your names: <code>CustomerId</code> becomes <em>the ID of the customer</em>. <strong>Solution Settings ▸ Comments ▸ Words</strong> has two lists for it: <strong>Short forms</strong> and <strong>Prefixes to ignore in names</strong> (<a href="solution-settings.htm#word-lists">word lists</a>). Your company name, for file headers, is under <strong>Templates ▸ File header</strong>.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-style-guide.htm"><small>Previous</small><span>Set your team's style guide</span></a>
+<a class="sd-next" rel="next" href="howto-teach-template.htm"><small>Next</small><span>Teach a template by example</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review and accept AI proposals - ShinyDoc</title>
+<meta name="Help.Id" content="howto-review-proposals">
+<meta name="description" content="Batch runs with AI, improvements, Health fixes and the help site's summaries don't write into your code directly: they wait in Review, in the Docs hub, until you decide. Each accept is one undo step, and every applied change stays in History.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-review-proposals.htm" aria-current="page">Review and accept AI proposals</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Review and accept AI proposals</h1>
+<div class="sd-summary sd-text">Batch runs with AI, improvements, Health fixes and the help site's summaries don't write into your code directly: they wait in <strong>Review</strong>, in the Docs hub, until you decide. Each accept is one undo step, and every applied change stays in History.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#steps">Steps</a></li>
+<li><a href="#when-a-proposal-could-not-be-written">When a proposal could not be written</a></li>
+<li><a href="#regenerate-a-proposal">Regenerate a proposal</a></li>
+<li><a href="#several-queues">Several queues</a></li>
+<li><a href="#take-something-back">Take something back</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Docs Hub</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>, and opens as a tab.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/hub-review.png" width="1100" height="820" alt="Review with the proposals of a batch"><figcaption>Proposals by file; each part has Accept and Reject</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open the Docs hub's <strong>Review</strong> tab. The number on the tab is how many proposals wait. An InfoBar also tells you when new proposals are ready, with <strong>Open Review</strong>.</li>
+<li>On the left, pick a proposal. They are grouped by file and filtered by <strong>Ready</strong>, <strong>Applied</strong> and <strong>Failed</strong>; each shows the element, the kind of change, how many parts it has, and how confident the engine is.</li>
+<li>On the right, read each part: the old text, the new text, and a badge that says why it is there (<em>missing</em>, <em>from the code</em>, <em>clarity: ...</em>). <strong>Why</strong> lists the facts from the code the proposal rests on.</li>
+<li>
+<p>Decide:</p>
+<ul>
+<li><strong>Accept</strong> or <strong>Reject</strong> a part, or <strong>Space</strong> to include or leave out the selected part;</li>
+<li><strong>Enter</strong> accepts the proposal, <strong>Delete</strong> rejects it, <strong>Up</strong> and <strong>Down</strong> move to the next one;</li>
+<li><strong>Save 1 file</strong> shows once you accepted something, and saves the files it went into;</li>
+<li><strong>Accept all ... and save</strong> writes every waiting proposal into your code and saves the files. Parts you rejected stay out. <strong>Reject all</strong> turns down everything that waits, and asks first.</li>
+</ul>
+</li>
+<li>An InfoBar confirms what you accepted, with <strong>Undo</strong> and <strong>View in History</strong>. After <strong>Accept all</strong> it is one message for everything, with <strong>Undo all</strong>.</li>
+</ol>
+<h2 id="when-a-proposal-could-not-be-written">When a proposal could not be written</h2>
+<p>It is under <strong>Failed</strong>, with the reason, for example that you changed the comment meanwhile. Select it and choose <strong>Try again</strong>, or <strong>Regenerate</strong> for a new proposal.</p>
+<h2 id="regenerate-a-proposal">Regenerate a proposal</h2>
+<p>Type an instruction in the box under the proposal ("shorter", "mention thread safety") and choose <strong>Regenerate</strong>. The new proposal replaces the old one; nothing was written yet.</p>
+<h2 id="several-queues">Several queues</h2>
+<p>Each batch, improvement or Health fix is a <strong>queue</strong>: a chip above the list. Click a chip to switch; each queue keeps its decisions. What waits stays until you decide, also when you close the editor and open the solution again. A running batch shows its progress on its chip and in the Docs hub's header, with <strong>Pause</strong>, <strong>Resume</strong>, <strong>Cancel</strong> and <strong>Retry failed</strong> in its job bar.</p>
+<h2 id="take-something-back">Take something back</h2>
+<ul>
+<li><strong>Undo all</strong>, in the message after <strong>Accept all</strong>, takes back everything it wrote.</li>
+<li><strong>Ctrl+Z</strong> in the editor undoes the last applied change.</li>
+<li><strong>Review ▸ History</strong> lists every applied change for 90 days. <strong>Revert</strong> takes one back while the text is still what ShinyDoc wrote.</li>
+<li><strong>Undo the whole job</strong> (in a batch's job bar) reverts every applied change of that batch.</li>
+</ul>
+<p>See <a href="hub-review.htm">Review</a> for every part of the screen, and <a href="concepts.htm#the-review-queue">the review queue</a> for how it works.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-improve-comment.htm"><small>Previous</small><span>Improve a comment</span></a>
+<a class="sd-next" rel="next" href="howto-exclude.htm"><small>Next</small><span>Exclude members or files</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

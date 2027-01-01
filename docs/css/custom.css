@@ -1,0 +1,21 @@
+/* Browncoat: a lamp somewhere above the page, as in ShinyClaude's guide. */
+:root[data-theme="dark"] body {
+    background-image: radial-gradient(1200px 600px at 80% -10%, #3a2817 0%, transparent 60%);
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="dark"] strong { color: #fff3dc; }
+
+/* The pictures of the screens stand a little above the page. */
+main figure img, main p > img {
+    border: 1px solid var(--sd-line);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .35);
+}
+
+main figcaption { font-style: italic; }
+
+/* The start page has a card for the places to begin. The how-tos and the screens are in the menus and the contents. */
+.sd-rows > div:has(> dt > a:is([href*="html/howto-"], [href*="html/hub-"], [href$="/batch-run.htm"], [href$="/editor.htm"], [href$="/help-site.htm"],
+    [href$="/import-and-share.htm"], [href$="/notifications.htm"], [href$="/palette.htm"], [href$="/settings.htm"], [href$="/solution-settings.htm"],
+    [href$="/style-guide.htm"], [href$="/teach-template.htm"], [href$="/welcome.htm"])) { display: none !important; }

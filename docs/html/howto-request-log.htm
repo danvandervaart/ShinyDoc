@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See and clear what was sent - ShinyDoc</title>
+<meta name="Help.Id" content="howto-request-log">
+<meta name="description" content="ShinyDoc tells you what every AI action sent, right where you used it. If you want every request word for word, turn on the request log: it stays on your computer, and you can open or clear it at any time.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-request-log.htm" aria-current="page">See and clear what was sent</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>See and clear what was sent</h1>
+<div class="sd-summary sd-text">ShinyDoc tells you what every AI action sent, right where you used it. If you want every request word for word, turn on the request log: it stays on your computer, and you can open or clear it at any time.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#what-was-sent-after-each-action">What was sent, after each action</a></li>
+<li><a href="#keep-every-request-the-request-log">Keep every request: the request log</a></li>
+<li><a href="#clear-it">Clear it</a></li>
+<li><a href="#usage">Usage</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Settings</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>. What was sent is also a line in <strong>View ▸ Output ▸ ShinyDoc</strong>.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/hub-comment-sent.png" width="1100" height="820" alt="What was sent, in the trust strip"><figcaption>After Document This: the kind of data, files, elements, size and tokens, and secrets blanked</figcaption></figure>
+<h2 id="what-was-sent-after-each-action">What was sent, after each action</h2>
+<p>At the bottom of the Docs hub, the Help site and the AI dialogs, the <strong>trust strip</strong> names your engine and model and, after an AI action, a line such as <em>Sent code: 1 file, 3 elements, 3,590 tokens · 2 secrets blanked</em>.</p>
+<ol>
+<li>Click the line to open the details: the kind of data (settings and rules, names, documentation or code), the engine and the model that answered, the files, the elements, the size in characters and tokens, how many secrets were blanked, and every request.</li>
+<li>Each tab of the Docs hub shows its own last action. An action that sent nothing says <strong>Nothing was sent</strong>.</li>
+</ol>
+<p>Actions in the code editor (<strong>Document with AI...</strong>, <strong>Add Example</strong>, the light bulb) show the short form in Visual Studio's status bar.</p>
+<blockquote>
+<p><strong>Tip:</strong> Secrets are only counted. Their values are blanked before sending and are never shown or kept.</p>
+</blockquote>
+<h2 id="keep-every-request-the-request-log">Keep every request: the request log</h2>
+<ol>
+<li>Open <strong>Settings ▸ AI</strong> and turn on <strong>Keep a log of what was sent</strong> (off by default), then choose <strong>Save</strong>.</li>
+<li>From then on every request is kept as it went to the engine, after secrets were blanked: when, engine and model, what it was for, the kind of data, the files and elements, the tokens and the full text; not the answers.</li>
+<li><strong>Open folder</strong>, beside the switch, shows the files: one per day, in the solution's <code>.vs\ShinyDoc\requests</code> folder, kept 30 days and 50 MB at most.</li>
+</ol>
+<p>While the log is on, Ask also keeps your questions and its answers, in <code>.vs\ShinyDoc\chat</code>.</p>
+<h2 id="clear-it">Clear it</h2>
+<ul>
+<li><strong>Clear...</strong>, beside the same switch, deletes this solution's logged requests and the questions and answers Ask kept with them.</li>
+<li>Turning the log off deletes Ask's history too.</li>
+</ul>
+<p>A team can forbid the log for a solution in <code>.shinydoc\shinydoc.json</code> (<code>"allowRequestLog": false</code>).</p>
+<h2 id="usage">Usage</h2>
+<p><strong>Docs hub ▸ Review ▸ Usage</strong> counts requests and tokens per engine (this month and today) and per feature. The engines run on your own subscriptions, so usage is never shown as money.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-never-send.htm"><small>Previous</small><span>Keep code away from AI</span></a>
+<a class="sd-next" rel="next" href="howto-theme.htm"><small>Next</small><span>Change the theme</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

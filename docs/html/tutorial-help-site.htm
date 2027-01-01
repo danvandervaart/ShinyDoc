@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Build and publish a help site - ShinyDoc</title>
+<meta name="Help.Id" content="tutorial-help-site">
+<meta name="description" content="Can't stop the signal. You turn your comments into a website, give it your logo and colours, add a page of your own and put it where your readers are.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="tutorials.htm">Tutorials</a>
+<ul>
+<li><a class="sd-entry" href="tutorial-help-site.htm" aria-current="page">3. Build and publish a help site</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><a href="tutorials.htm">Tutorials</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>3. Build and publish a help site</h1>
+<div class="sd-summary sd-text"><em>Can't stop the signal.</em> You turn your comments into a website, give it your logo and colours, add a page of your own and put it where your readers are.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#1-add-the-site">1. Add the site</a></li>
+<li><a href="#2-choose-what-is-in-it">2. Choose what is in it</a></li>
+<li><a href="#3-build-it-before-you-polish-it">3. Build it, before you polish it</a></li>
+<li><a href="#4-give-it-your-colours">4. Give it your colours</a></li>
+<li><a href="#5-write-a-page-of-your-own">5. Write a page of your own</a></li>
+<li><a href="#6-check-it">6. Check it</a></li>
+<li><a href="#7-publish-it">7. Publish it</a></li>
+<li><a href="#next">Next</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<p><strong>You need</strong> a solution with some comments, and .NET 10 or later. Every .NET workload of Visual Studio 2026 installs that.</p>
+<h2 id="1-add-the-site">1. Add the site</h2>
+<ol>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Build Help Site</strong>.</li>
+<li>Choose <strong>Add a help site</strong>, type a name such as <em>Public API</em>, and press <strong>Enter</strong>.</li>
+</ol>
+<h2 id="2-choose-what-is-in-it">2. Choose what is in it</h2>
+<p>On <strong>What to include</strong>, tick the projects your readers use. Test projects are left out already. A new site shows public code only; below the projects you can add to that, or leave out a single type (<a href="howto-choose-published.htm">more</a>).</p>
+<figure class="sd-image"><img src="../media/helpsite-api.png" width="1100" height="724" alt="What to include"><figcaption>Projects, and what the site shows of them</figcaption></figure>
+<h2 id="3-build-it-before-you-polish-it">3. Build it, before you polish it</h2>
+<p>Choose <strong>Build</strong> at the top right. A bar shows how far it is. When it is done, choose <strong>Open site</strong>.</p>
+<figure class="sd-image"><img src="../media/helpsite-build.png" width="1100" height="724" alt="The Build tab"><figcaption>The result, and the problems on the site</figcaption></figure>
+<p>There it is: a page for every type and member, a menu, and a search that forgives typing errors. It works opened from disk, so you can look at it without a web server.</p>
+<h2 id="4-give-it-your-colours">4. Give it your colours</h2>
+<ol>
+<li>Choose <strong>Title, logo and colours...</strong>. That opens <strong>Solution Settings</strong>.</li>
+<li>On <strong>Title, header and footer</strong>, type a title, for example <em>Pelican Parcel SDK</em>.</li>
+<li>On <strong>Logo and colours</strong>, type your website's address under <strong>Match your website</strong> and choose <strong>Use its colours and logo</strong>. The sample page shows the result.</li>
+<li>On <strong>Site builder</strong>, look at the pictures under <strong>Page style</strong> and click the one you like. <strong>Shiny Doc</strong> suits a guide and an API on one site.</li>
+<li>Choose <strong>Save</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/solution-builder-portal.png" width="1100" height="724" alt="Page styles"><figcaption>Every page style, with a picture of a real site</figcaption></figure>
+<h2 id="5-write-a-page-of-your-own">5. Write a page of your own</h2>
+<p>An API reference says what each part does. A page of your own says where to begin.</p>
+<ol>
+<li>Back in <strong>Build Help Site</strong>, open <strong>Pages</strong>.</li>
+<li>Choose <strong>New page ▸ Blank Markdown page</strong> and call it <em>Ship your first parcel</em>. Or choose <strong>Draft with AI...</strong>, say what the page is for, and approve the outline.</li>
+<li>
+<p>Write a few lines, with an example:</p>
+<figure class="sd-code" data-lang="Markdown">
+<figcaption>Markdown</figcaption>
+<pre><code>Ask for a rate, then book the parcel.
+
+```csharp
+var rate = new RateCalculator().CalculateRate(2.5m, isExpress: true);
+```</code></pre>
+</figure>
+</li>
+<li>Tick <strong>Published</strong>, and move the page to the top with <strong>Alt+Up</strong>.</li>
+<li>Choose <strong>Build</strong> again, then <strong>Open site</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/helpsite-content.png" width="1100" height="724" alt="The Pages tab"><figcaption>Your pages and the table of contents</figcaption></figure>
+<h2 id="6-check-it">6. Check it</h2>
+<p>Under the result, <strong>Problems on the site</strong> lists broken links and missing images. The button beside each opens the page it is on. No list means no problems.</p>
+<h2 id="7-publish-it">7. Publish it</h2>
+<p>The site is a folder of plain files, so anything that can serve files can serve it.</p>
+<p><strong>To a folder, a file share or IIS:</strong> on <strong>Build</strong>, fill in <strong>Publish to</strong>, for example <code>\\docserver\docs\pelican</code>. Choose <strong>Save</strong>, then <strong>Publish</strong> (<a href="howto-publish-site.htm">more</a>).</p>
+<p><strong>To GitHub Pages:</strong></p>
+<ol>
+<li>Set <strong>Output folder</strong> to a folder <code>docs</code> at the top of your repository that holds nothing else, choose <strong>Save</strong>, and build.</li>
+<li>Add an empty file named <code>.nojekyll</code> to it, so that GitHub serves the files as they are. Later builds leave it there.</li>
+<li>Commit and push.</li>
+<li>On GitHub, open <strong>Settings ▸ Pages</strong>, choose <strong>Deploy from a branch</strong>, your branch and the folder <code>/docs</code>, and save.</li>
+</ol>
+<p><strong>From a build server:</strong> one command builds the same site on Windows, Linux or macOS:</p>
+<figure class="sd-code">
+<pre><code>shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API"</code></pre>
+</figure>
+<p><a href="howto-command-line.htm">The command line</a> says where to find the program and what it needs.</p>
+<h2 id="next">Next</h2>
+<ul>
+<li>Commit <code>.shinydoc\sites\</code>, and your team can build the site too.</li>
+<li>Compiled help, or DocFX's look? <a href="compatibility.htm">Choose another builder</a>.</li>
+<li>The website of this guide is made this way, by ShinyDoc.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="tutorial-whole-solution.htm"><small>Previous</small><span>2. Document a whole solution</span></a>
+<a class="sd-next" rel="next" href="tutorial-from-ghostdoc.htm"><small>Next</small><span>4. Move from GhostDoc</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

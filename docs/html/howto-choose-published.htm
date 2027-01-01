@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose what is and isn't published - ShinyDoc</title>
+<meta name="Help.Id" content="howto-choose-published">
+<meta name="description" content="On the Help site's What to include tab you choose which parts of your code appear in the site, without changing the code.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-choose-published.htm" aria-current="page">Choose what is and isn't published</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Choose what is and isn't published</h1>
+<div class="sd-summary sd-text">On the Help site's <strong>What to include</strong> tab you choose which parts of your code appear in the site, without changing the code.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#steps">Steps</a></li>
+<li><a href="#mark-code-in-its-comment">Mark code in its comment</a></li>
+<li><a href="#namespace-summaries">Namespace summaries</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Build Help Site</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<p><strong>For example:</strong> customers read your site, so leave <strong>Internal types and members</strong> unticked: your <code>internal</code> classes get no page. In a second site for your own team, tick it.</p>
+<p>Each site has its own choice, so a public reference and an internal handbook can publish different things from the same solution.</p>
+<figure class="sd-image"><img src="../media/helpsite-api.png" width="1100" height="724" alt="What to include"><figcaption>The projects, and what the site shows</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open <strong>Extensions ▸ Shiny Doc ▸ Build Help Site</strong> and choose the <strong>What to include</strong> tab. When the solution has several sites, pick one in <strong>Help site</strong> at the top first.</li>
+<li><strong>Projects:</strong> tick the projects to document. Test projects are left out until you tick them.</li>
+<li><strong>What the site shows:</strong> your public types and members are always there. Tick what else you want, for example <strong>Protected members</strong> when other developers extend your classes. Point at a box to read what it means.</li>
+<li>To leave out one type or member, choose the inner tab <strong>Single types and members</strong> and untick it (<a href="help-site.htm#single-types-and-members">more</a>).</li>
+<li>Choose <strong>Build</strong> (<a href="howto-build-site.htm">Build a help site</a>). It saves your choices first.</li>
+</ol>
+<p>Obsolete code and code with a tag stay out of the site until you tick them under <strong>Code with these tags</strong>.</p>
+<h2 id="mark-code-in-its-comment">Mark code in its comment</h2>
+<p>A tag in the comment says who the code is for:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;Writes the raw carrier response to the log.&lt;/summary&gt;</span>
+<span class="sd-c">/// &lt;internal/&gt;</span>
+<span class="sd-k">public void</span> DumpResponse()
+
+<span class="sd-c">/// &lt;summary&gt;Clears the rate cache between two tests.&lt;/summary&gt;</span>
+<span class="sd-c">/// &lt;exclude/&gt;</span>
+<span class="sd-k">public void</span> ResetForTests()</code></pre>
+</figure>
+<ul>
+<li><code>&lt;exclude/&gt;</code> is never on a site.</li>
+<li>Every other tag has a box under <strong>Code with these tags</strong>, and so has an attribute such as <code>[Obsolete]</code>. Tick it, and the site includes that code: for example <code>&lt;internal/&gt;</code> for your own team's handbook.</li>
+<li><code>&lt;developer/&gt;</code> and <code>[Obsolete]</code> are there from the start. <strong>Edit tags...</strong> opens the <a href="solution-settings.htm#tags">Tags</a> of the solution, where you add your own, such as <code>internal</code> or <code>[Beta]</code>.</li>
+</ul>
+<figure class="sd-image"><img src="../media/helpsite-api-tags.png" width="1100" height="724" alt="Code with these tags"><figcaption>A box for each tag: this site includes the code marked internal</figcaption></figure>
+<p>A tag on a class counts for its members too. Code with more than one tag is on the site when one of them is ticked. GhostDoc's <code>&lt;tags&gt;Internal&lt;/tags&gt;</code> means the same as <code>&lt;internal/&gt;</code>. The tags never show on a page.</p>
+<p>After a build, the <strong>Log</strong> says how much code each tag left out.</p>
+<h2 id="namespace-summaries">Namespace summaries</h2>
+<p>The inner tab <strong>Namespaces</strong> shows each namespace's summary. <strong>Draft missing summaries</strong> (AI) puts a proposal under each namespace without one, with <strong>Accept</strong> and <strong>Reject</strong>. Choose <strong>Save</strong> to keep them. The summaries are kept in <code>.shinydoc\namespaces.json</code>; commit it with your code.</p>
+<figure class="sd-image"><img src="../media/helpsite-api-namespaces.png" width="1100" height="724" alt="Namespaces"><figcaption>Namespace summaries, drafted with AI where missing</figcaption></figure>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-publish-site.htm"><small>Previous</small><span>Publish your help site</span></a>
+<a class="sd-next" rel="next" href="howto-command-line.htm"><small>Next</small><span>Use ShinyDoc from the command line</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

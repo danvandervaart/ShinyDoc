@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Works with GhostDoc, Sandcastle and DocFX - ShinyDoc</title>
+<meta name="Help.Id" content="compatibility">
+<meta name="description" content="ShinyDoc gets along with the tools you already have. It reads the comments in your code whatever wrote them, converts a solution's GhostDoc settings, and builds help sites with Sandcastle, DocFX or its own builder.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="compatibility.htm" aria-current="page">Works with GhostDoc, Sandcastle and DocFX</a></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Works with GhostDoc, Sandcastle and DocFX</h1>
+<div class="sd-summary sd-text">ShinyDoc gets along with the tools you already have. It reads the comments in your code whatever wrote them, converts a solution's <strong>GhostDoc</strong> settings, and builds help sites with <strong>Sandcastle</strong>, <strong>DocFX</strong> or its own builder.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#ghostdoc">GhostDoc</a></li>
+<li><a href="#sandcastle">Sandcastle</a></li>
+<li><a href="#docfx">DocFX</a></li>
+<li><a href="#or-shinydocs-own-builder">Or ShinyDoc's own builder</a></li>
+<li><a href="#the-names">The names</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<div class="sd-table"><table>
+<thead><tr><th>You have</th><th>What ShinyDoc does with it</th></tr></thead>
+<tbody>
+<tr><td>Comments GhostDoc, Visual Studio or a person wrote</td><td>Keeps them. They are ordinary XML comments</td></tr>
+<tr><td>GhostDoc help configurations and solution settings</td><td><a href="#ghostdoc">Converts them</a>; the original files are only read</td></tr>
+<tr><td>A Sandcastle site, <code>.chm</code> help or Help Viewer packages</td><td><a href="#sandcastle">Builds them with Sandcastle</a>, from your comments and pages</td></tr>
+<tr><td>A liking for DocFX's look</td><td><a href="#docfx">Builds the site with DocFX</a></td></tr>
+<tr><td>A solution open in Visual Studio here and VS Code there</td><td><a href="editors.htm">Works in both</a>, with the same settings</td></tr>
+</tbody></table></div>
+<h2 id="ghostdoc">GhostDoc</h2>
+<p>When a solution has GhostDoc files, <strong>Build Help Site</strong> asks once whether to convert them.</p>
+<div class="sd-table"><table>
+<thead><tr><th>From GhostDoc</th><th>Becomes</th></tr></thead>
+<tbody>
+<tr><td>Each help configuration, with its contents, pages, tokens, snippets and images</td><td>A ShinyDoc help site. Pages can keep their names, so links keep working</td></tr>
+<tr><td>The solution's settings and files to skip</td><td>The settings of your team, or yours only when GhostDoc's file was in <code>.vs</code></td></tr>
+<tr><td>The solution's dictionary</td><td>The team dictionary</td></tr>
+<tr><td>Comments already in your code</td><td>Stay as they are. <strong>Document This</strong> keeps your text and adds what is missing</td></tr>
+</tbody></table></div>
+<p>What is not converted: your personal GhostDoc settings, and a help theme of your own. The report of the conversion names everything that has no equivalent.</p>
+<ul>
+<li>The tutorial: <a href="tutorial-from-ghostdoc.htm">Move from GhostDoc</a></li>
+<li>The reference: <a href="howto-import-ghostdoc.htm">Convert a solution's GhostDoc settings</a></li>
+</ul>
+<h2 id="sandcastle">Sandcastle</h2>
+<p>Choose the box <strong>Sandcastle</strong> in <strong>Solution Settings ▸ Site builder</strong>. ShinyDoc then builds with the Sandcastle Help File Builder, which it downloads on the first build.</p>
+<ul>
+<li><strong>Choose it for</strong> compiled help (<code>.chm</code>), Help Viewer packages, or declarations in C++, F# or JavaScript.</li>
+<li>Topics in <strong>MAML</strong> work with every builder, and so do topics in Markdown.</li>
+<li>It needs <strong>Windows</strong>, with Visual Studio 2026 or its Build Tools. Only <code>.chm</code> needs Microsoft's HTML Help Workshop as well.</li>
+</ul>
+<h2 id="docfx">DocFX</h2>
+<p>Choose the box <strong>DocFX</strong> at the same place. ShinyDoc downloads DocFX on the first build (60 MB), hands it your comments and pages, and runs it.</p>
+<ul>
+<li><strong>Choose it for</strong> the look many open source projects have, in light and dark.</li>
+<li>It runs on Windows, Linux and macOS, on .NET 10 or later.</li>
+</ul>
+<h2 id="or-shinydocs-own-builder">Or ShinyDoc's own builder</h2>
+<p>New sites start with it. It is fast, downloads nothing, runs on all three systems and has <a href="solution-settings.htm#page-styles">eight page styles</a>.</p>
+<p>You can change builder at any time: your pages, texts, colours and page addresses stay as they are. <a href="solution-settings.htm#site-builder">Compare the three</a>.</p>
+<h2 id="the-names">The names</h2>
+<p>ShinyDoc is an independent product. It is not made, endorsed or supported by the makers of GhostDoc, Sandcastle or DocFX, whose names belong to their owners. They are here to say what ShinyDoc works with.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="editors.htm"><small>Previous</small><span>Visual Studio and VS Code side by side</span></a>
+<a class="sd-next" rel="next" href="howto-document.htm"><small>Next</small><span>Document a member, a type, a file or a whole project</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings - ShinyDoc</title>
+<meta name="Help.Id" content="settings">
+<meta name="description" content="In Settings you set what is yours: your AI, the theme and how the editor behaves. Nothing changes until you choose Save.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">Reference: the screens</span>
+<ul>
+<li><a class="sd-entry" href="settings.htm" aria-current="page">Settings</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>Reference: the screens</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Settings</h1>
+<div class="sd-summary sd-text">In <strong>Settings</strong> you set what is yours: your AI, the theme and how the editor behaves. Nothing changes until you choose <a href="#save-or-discard-your-changes"><strong>Save</strong></a>.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#save-or-discard-your-changes">Save or discard your changes</a></li>
+<li><a href="#finding-a-setting">Finding a setting</a></li>
+<li><a href="#applies-to-all-my-solutions-this-solution">Applies to: All my solutions, This solution</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#moved-to-solution-settings">Moved to Solution Settings</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Settings</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<p><strong>For example:</strong> you don't want a comment to appear when you type <code>///</code>. Search for <em>typing</em>, switch off <strong>Write the comment when typing </strong><strong><code>///</code></strong><strong> or </strong><strong><code>'''</code></strong> and choose <strong>Save</strong>.</p>
+<p>What belongs to the solution is in <a href="solution-settings.htm">Solution Settings</a>: the help site's title, logo and colours, the templates, and how comments read. What is built and published is in the <a href="help-site.htm">Help site</a> window.</p>
+<p>Open it from <strong>Extensions ▸ Shiny Doc ▸ Settings</strong>, <strong>Tools ▸ Options ▸ ShinyDoc</strong>, or any setting in the <a href="palette.htm">command palette</a>.</p>
+<figure class="sd-image"><img src="../media/n14-settings.png" width="1100" height="724" alt="Settings"><figcaption>The categories on the left, and at the top whom a change applies to</figcaption></figure>
+<h2 id="save-or-discard-your-changes">Save or discard your changes</h2>
+<p>Change as many settings as you like, then choose <strong>Save</strong> at the top right (or press <strong>Ctrl+S</strong>). Until then ShinyDoc works with the saved settings.</p>
+<ul>
+<li><strong>Discard changes</strong> puts everything back to what was saved last. It shows only while something is not saved.</li>
+<li><strong>Closing the page with unsaved changes</strong> asks <em>Save the changes to ShinyDoc's settings?</em> first: <strong>Save</strong>, <strong>Don't save</strong> or <strong>Cancel</strong>. Closing the solution or Visual Studio asks too.</li>
+<li><strong>Earlier versions</strong>, beside <strong>Save</strong>, lists every saved version; <strong>Restore</strong> brings one back.</li>
+</ul>
+<p>The <strong>Theme</strong> box at the top right changes the <a href="howto-theme.htm">theme</a> at once, without <strong>Save</strong>.</p>
+<h2 id="finding-a-setting">Finding a setting</h2>
+<p><strong>Search</strong> looks in names, descriptions and values ("ghost text", "password", "model"); results are grouped by category. It finds what is in Solution Settings too, under <strong>In Solution Settings</strong>; <strong>Open</strong> takes you there.</p>
+<h2 id="applies-to-all-my-solutions-this-solution">Applies to: All my solutions, This solution</h2>
+<p>Beside the search box you choose what your changes apply to:</p>
+<ul>
+<li><strong>All my solutions</strong>: you, in every solution you open.</li>
+<li><strong>This solution</strong>: everyone who works on it. It is kept in the <code>.shinydoc</code> folder beside the solution; commit it with your code. What is always personal, such as your account, stays on your computer.</li>
+</ul>
+<p>Point at a setting to read what it does. <strong>The arrow</strong> beside a changed setting puts the standard back.</p>
+<p>A line under a setting tells you when its value comes from somewhere else:</p>
+<div class="sd-table"><table>
+<thead><tr><th>The line</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><em>Set by your team</em></td><td>Everyone who works on this solution has it</td></tr>
+<tr><td><em>Locked by your team</em></td><td>You cannot change it here; a locked privacy setting can still be made stricter (<a href="concepts.htm#settings-scopes-and-locks">more</a>)</td></tr>
+<tr><td><em>Only you, in this solution</em></td><td>It is on this computer only</td></tr>
+<tr><td><em>Your team has another value. It has no effect...</em></td><td>Your own value, or ShinyDoc's, is the more private one, so it counts (<a href="concepts.htm#settings-scopes-and-locks">more</a>)</td></tr>
+</tbody></table></div>
+<h2 id="categories">Categories</h2>
+<div class="sd-table"><table>
+<thead><tr><th>Category</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><strong>Writing</strong></td><td>The comment trigger, ghost text, what Document This writes for inherited members, and which members a whole type or file includes</td></tr>
+<tr><td><strong>AI</strong></td><td>The <strong>AI engine</strong>, its <strong>Model</strong> (<a href="welcome.htm#the-model">more</a>), your <strong>Account</strong> (<strong>Sign in...</strong> or <strong>Reauthorize...</strong>, <a href="welcome.htm#sign-in">more</a>), <strong>What is sent with a request</strong>, <strong>Files never sent</strong>, <strong>Hide passwords and keys before sending</strong>, <strong>Ask me before the first request from a solution</strong> (with your answers for this solution and <strong>Forget</strong>, <a href="notifications.htm#the-consent-question">more</a>), and <strong>Keep a log of what was sent</strong> (<a href="howto-request-log.htm">more</a>). The engine <strong>None (AI is off)</strong> turns AI off</td></tr>
+<tr><td><strong>Team and files</strong></td><td>The team file (the solution's <code>.shinydoc\</code> folder), exporting and importing a <a href="import-and-share.htm">settings bundle</a>, and the messages you chose not to see again</td></tr>
+<tr><td><strong>About</strong></td><td>Version, licence, third-party notices, the privacy statement</td></tr>
+</tbody></table></div>
+<p>A few rarely needed settings are not on the screen. Values already saved for them keep working.</p>
+<h2 id="moved-to-solution-settings">Moved to Solution Settings</h2>
+<ul>
+<li>How comments read, words, spelling, what needs a comment and files to skip are on the page <a href="solution-settings.htm#comments">Comments</a>.</li>
+<li><strong>Templates</strong> has <a href="solution-settings.htm#templates">its own page</a>.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="solution-settings.htm"><small>Previous</small><span>Solution Settings</span></a>
+<a class="sd-next" rel="next" href="style-guide.htm"><small>Next</small><span>Style guide assistant</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

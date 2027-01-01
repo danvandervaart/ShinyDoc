@@ -1,0 +1,141 @@
+# Publishes a GitHub release's ShinyDoc.vsix to its Visual Studio Marketplace listing with Trusted Publishing (OIDC):
+# no token or password is stored anywhere. The Marketplace accepts it only because the publisher's Trusted Publishing
+# policy names the repository, this workflow file and the "marketplace" environment.
+#
+# This copy does nothing: it runs only from .github/workflows/ of the public repository, where the release checklist
+# (step 7) puts it. There it runs when a release is published, or by hand (Actions > Publish to Visual Studio
+# Marketplace > Run workflow) for an existing release tag. The VSIX is built and checked outside GitHub; the workflow
+# only uploads the release's own asset. The steps are those that publish ShinyClaude.
+
+name: Publish to Visual Studio Marketplace
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v1.0.0)"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: marketplace-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    environment: marketplace
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      # VsixPublisher 18.13.1091 refuses every upload with VS30063 ("You are not authorized"); 18.12.1606 uploads.
+      # Change it only to a version known to publish.
+      VSSDK_VERSION: "18.12.1606"
+    steps:
+      - name: Check out the publish manifest and the listing text
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/marketplace
+            docs/marketplace
+
+      - name: Download the release's VSIX
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          gh release download $env:TAG --repo $env:GITHUB_REPOSITORY --pattern ShinyDoc.vsix --dir artifacts
+          if ($LASTEXITCODE -ne 0) { throw "Release $env:TAG has no ShinyDoc.vsix" }
+          $hash = (Get-FileHash artifacts\ShinyDoc.vsix -Algorithm SHA256).Hash.ToLowerInvariant()
+          "SHA-256 of ShinyDoc.vsix: $hash" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Check the VSIX is this listing's extension and this release's version
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead("artifacts\ShinyDoc.vsix")
+          try {
+            $entry = $zip.Entries | Where-Object FullName -eq "extension.vsixmanifest"
+            $reader = New-Object IO.StreamReader($entry.Open())
+            [xml]$manifest = $reader.ReadToEnd()
+            $reader.Dispose()
+          } finally { $zip.Dispose() }
+          $identity = $manifest.PackageManifest.Metadata.Identity
+          # Never change: a different Id is a different extension that installs won't update to.
+          if ($identity.Id -ne "ShinyDoc.6b37872b-a2e9-41b2-a8d7-f84bd308e81b") { throw "Unexpected VSIX Id $($identity.Id)" }
+          if ("v$($identity.Version)" -ne $env:TAG) { throw "VSIX version $($identity.Version) doesn't match the tag $env:TAG" }
+          if (([version]$identity.Version).Major -lt 1) { throw "Version $($identity.Version) is an internal preview; the first Marketplace release is 1.0.0" }
+          $listing = Get-Content "tools\marketplace\publishManifest.json" -Raw | ConvertFrom-Json
+          if ($listing.identity.internalName -cne "ShinyDocVS") { throw "Unexpected internal name $($listing.identity.internalName)" }
+          if ($listing.publisher -notmatch '^[A-Za-z0-9-]+$') { throw "The publisher in publishManifest.json is not filled in" }
+          "Publishing $($identity.Id) $($identity.Version): $($manifest.PackageManifest.Metadata.DisplayName)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Get VsixPublisher (Microsoft.VSSDK.BuildTools)
+        shell: pwsh
+        run: |
+          $pkg = "vssdk.zip"
+          Invoke-WebRequest "https://www.nuget.org/api/v2/package/Microsoft.VSSDK.BuildTools/$env:VSSDK_VERSION" -OutFile $pkg
+          Expand-Archive $pkg -DestinationPath vssdk -Force
+          $exe = Get-ChildItem vssdk -Recurse -Filter VsixPublisher.exe | Select-Object -First 1
+          if (-not $exe) { throw "VsixPublisher.exe not found in Microsoft.VSSDK.BuildTools $env:VSSDK_VERSION" }
+          "VSIXPUBLISHER=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Publish to the Visual Studio Marketplace
+        shell: pwsh
+        run: |
+          # Trusted Publishing, with the exchange done here: GitHub's OIDC token (audience
+          # marketplace.visualstudio.com) is traded for a short-lived Marketplace credential, which
+          # VsixPublisher then uses. Its own -oidc exchange leaves out the api-version the
+          # Marketplace now requires (VsixPub0047, microsoft/vsmarketplace#2310);
+          # madskristensen/publish-marketplace v2.2.2 works around it the same way.
+          $publisher = (Get-Content "tools\marketplace\publishManifest.json" -Raw | ConvertFrom-Json).publisher
+          $request = [System.UriBuilder]::new($env:ACTIONS_ID_TOKEN_REQUEST_URL)
+          $query = @($request.Query.TrimStart('?') -split '&' | Where-Object { $_ -and $_ -notmatch '^audience=' })
+          $request.Query = ($query + 'audience=marketplace.visualstudio.com') -join '&'
+          $oidc = Invoke-RestMethod -Method Get -Uri $request.Uri.AbsoluteUri -Headers @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN"; Accept = 'application/json' }
+          if (-not $oidc.value) { throw "GitHub gave no OIDC token: the job needs id-token: write" }
+          Write-Host "::add-mask::$($oidc.value)"
+          $exchange = Invoke-RestMethod -Method Post -Uri 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1' `
+            -Headers @{ Authorization = "FederatedToken $($oidc.value)"; Accept = 'application/json'; 'X-Market-CI-Provider' = 'github-actions' } `
+            -ContentType 'application/json' -Body (@{ publisherName = $publisher } | ConvertTo-Json -Compress)
+          if (-not $exchange.credential) { throw "The Marketplace gave no credential for publisher ${publisher}; check its Trusted Publishing policy" }
+          Write-Host "::add-mask::$($exchange.credential)"
+          # The package bundles a newer Microsoft.Identity.Client than VsixPublisher references
+          # (VsixPub0031 "could not load ... Microsoft.Identity.Client"): redirect it to the bundled one.
+          $msal = Join-Path (Split-Path $env:VSIXPUBLISHER -Parent) 'lib\Microsoft.Identity.Client.dll'
+          if (Test-Path -LiteralPath $msal) {
+            $msalVersion = [System.Reflection.AssemblyName]::GetAssemblyName($msal).Version.ToString()
+            $configPath = "$env:VSIXPUBLISHER.config"
+            $config = [xml](Get-Content -LiteralPath $configPath -Raw)
+            $ns = 'urn:schemas-microsoft-com:asm.v1'
+            $nsm = [System.Xml.XmlNamespaceManager]::new($config.NameTable)
+            $nsm.AddNamespace('asm', $ns)
+            $binding = $config.SelectSingleNode('/configuration/runtime/asm:assemblyBinding', $nsm)
+            $dependency = $config.SelectSingleNode("/configuration/runtime/asm:assemblyBinding/asm:dependentAssembly[asm:assemblyIdentity/@name='Microsoft.Identity.Client']", $nsm)
+            if (-not $dependency) {
+              $dependency = $config.CreateElement('dependentAssembly', $ns)
+              $identity = $config.CreateElement('assemblyIdentity', $ns)
+              $identity.SetAttribute('name', 'Microsoft.Identity.Client')
+              $identity.SetAttribute('publicKeyToken', '0a613f4dd989e8ae')
+              $identity.SetAttribute('culture', 'neutral')
+              [void]$dependency.AppendChild($identity)
+              [void]$binding.AppendChild($dependency)
+            }
+            $redirect = $dependency.SelectSingleNode('asm:bindingRedirect', $nsm)
+            if (-not $redirect) { $redirect = $config.CreateElement('bindingRedirect', $ns); [void]$dependency.AppendChild($redirect) }
+            $redirect.SetAttribute('oldVersion', "0.0.0.0-$msalVersion")
+            $redirect.SetAttribute('newVersion', $msalVersion)
+            $config.Save($configPath)
+            "Microsoft.Identity.Client redirected to $msalVersion"
+          }
+          & $env:VSIXPUBLISHER publish `
+            -payload "artifacts\ShinyDoc.vsix" `
+            -publishManifest "tools\marketplace\publishManifest.json" `
+            -personalAccessToken $exchange.credential
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "Published. The listing verifies for a few minutes before the new version is public: https://marketplace.visualstudio.com/items?itemName=$publisher.ShinyDocVS" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append

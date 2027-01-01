@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Studio and VS Code side by side - ShinyDoc</title>
+<meta name="Help.Id" content="editors">
+<meta name="description" content="ShinyDoc comes in two versions: one for Visual Studio 2026 and one for VS Code. They write the same comments, have the same windows and read the same settings. Two ships, one crew: a team can use both on one solution.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="editors.htm" aria-current="page">Visual Studio and VS Code side by side</a></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Visual Studio and VS Code side by side</h1>
+<div class="sd-summary sd-text">ShinyDoc comes in two versions: one for <strong>Visual Studio 2026</strong> and one for <strong>VS Code</strong>. They write the same comments, have the same windows and read the same settings. Two ships, one crew: a team can use both on one solution.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#which-one-do-i-install">Which one do I install?</a></li>
+<li><a href="#where-is-it">Where is it?</a></li>
+<li><a href="#what-is-different">What is different</a></li>
+<li><a href="#what-they-share">What they share</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<p><strong>For example:</strong> you pick the page style of the help site in Visual Studio and commit the <code>.shinydoc</code> folder. A colleague opens the solution in VS Code on a Mac, presses <strong>Build</strong>, and gets the same site.</p>
+<h2 id="which-one-do-i-install">Which one do I install?</h2>
+<div class="sd-table"><table>
+<thead><tr><th></th><th>Visual Studio</th><th>VS Code</th></tr></thead>
+<tbody>
+<tr><td><strong>Version</strong></td><td>Visual Studio 2026, 18.13 or later</td><td>VS Code 1.106 or later</td></tr>
+<tr><td><strong>Runs on</strong></td><td>Windows, x64 and Arm64</td><td>Windows, Linux and macOS, x64 and Arm64</td></tr>
+<tr><td><strong>The file</strong></td><td><code>ShinyDoc.vsix</code></td><td><code>shinydoc-vscode.vsix</code></td></tr>
+<tr><td><strong>Start here</strong></td><td><a href="getting-started.htm">Getting started</a></td><td><a href="getting-started-vscode.htm">Getting started in VS Code</a></td></tr>
+</tbody></table></div>
+<p>You can install both on one computer. Your own settings and your AI choice then count in both.</p>
+<h2 id="where-is-it">Where is it?</h2>
+<p>This guide names the menus of Visual Studio. In VS Code, look here:</p>
+<div class="sd-table"><table>
+<thead><tr><th>This guide says</th><th>In VS Code</th></tr></thead>
+<tbody>
+<tr><td><strong>Extensions ▸ Shiny Doc ▸ ...</strong></td><td>The <strong>ShinyDoc icon in the left bar</strong>, or <strong>F1</strong> and the command's name</td></tr>
+<tr><td>The code window's right-click menu <strong>▸ Shiny Doc</strong></td><td>Right-click in the code <strong>▸ ShinyDoc</strong>; the ShinyDoc button at the top right of a file has the same</td></tr>
+<tr><td>A right-click in Solution Explorer</td><td>The list in the left bar: <strong>Batch Run...</strong>, <strong>Document Project</strong>, <strong>Document Changed Files</strong></td></tr>
+<tr><td>The light bulb (<strong>Ctrl+.</strong>)</td><td>The same (<strong>Cmd+.</strong> on a Mac); every action starts with <em>ShinyDoc:</em></td></tr>
+<tr><td><strong>Ctrl+Shift+D</strong></td><td>No key of its own: give <strong>Document This</strong> one in <strong>Preferences: Open Keyboard Shortcuts</strong></td></tr>
+<tr><td><strong>Ctrl+Shift+Alt+D</strong>, the command palette</td><td>The same (<strong>Cmd+Shift+Alt+D</strong> on a Mac)</td></tr>
+<tr><td>A tool window or a dialog</td><td>A tab</td></tr>
+<tr><td>An InfoBar</td><td>A message at the bottom right; one that has gone is behind the bell</td></tr>
+<tr><td>The Error List</td><td>The <strong>Problems</strong> panel</td></tr>
+<tr><td>The <strong>ShinyDoc</strong> pane of the Output window</td><td><strong>View ▸ Output</strong>, then <em>ShinyDoc</em> in the list</td></tr>
+</tbody></table></div>
+<h2 id="what-is-different">What is different</h2>
+<ul>
+<li><strong>Undo.</strong> In VS Code, a run over more than 20 files has the button <strong>Undo all</strong> in its last message. Files you changed since stay as they are.</li>
+<li><strong>Ctrl+Shift+D</strong> is free in VS Code, because ShinyDoc takes no key you may be used to.</li>
+<li><strong>Sandcastle needs Windows.</strong> On Linux and macOS, build with ShinyDoc's own builder or DocFX (<a href="compatibility.htm#sandcastle">more</a>).</li>
+<li><strong>Old .NET Framework web projects</strong> load on Windows only, with Visual Studio or its Build Tools installed.</li>
+<li><strong>WSL, containers and remote computers.</strong> Open the folder there with VS Code's own extension for it. ShinyDoc then runs beside the code.</li>
+</ul>
+<h2 id="what-they-share">What they share</h2>
+<div class="sd-table"><table>
+<thead><tr><th>What</th><th>Where it is</th><th>Who has it</th></tr></thead>
+<tbody>
+<tr><td>Templates, style guide, team settings, dictionary, help sites</td><td><code>.shinydoc\</code> beside the solution</td><td>Everyone, once you commit it</td></tr>
+<tr><td>Your own settings, in every solution</td><td>Your user folder</td><td>You, in both editors</td></tr>
+<tr><td>Your yes or no to sending code to an AI</td><td>Your user folder, outside the solution</td><td>You only</td></tr>
+</tbody></table></div>
+<p>See <a href="howto-share-settings.htm">Share settings with your team</a> and <a href="concepts.htm#settings-scopes-and-locks">settings scopes</a>.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="features.htm"><small>Previous</small><span>What ShinyDoc does</span></a>
+<a class="sd-next" rel="next" href="compatibility.htm"><small>Next</small><span>Works with GhostDoc, Sandcastle and DocFX</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

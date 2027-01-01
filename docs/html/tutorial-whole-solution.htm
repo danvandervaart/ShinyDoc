@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Document a whole solution - ShinyDoc</title>
+<meta name="Help.Id" content="tutorial-whole-solution">
+<meta name="description" content="A big job, done in sensible order. You find out what is missing, write it in one run, decide on what AI proposes, and agree on rules so it stays that way.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="tutorials.htm">Tutorials</a>
+<ul>
+<li><a class="sd-entry" href="tutorial-whole-solution.htm" aria-current="page">2. Document a whole solution</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><a href="tutorials.htm">Tutorials</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>2. Document a whole solution</h1>
+<div class="sd-summary sd-text"><em>A big job, done in sensible order.</em> You find out what is missing, write it in one run, decide on what AI proposes, and agree on rules so it stays that way.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#1-find-out-where-you-stand">1. Find out where you stand</a></li>
+<li><a href="#2-decide-what-counts">2. Decide what counts</a></li>
+<li><a href="#3-say-how-it-should-sound">3. Say how it should sound</a></li>
+<li><a href="#4-write-what-is-missing">4. Write what is missing</a></li>
+<li><a href="#5-decide">5. Decide</a></li>
+<li><a href="#6-mop-up">6. Mop up</a></li>
+<li><a href="#7-keep-it-that-way">7. Keep it that way</a></li>
+<li><a href="#next">Next</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<p><strong>You need</strong> a solution with some undocumented code. With AI the comments say more; without it, the same steps work from your templates.</p>
+<blockquote>
+<p><strong>Tip:</strong> Commit first. Then the source control view shows exactly what ShinyDoc wrote.</p>
+</blockquote>
+<h2 id="1-find-out-where-you-stand">1. Find out where you stand</h2>
+<ol>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Docs Hub</strong> and the <strong>Health</strong> tab.</li>
+<li>Under <strong>What to scan</strong>, pick one project to begin with.</li>
+<li>Choose <strong>Scan</strong>. It changes nothing and sends nothing.</li>
+</ol>
+<figure class="sd-image"><img src="../media/hub-health.png" width="1100" height="820" alt="Health"><figcaption>How much is documented, and the problems, most important first</figcaption></figure>
+<p>The line at the top says how much is documented, for example <em>71% of the public API</em>. Below it are the problems, each with its fix.</p>
+<h2 id="2-decide-what-counts">2. Decide what counts</h2>
+<p>Not every private helper needs a comment. Choose the sliders icon in Health: it opens <strong>Solution Settings ▸ Comments</strong>, at <strong>What needs a comment</strong>. Choose which members count, then <strong>Save</strong>.</p>
+<p>Generated code and folders you don't own belong under <strong>Files to skip</strong> (<a href="howto-exclude.htm">Leave code out</a>).</p>
+<h2 id="3-say-how-it-should-sound">3. Say how it should sound</h2>
+<p>Still in <strong>Solution Settings ▸ Comments</strong>, under <strong>How your docs should read</strong>, write a sentence, such as <em>Short and plain. Say "parcel", never "package".</em> Every AI request follows it. Choose <strong>Save</strong>.</p>
+<h2 id="4-write-what-is-missing">4. Write what is missing</h2>
+<ol>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Batch Run...</strong>.</li>
+<li><strong>Where:</strong> the same project.</li>
+<li><strong>What to do:</strong> tick <strong>Write missing comments</strong> and <strong>Rewrite outdated comments</strong>. The number behind each says how many there are.</li>
+<li><strong>How:</strong> choose <strong>With AI</strong>, or <strong>From the templates</strong>.</li>
+<li>Read the last line: how many comments it is, and about how long it takes. Choose <strong>Start</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/dialog-batch.png" width="659" height="589" alt="Batch run"><figcaption>Where, what to do, which code, and how</figcaption></figure>
+<p>You can go on working while it runs. What the templates write is in your code at once, and <strong>Ctrl+Z</strong> takes it back. What AI writes waits for you.</p>
+<h2 id="5-decide">5. Decide</h2>
+<p>Open the <strong>Review</strong> tab. Each proposal shows the old text and the new one, part by part, and why it is there.</p>
+<figure class="sd-image"><img src="../media/hub-review.png" width="1100" height="820" alt="Review"><figcaption>Each part has Accept and Reject</figcaption></figure>
+<ol>
+<li>Read the first ten properly: <strong>Enter</strong> accepts, <strong>Delete</strong> rejects.</li>
+<li>Is the tone off? Type an instruction such as <em>shorter</em> and choose <strong>Regenerate</strong>. If every one is off, change the style sentence of step 3 and run the batch again.</li>
+<li>Happy with them? <strong>Accept all ... and save</strong> writes the rest and saves the files.</li>
+</ol>
+<p><strong>Undo all</strong>, in the message at the end, takes everything back. <strong>History</strong> keeps each change for 90 days, with <strong>Revert</strong>.</p>
+<h2 id="6-mop-up">6. Mop up</h2>
+<p>Go back to <strong>Health</strong>, choose <strong>Scan</strong>, and go down the list:</p>
+<ul>
+<li><strong>possible misspellings:</strong> choose <strong>Show</strong>, then <strong>Word is right</strong> for names such as <em>Parcelito</em>.</li>
+<li><strong>public methods and types without an example:</strong> choose <strong>Show</strong>, untick what needs none, and let AI add the rest.</li>
+<li><strong>Anything else:</strong> <strong>Fix and save all</strong> does it in one go.</li>
+</ul>
+<p>Then pick the next project under <strong>What to scan</strong>. Or take <strong>Whole solution</strong>, now that you know how it reads.</p>
+<h2 id="7-keep-it-that-way">7. Keep it that way</h2>
+<ol>
+<li>Commit your code <strong>and the </strong><strong><code>.shinydoc</code></strong><strong> folder</strong>. It has the style, the templates and the dictionary, so your whole crew writes alike (<a href="howto-share-settings.htm">Share settings</a>).</li>
+<li>Before each commit, choose <strong>Document Changed Files</strong> (<a href="howto-changed-files.htm">how</a>). A few comments at a time is no work at all.</li>
+</ol>
+<h2 id="next">Next</h2>
+<p>Your comments are worth reading now. Put them where people can: <a href="tutorial-help-site.htm">Build and publish a help site</a>.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="tutorial-first-comments.htm"><small>Previous</small><span>1. Your first comments</span></a>
+<a class="sd-next" rel="next" href="tutorial-help-site.htm"><small>Next</small><span>3. Build and publish a help site</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

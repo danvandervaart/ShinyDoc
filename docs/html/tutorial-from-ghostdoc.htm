@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Move from GhostDoc - ShinyDoc</title>
+<meta name="Help.Id" content="tutorial-from-ghostdoc">
+<meta name="description" content="New ship, same cargo. You take a solution that has GhostDoc help configurations, convert them, and build the same site with ShinyDoc. GhostDoc's files are only read, never changed, so you can go back at any moment.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="tutorials.htm">Tutorials</a>
+<ul>
+<li><a class="sd-entry" href="tutorial-from-ghostdoc.htm" aria-current="page">4. Move from GhostDoc</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><a href="tutorials.htm">Tutorials</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>4. Move from GhostDoc</h1>
+<div class="sd-summary sd-text"><em>New ship, same cargo.</em> You take a solution that has GhostDoc help configurations, convert them, and build the same site with ShinyDoc. GhostDoc's files are only read, never changed, so you can go back at any moment.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#1-your-comments-need-nothing">1. Your comments need nothing</a></li>
+<li><a href="#2-convert-the-settings">2. Convert the settings</a></li>
+<li><a href="#3-build-beside-the-old-site">3. Build beside the old site</a></li>
+<li><a href="#4-try-the-fast-builder">4. Try the fast builder</a></li>
+<li><a href="#5-see-what-the-comments-need">5. See what the comments need</a></li>
+<li><a href="#6-switch-over">6. Switch over</a></li>
+<li><a href="#from-the-command-line">From the command line</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<p><strong>You need</strong> a solution with GhostDoc files, such as <code>Pelican.Shipping.sln.GhostDoc.xml</code>, and ShinyDoc installed. Both extensions can be installed side by side.</p>
+<blockquote>
+<p><strong>Shortcut keys:</strong> when both want <strong>Ctrl+Shift+D</strong>, Visual Studio gives it to one of them. Choose which in <strong>Tools ▸ Options ▸ Environment ▸ Keyboard</strong>.</p>
+</blockquote>
+<h2 id="1-your-comments-need-nothing">1. Your comments need nothing</h2>
+<p>GhostDoc writes ordinary XML comments, and so does ShinyDoc. Open a file, put the caret on a documented method and choose <strong>Document This</strong>: your text stays, and only what is missing is added.</p>
+<h2 id="2-convert-the-settings">2. Convert the settings</h2>
+<ol>
+<li>Commit your code, so you can see what is added.</li>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Build Help Site</strong>.</li>
+<li>ShinyDoc asks whether to convert the GhostDoc settings it found. Choose <strong>Convert</strong>.</li>
+<li>Choose <strong>Show details</strong> and read the report. It lists what was converted, and what has no equivalent.</li>
+</ol>
+<p>Each help configuration is now a help site, with its contents, pages, tokens, snippets and images. Your settings, files to skip and dictionary came along (<a href="howto-import-ghostdoc.htm#where-things-go">where things go</a>).</p>
+<p>No question? It was answered before, or the solution has a ShinyDoc site already. <a href="howto-import-ghostdoc.htm">How to be asked again</a>.</p>
+<h2 id="3-build-beside-the-old-site">3. Build beside the old site</h2>
+<p>The new pages can have the same names as the old ones, so the first build would replace them. To compare first:</p>
+<ol>
+<li>On <strong>Build</strong>, change <strong>Output folder</strong>, for example to <code>Help-ShinyDoc</code>.</li>
+<li>Choose <strong>Save</strong>, then <strong>Build</strong>.</li>
+<li>Open both sites next to each other.</li>
+</ol>
+<p>Converted sites are built with <strong>Sandcastle</strong>, as before, so compiled help (<code>.chm</code>) still works.</p>
+<h2 id="4-try-the-fast-builder">4. Try the fast builder</h2>
+<p>If you need no compiled help, try ShinyDoc's own:</p>
+<ol>
+<li>Choose <strong>Title, logo and colours...</strong>, then <strong>Site builder</strong>.</li>
+<li>Choose the box <strong>ShinyDoc</strong> and a page style.</li>
+<li>Choose <strong>Save</strong>, and build again. The addresses of the pages stay the same.</li>
+</ol>
+<p>A theme you made for GhostDoc is not converted. Set your logo and colours on <strong>Logo and colours</strong>, or take them from your website with one button.</p>
+<h2 id="5-see-what-the-comments-need">5. See what the comments need</h2>
+<p>Open <strong>Docs Hub ▸ Health</strong> and choose <strong>Scan</strong>. Comments that no longer match their code are at the top, whatever wrote them. Go on with <a href="tutorial-whole-solution.htm#1-find-out-where-you-stand">Document a whole solution</a>.</p>
+<h2 id="6-switch-over">6. Switch over</h2>
+<ol>
+<li>Set <strong>Output folder</strong> back to the old one, if your readers should find the new site at the old address.</li>
+<li>Tell your build server: <code>shinydoc build-site</code> replaces the old step (<a href="howto-command-line.htm">the command line</a>).</li>
+<li>Commit the <code>.shinydoc</code> folder.</li>
+</ol>
+<p>Keep GhostDoc's files as long as somebody on the team still uses them.</p>
+<h2 id="from-the-command-line">From the command line</h2>
+<p><code>shinydoc import-site</code> converts a help configuration without an editor. Without <code>--replace</code> it shows the plan and changes nothing.</p>
+<p><em>GhostDoc is a trademark of its owner. ShinyDoc is independent of it.</em></p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="tutorial-help-site.htm"><small>Previous</small><span>3. Build and publish a help site</span></a>
+<a class="sd-next" rel="next" href="features.htm"><small>Next</small><span>What ShinyDoc does</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

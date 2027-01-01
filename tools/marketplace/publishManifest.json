@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json.schemastore.org/vsix-publish",
+  "categories": [ "coding", "documentation" ],
+  "identity": {
+    "internalName": "ShinyDocVS"
+  },
+  "overview": "../../docs/marketplace/overview.md",
+  "assetFiles": [
+    { "pathOnDisk": "../../docs/marketplace/images/lockup-shinydoc-on-light@2x.png", "targetPath": "images/lockup-shinydoc-on-light@2x.png" },
+    { "pathOnDisk": "../../docs/marketplace/images/hub-health.browncoat.png", "targetPath": "images/hub-health.browncoat.png" },
+    { "pathOnDisk": "../../docs/marketplace/images/hub-review-improve.browncoat.png", "targetPath": "images/hub-review-improve.browncoat.png" },
+    { "pathOnDisk": "../../docs/marketplace/images/helpsite-overview.browncoat.png", "targetPath": "images/helpsite-overview.browncoat.png" },
+    { "pathOnDisk": "../../docs/marketplace/images/hub-ask.browncoat.png", "targetPath": "images/hub-ask.browncoat.png" },
+    { "pathOnDisk": "../../docs/marketplace/images/themes.png", "targetPath": "images/themes.png" }
+  ],
+  "priceCategory": "free",
+  "publisher": "Keep-Flying",
+  "repo": "https://github.com/danvandervaart/ShinyDoc",
+  "private": false,
+  "qna": true
+}

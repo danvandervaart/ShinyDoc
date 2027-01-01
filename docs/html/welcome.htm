@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome - ShinyDoc</title>
+<meta name="Help.Id" content="welcome">
+<meta name="description" content="Here you choose which AI writes comments for you, and how it should phrase them. One small screen, Turn on AI, does it.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">Reference: the screens</span>
+<ul>
+<li><a class="sd-entry" href="welcome.htm" aria-current="page">Welcome</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>Reference: the screens</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Welcome</h1>
+<div class="sd-summary sd-text">Here you choose which AI writes comments for you, and how it should phrase them. One small screen, <strong>Turn on AI</strong>, does it.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#the-model">The model</a></li>
+<li><a href="#sign-in">Sign in</a></li>
+<li><a href="#what-is-sent">What is sent</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> click <strong>ShinyDoc</strong> in the status bar, or choose <strong>Set Up AI...</strong> behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<p><strong>For example:</strong> choose <strong>Claude</strong>, pick <strong>Short and plain</strong> and choose <strong>Turn on AI</strong>. From then on AI writes a short comment when you type <code>///</code> above a method.</p>
+<p>The screen opens the first time ShinyDoc starts, and when you use an AI command while AI is off. Open it again any time from <strong>Extensions ▸ Shiny Doc ▸ Set Up AI...</strong>: once AI is on, it is called <strong>Set up AI</strong>, and <strong>Save</strong> keeps what you changed.</p>
+<p>The first line of <strong>Extensions ▸ Shiny Doc</strong> says whether AI is on. Choosing it opens this screen, too.</p>
+<div class="sd-table"><table>
+<thead><tr><th>Dot</th><th>The line</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Green</td><td><strong>AI is on: Claude</strong></td><td>Ready to use.</td></tr>
+<tr><td>Amber</td><td><strong>Sign in to Claude</strong></td><td>You chose this AI, but nobody is signed in.</td></tr>
+<tr><td>Amber</td><td><strong>Claude is not installed</strong></td><td>You chose this AI, but its program is missing.</td></tr>
+<tr><td>Grey</td><td><strong>AI is off</strong></td><td>No AI is chosen, or it is not allowed for the open solution.</td></tr>
+</tbody></table></div>
+<p>With the other AI the line says <strong>GitHub Copilot</strong> instead of Claude.</p>
+<figure class="sd-image"><img src="../media/dialog-welcome.png" width="659" height="551" alt="Turn on AI"><figcaption>Which AI, and how it should phrase your docs</figcaption></figure>
+<ul>
+<li><strong>Which AI?</strong> <strong>Claude</strong> or <strong>GitHub Copilot</strong>, each with your own sign-in.</li>
+<li><strong>Model</strong>. Leave it as it is, or pick another one (<a href="#the-model">more</a>).</li>
+<li><strong>How should it phrase your docs?</strong> Optional. Pick <strong>Short and plain</strong>, <strong>Detailed</strong> or <strong>Like the .NET docs</strong>, change the text, or say it in your own words. It goes with every AI request. It changes the wording only: the summary, parameters, return value and exceptions are always written.</li>
+</ul>
+<p><strong>Not now</strong> changes nothing: everything except the AI features works, and your templates write the comments.</p>
+<p><strong>Document with AI...</strong> asks the same questions in its own popup while AI is off; its button is <strong>Turn on AI and document</strong>. Once AI is on, choose <strong>Change</strong> in that popup to answer differently.</p>
+<p>You find the AI and its model again in <a href="settings.htm">Settings</a>, under <strong>AI</strong>, and the phrasing in <a href="solution-settings.htm#comments">Solution Settings</a>, under <strong>Comments ▸ How your docs should read</strong>.</p>
+<h2 id="the-model">The model</h2>
+<p>The list under <strong>Model</strong> has the models your own account has with the AI, as the AI itself names them. <strong>For example:</strong> pick <strong>Opus 5.5</strong> to stay with that version when a newer one comes out.</p>
+<ul>
+<li>The first one is <strong>recommended</strong>, and the line beside it says which model that is now, such as <strong>Now Opus 5.6</strong>. With Claude it is <strong>Newest Opus</strong>: a newer version is used as soon as Claude has it. With GitHub Copilot it is the newest Opus of your plan, or the newest Sonnet when the plan has no Opus.</li>
+<li>A model that is not in the list can be typed, by name (<strong>Opus 5.5</strong>) or by id (<strong>claude-opus-5-5</strong>).</li>
+<li>Each AI keeps its own model, also while you use the other one.</li>
+<li>When the AI no longer has your model, ShinyDoc says so, and goes on with the recommended one.</li>
+</ul>
+<p>You find the list in <strong>Settings ▸ AI ▸ Model</strong> too; there it counts once you choose <strong>Save</strong>. ShinyDoc asks the AI for the list when you open it. That sends no code and uses none of your plan.</p>
+<h2 id="sign-in">Sign in</h2>
+<p>You sign in to the AI with your own account, once on this computer. For example, choose <strong>Sign in</strong> beside <strong>Claude</strong>, pick <strong>Claude subscription</strong> and finish in your browser. ShinyDoc then says who is signed in.</p>
+<p>What stands beside each AI:</p>
+<ul>
+<li><strong>Signed in as name@example.com (Claude Max)</strong>: the account and its plan. Nothing to do. <strong>Reauthorize</strong> beside it signs in again, or with another account.</li>
+<li><strong>Not signed in</strong>: choose <strong>Sign in</strong>. For Claude, pick your kind of account first: <strong>Claude subscription (Pro, Max, Team or Enterprise)</strong> or <strong>Anthropic Console (pay per use)</strong>. The AI's own sign-in window opens, and your browser with it. When you are done and that window closes, ShinyDoc shows who is signed in, and <strong>Turn on AI</strong> is one click. Changed your mind? Choose <strong>Stop waiting</strong>.</li>
+<li><strong>Not installed</strong>: <strong>Get Claude Code</strong> opens its official install page. GitHub Copilot can also be missing the program that signs you in; <strong>Get GitHub Copilot CLI</strong> opens the page for that one. Come back to ShinyDoc when it is installed: the state changes by itself.</li>
+<li><strong>Ready to set up</strong> (GitHub Copilot, the first time): turn it on as it is. With your first request ShinyDoc asks to fetch the part it needs, about 100 MB from GitHub, and offers <strong>Sign in</strong> if you are not signed in.</li>
+</ul>
+<p>The sign-in is between you and the AI's own program. ShinyDoc never sees, stores or logs your password, a key or a token; it only asks that program who is signed in.</p>
+<p>Later you find the same in <strong>Settings ▸ AI ▸ Account</strong>. When an AI command fails because nobody is signed in, its message has a <strong>Sign in</strong> button, and ShinyDoc goes on where it stopped.</p>
+<h2 id="what-is-sent">What is sent</h2>
+<p>The code you document goes to the AI you choose, with your own sign-in. Secrets are blanked first, and there is no telemetry. Turning AI on allows this for the solution that is open; any other solution asks once before its code is sent.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="concepts.htm"><small>Previous</small><span>Concepts</span></a>
+<a class="sd-next" rel="next" href="editor.htm"><small>Next</small><span>Editor: light bulb, diagnostics and the comment trigger</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

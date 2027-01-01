@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications and progress - ShinyDoc</title>
+<meta name="Help.Id" content="notifications">
+<meta name="description" content="ShinyDoc uses Visual Studio's own ways of telling you things: InfoBars, prompts and the Task Status Center. There are no pop-up toasts and no error-report dialogs.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">Reference: the screens</span>
+<ul>
+<li><a class="sd-entry" href="notifications.htm" aria-current="page">Notifications and progress</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>Reference: the screens</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Notifications and progress</h1>
+<div class="sd-summary sd-text">ShinyDoc uses Visual Studio's own ways of telling you things: InfoBars, prompts and the Task Status Center. There are no pop-up toasts and no error-report dialogs.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#infobars">InfoBars</a></li>
+<li><a href="#the-consent-question">The consent question</a></li>
+<li><a href="#background-work">Background work</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> messages come at the bottom right, and one that has gone is behind the bell. Progress is in the status bar.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/n20-notifications.png" width="1100" height="820" alt="InfoBars, the consent question and background work"><figcaption>InfoBars, the consent question, background tasks and a question</figcaption></figure>
+<h2 id="infobars">InfoBars</h2>
+<p>A result or a problem you should notice, but need not answer at once, appears as an InfoBar at the top of the Docs hub, the Help site or the editor, with links for what you can do next: <strong>Undo</strong>, <strong>Open Review</strong>, <strong>Open site</strong>, <strong>Retry</strong>. An error has <strong>Copy details</strong> and <strong>Open log</strong>; the details also go to the <strong>ShinyDoc</strong> pane of the Output window. Nothing disappears on a timer: close an InfoBar with its <strong>×</strong>.</p>
+<h2 id="the-consent-question">The consent question</h2>
+<p>The first time an AI engine would receive something from a solution, ShinyDoc asks first. The question names the engine and the solution, says which kind of data it is about, and <strong>what this request sends</strong> (for example the element you document, its type's member signatures and the style guide). There are four kinds, from the least to the most:</p>
+<div class="sd-table"><table>
+<thead><tr><th>Kind</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td>Settings</td><td>What you type, with the settings, rules and templates it is about</td></tr>
+<tr><td>Names</td><td>Names of help pages, namespaces, types and files</td></tr>
+<tr><td>Documentation</td><td>Comments, signatures and help pages</td></tr>
+<tr><td>Code</td><td>Declarations and method bodies with their comments</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Yes</strong> allows this kind, and the ones above it in the table, for the engine in this solution. A request that sends more asks again: Yes for documentation (a question in <a href="hub-ask.htm">Ask</a>) does not cover code.</li>
+<li><strong>No</strong> refuses this kind, and the ones below it, until you change your answer.</li>
+<li><strong>Cancel</strong> sends nothing, and the next request asks again.</li>
+</ul>
+<p>Your answers are stored for you only, on this computer and outside the solution. <strong>Settings ▸ AI</strong> lists them; <strong>Forget</strong> forgets every answer about that engine. Paths your solution never sends, such as <code>**/Secrets/**</code>, stay out whatever you answer, and a team file can say which engines are allowed for the solution.</p>
+<h2 id="background-work">Background work</h2>
+<p>Help builds, batch runs and scans run in the background. Their progress shows in Visual Studio's <strong>Task Status Center</strong> (with <strong>Cancel</strong>), as a step line in the screen that started them, and for a batch as a chip in the Docs hub's header. A batch that reaches your engine's usage limit pauses and says when it can resume.</p>
+<h2 id="questions">Questions</h2>
+<p>When ShinyDoc needs an answer (for example before replacing a file header written by hand), it uses Visual Studio's prompt. <strong>Don't ask again</strong> answers are listed in <strong>Settings ▸ Team and files</strong>, where you can reset them.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="import-and-share.htm"><small>Previous</small><span>Import and share</span></a>
+<a class="sd-next" rel="next" href="troubleshooting.htm"><small>Next</small><span>Troubleshooting and FAQ</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

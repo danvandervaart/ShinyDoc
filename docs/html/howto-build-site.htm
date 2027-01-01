@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a help site - ShinyDoc</title>
+<meta name="Help.Id" content="howto-build-site">
+<meta name="description" content="Turn your XML comments and the pages you write yourself into a help website. ShinyDoc builds it by itself, on .NET 10 or later, which every .NET workload of Visual Studio 2026 installs. For compiled help or another look, choose another builder.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-build-site.htm" aria-current="page">Build a help site</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Build a help site</h1>
+<div class="sd-summary sd-text">Turn your XML comments and the pages you write yourself into a help website. ShinyDoc builds it by itself, on .NET 10 or later, which every .NET workload of Visual Studio 2026 installs. For compiled help or another look, choose <a href="solution-settings.htm#site-builder">another builder</a>.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#create-the-site">Create the site</a></li>
+<li><a href="#build">Build</a></li>
+<li><a href="#check-the-result">Check the result</a></li>
+<li><a href="#what-your-readers-get">What your readers get</a></li>
+<li><a href="#add-a-page">Add a page</a></li>
+<li><a href="#next">Next</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Build Help Site</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>. On Linux and macOS, use ShinyDoc's own builder or DocFX: Sandcastle needs Windows.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/helpsite-build.png" width="1100" height="724" alt="The Build tab"><figcaption>The last build, the problems on the site, Publish, and where the site goes</figcaption></figure>
+<h2 id="create-the-site">Create the site</h2>
+<ol>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Build Help Site</strong>.</li>
+<li>A solution without a site says <em>This solution has no help site yet</em>: choose <strong>Add a help site</strong>, type a name, for example <em>Public API</em>, and press <strong>Enter</strong>. The site is saved in <code>.shinydoc\sites\</code> beside the solution; commit it to share it.</li>
+<li>
+<p>Go through the tabs:</p>
+<ul>
+<li><strong>What to include:</strong> the projects (test projects are left out) and what the site shows, to begin with your public code (<a href="howto-choose-published.htm">Choose what is published</a>);</li>
+<li><strong>Pages:</strong> the pages you write yourself and the table of contents (a new site can start with the API reference alone);</li>
+<li><strong>Build:</strong> the <strong>Output folder</strong> and the formats (<strong>Website</strong> and <strong>IntelliSense files</strong>).</li>
+</ul>
+</li>
+<li>Choose <strong>Title, logo and colours...</strong> for the look of the site (<a href="solution-settings.htm">Solution Settings</a>). On its page <strong>Site builder</strong>, choose the box of what builds the site, and a page style in it; <strong>ShinyDoc</strong> is right for most solutions (<a href="solution-settings.htm#site-builder">which one?</a>).</li>
+<li>Choose <strong>Save</strong> at the top right, or <strong>Discard changes</strong> to go back to what was saved.</li>
+</ol>
+<h2 id="build">Build</h2>
+<ol>
+<li>Choose <strong>Build</strong> at the top right of the window. Changes you have not saved yet are saved first. No menu starts a build: nothing is built until you choose <strong>Build</strong>.</li>
+<li>A bar over every tab shows the step, how far the build is and how long it has been running. The <strong>Log</strong> tab shows the build's lines as they come. <strong>Cancel build</strong> stops it, until the finished pages are copied into the output folder.</li>
+<li>When it is done, the status card in <strong>Build</strong> shows the result, the pages and the warnings. <strong>Open site</strong> opens it in your browser; <strong>Open output folder</strong> shows the files.</li>
+</ol>
+<p>Only a successful build is published to the output folder: a failed or cancelled build leaves the site there as it was. To see why a build failed, open <strong>Log</strong> and set <strong>Show</strong> to <strong>Only warnings and errors</strong>.</p>
+<h2 id="check-the-result">Check the result</h2>
+<p>Under the result in <strong>Build</strong>, <strong>Problems on the site</strong> lists broken links, missing images, hidden drafts and build warnings. The button beside a problem opens the topic it is in, or the log with every page and link. No list means no problems. <a href="hub-health.htm">Health</a>, under <strong>Help site</strong>, lists more, such as thin pages and namespaces without a summary.</p>
+<p><strong>Check external links</strong> contacts the websites your pages link to. To do that after every build, tick <strong>Check external links</strong> beside <strong>After a build</strong>.</p>
+<h2 id="what-your-readers-get">What your readers get</h2>
+<p>A website with a page for every type and member, your own pages, and a menu of all of them. Built with ShinyDoc or DocFX, it also has:</p>
+<ul>
+<li><strong>No server needed:</strong> the site works opened from disk, too.</li>
+<li><strong>Search</strong> (<strong>Ctrl+K</strong>) finds types and your own pages first. <code>Cart.Add</code> finds the member <strong>Add</strong> of <strong>Cart</strong>, a typing error is forgiven, and a whole question works too, such as <em>how do I add a customs form</em>.</li>
+<li><strong>Light or dark</strong>, as the reader's computer is set. A button at the top changes it.</li>
+<li><strong>Phones and paper:</strong> the menu folds away on a narrow screen, and a printed page leaves it out.</li>
+</ul>
+<h2 id="add-a-page">Add a page</h2>
+<p>In <strong>Pages</strong>, choose <strong>New page</strong>, then <strong>Blank Markdown page</strong> or <strong>Draft with AI...</strong>. For a draft you describe what the page is for and approve an outline; the draft is then written, with its links checked and its samples compiled. A new page is hidden until you tick <strong>Published</strong>.</p>
+<figure class="sd-image"><img src="../media/helpsite-content-draft.png" width="1100" height="724" alt="Drafting a page"><figcaption>The outline comes first</figcaption></figure>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="howto-publish-site.htm">Publish the site</a> to a folder, a file share or IIS.</li>
+<li>Build on a build server with <a href="howto-command-line.htm">the command line</a>.</li>
+<li>Several sites for one solution (a public reference and an internal handbook): choose <strong>Add another help site to this solution</strong> in <strong>Solution Settings</strong>, on the first page (<a href="help-site.htm#more-than-one-site">more</a>).</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-spelling.htm"><small>Previous</small><span>Check spelling and add words</span></a>
+<a class="sd-next" rel="next" href="howto-publish-site.htm"><small>Next</small><span>Publish your help site</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

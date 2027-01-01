@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What ShinyDoc does - ShinyDoc</title>
+<meta name="Help.Id" content="features">
+<meta name="description" content="ShinyDoc writes, checks and publishes the documentation of your C# and Visual Basic code, in Visual Studio 2026 and in VS Code. This page lists every feature in plain words. Each section links to the how-to articles that show you the steps, and to the reference page of the screen.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="features.htm" aria-current="page">What ShinyDoc does</a></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>What ShinyDoc does</h1>
+<div class="sd-summary sd-text">ShinyDoc writes, checks and publishes the documentation of your C# and Visual Basic code, in Visual Studio 2026 and in VS Code. This page lists every feature in plain words. Each section links to the how-to articles that show you the steps, and to the reference page of the screen.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#writing-comments-with-templates">Writing comments with templates</a></li>
+<li><a href="#ai-comments-and-examples">AI comments and examples</a></li>
+<li><a href="#keeping-comments-current">Keeping comments current</a></li>
+<li><a href="#review">Review</a></li>
+<li><a href="#ask-your-docs">Ask your docs</a></li>
+<li><a href="#spelling">Spelling</a></li>
+<li><a href="#help-sites-build-and-publish">Help sites: build and publish</a></li>
+<li><a href="#visual-studio-and-vs-code">Visual Studio and VS Code</a></li>
+<li><a href="#coming-from-ghostdoc">Coming from GhostDoc</a></li>
+<li><a href="#settings-and-teams">Settings and teams</a></li>
+<li><a href="#themes-and-accessibility">Themes and accessibility</a></li>
+<li><a href="#privacy">Privacy</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>Tip:</strong> Everything on this page except the AI features works with AI switched off. The AI features use the engine you choose (Claude or GitHub Copilot) with your own sign-in, and nothing reaches it before you agree.</p>
+</blockquote>
+<h2 id="writing-comments-with-templates">Writing comments with templates</h2>
+<p>ShinyDoc writes XML documentation comments (<code>///</code> in C#, <code>'''</code> in Visual Basic) from <strong>templates</strong>: one per kind of element (method, property, class, event and so on), with rules for special cases such as Boolean properties or methods whose name starts with <code>Try</code>. The templates turn names into readable sentences, so <code>CalculateAsync(Parcel parcel)</code> gets a summary, a <code>&lt;param&gt;</code> for <code>parcel</code>, a <code>&lt;returns&gt;</code> and the exceptions the code throws.</p>
+<p>This is how ShinyDoc writes while AI is off. While it is on, <a href="#ai-comments-and-examples">AI writes</a> in the same places.</p>
+<ul>
+<li><strong>Typing </strong><strong><code>///</code></strong> (or <code>'''</code>) above a declaration writes the whole comment at once.</li>
+<li><strong>Document This</strong> (<strong>Ctrl+Shift+D</strong>) writes or completes the comment of the element at the caret. It keeps the text you already wrote and adds what is missing.</li>
+<li><strong>Document Type</strong>, <strong>Document File</strong>, <strong>Document Project</strong> and <strong>Document Changed Files</strong> write many comments in one go; one Undo takes a whole run back.</li>
+<li><strong>Re-Document This</strong> writes the comment again from scratch, ignoring the old text.</li>
+<li><strong>Document File Header</strong> writes the comment block at the top of a file.</li>
+<li><strong>The light bulb</strong> (<strong>Ctrl+.</strong>) offers the actions that make sense where the caret is: Sync comment with signature, Document This, Copy the comment from the base member, Re-Document This, Document Type, Exclude from Documentation, Mark as Developer Docs, Move Comment to External File. Each shows a preview of the lines that change.</li>
+</ul>
+<p>How-tos: <a href="howto-document.htm">Document a member, a type, a file or a project</a> · <a href="howto-changed-files.htm">Document only the files you changed</a> · <a href="howto-customise-template.htm">Customise a template</a> · <a href="howto-teach-template.htm">Teach a template by example</a>. Reference: <a href="editor.htm">Editor</a>, <a href="solution-settings.htm#templates">Solution Settings</a>.</p>
+<h2 id="ai-comments-and-examples">AI comments and examples</h2>
+<p>With an AI engine chosen, ShinyDoc can write and improve comments from facts in your code.</p>
+<ul>
+<li><strong>Typing </strong><strong><code>///</code></strong> (or <code>'''</code>) above a declaration has AI write the whole comment, in a few seconds. Type on, or press <strong>Esc</strong>, to write it yourself.</li>
+<li><strong>Document with AI...</strong> (<strong>Ctrl+Shift+D</strong> while AI is on) writes the comment of the element at the caret directly, as one undo step. In its small popup <strong>Use AI</strong> is ticked; without the tick your templates write. Tick <strong>Include an example</strong> if you want one, and press <strong>Enter</strong>. While AI is off, the same popup turns it on. Larger jobs go through <a href="hub-review.htm">Review</a> first.</li>
+<li><strong>Add Example</strong> writes a code example for a member, compiles it against each target framework of the project, repairs it when it does not compile, and inserts it into <code>&lt;example&gt;</code>. An example that does not compile is never inserted.</li>
+<li><strong>Improve with AI</strong> proposes changes to text a person wrote, each with its reason (clarity, grammar, consistency, terminology, accuracy). They always open in Review.</li>
+<li><strong>Make member comments consistent</strong> (on a type) aligns the wording of the type's members.</li>
+<li><strong>Batch Run...</strong> documents many elements at once with the templates or with AI: a file, a project, the solution, a namespace, or the files you changed.</li>
+<li><strong>Ghost text</strong> (off by default) shows the comment in grey after you type <code>///</code>, before it is written; <strong>Tab</strong> accepts it.</li>
+</ul>
+<p>How-tos: <a href="howto-add-example.htm">Add a code example with AI</a> · <a href="howto-improve-comment.htm">Improve a comment</a> · <a href="howto-review-proposals.htm">Review and accept AI proposals</a>. Reference: <a href="hub-comment.htm">Comment</a>, <a href="batch-run.htm">Batch run</a>.</p>
+<h2 id="keeping-comments-current">Keeping comments current</h2>
+<p>Code changes; comments should follow. ShinyDoc notices when they don't.</p>
+<ul>
+<li><strong>Outdated comments:</strong> a renamed or new parameter, a return value or a thrown exception that the comment does not describe. ShinyDoc marks the declaration in the editor and lists it in Health. A comment you accepted or marked reviewed is not outdated before its code changes, and a rewrite with AI keeps what is still right word for word.</li>
+<li><strong>Health</strong> (in the Docs hub) shows how much is documented and what needs work: outdated and missing comments, comments still as the template wrote them, namespaces without a summary, misspellings and help-site issues, most important first, each with a fix. Computing health sends nothing anywhere.</li>
+<li><strong>Does it still fit?</strong> asks the fast AI model whether a comment still describes the code. It changes nothing.</li>
+<li><strong>Template text:</strong> <strong>Find Default Comments</strong>, <strong>Remove Default Comments</strong> and <strong>Mark Comments as Edited</strong> (<strong>Shiny Doc ▸ Comments</strong>), and Health's <strong>Mark reviewed</strong>, deal with comments that still hold template text nobody has reviewed.</li>
+</ul>
+<p>How-tos: <a href="howto-stale-comments.htm">Fix comments that no longer match the code</a> · <a href="howto-exclude.htm">Leave code out, or mark it as developer docs</a>. Reference: <a href="hub-health.htm">Health</a>, <a href="editor.htm">Editor</a>.</p>
+<h2 id="review">Review</h2>
+<p>Every change ShinyDoc proposes, rather than writes directly, waits in <strong>Review</strong> (in the Docs hub): batch runs with AI, improvements, examples, summaries, Health fixes, and changes to the style guide, templates and settings. You accept or reject each part of each proposal; each accept is one undo step. <strong>History</strong> lists every applied change for 90 days, with <strong>Revert</strong>.</p>
+<p>How-to: <a href="howto-review-proposals.htm">Review and accept AI proposals</a>. Reference: <a href="hub-review.htm">Review</a>.</p>
+<h2 id="ask-your-docs">Ask your docs</h2>
+<p><strong>Ask</strong> (in the Docs hub) answers questions about your API from your own documentation: the comments in your code and the pages of your help site. Every answer cites its sources as links. When your docs do not support an answer, Ask says so instead of guessing. By default it sends documentation only; code is sent only when you turn on <strong>Include code</strong> for the session.</p>
+<p>How-to: <a href="howto-ask.htm">Ask a question about your docs</a>. Reference: <a href="hub-ask.htm">Ask</a>.</p>
+<h2 id="spelling">Spelling</h2>
+<p>ShinyDoc checks the spelling of comments and help pages as you type, with squiggles, suggestions in the light bulb, and the words in the Error List. You have three dictionaries: yours, this solution's and the team's, and you can add a language from a Hunspell dictionary you have.</p>
+<p>How-to: <a href="howto-spelling.htm">Check spelling and add words</a>. Reference: <a href="editor.htm#findings-in-the-code">Editor</a>, <a href="solution-settings.htm#comments">Solution Settings</a>.</p>
+<h2 id="help-sites-build-and-publish">Help sites: build and publish</h2>
+<p>The <strong>Build Help Site</strong> window turns your XML comments and the pages you write yourself into a help website.</p>
+<ul>
+<li><strong>Three builders:</strong> ShinyDoc's own is fast and downloads nothing. Sandcastle also makes compiled help and Help Viewer packages, and DocFX has the look of many open source projects. Your pages, texts and colours go with each (<a href="solution-settings.htm#site-builder">which one?</a>).</li>
+<li><strong>Eight page styles</strong> with ShinyDoc's builder, from a compact datasheet to a book, all in your own colours and in light and dark (<a href="solution-settings.htm#page-styles">see them</a>).</li>
+<li><strong>A Word document</strong> with every page, without Word on your computer.</li>
+<li><strong>Site profiles:</strong> one or more sites per solution, saved in the solution's <code>.shinydoc\sites\</code> folder so your team shares them.</li>
+<li><strong>Title, logo and colours</strong>, in Solution Settings: title, version, copyright, header and footer text, builder, language, fonts, logo, favicon, colours for light and dark mode, and a sample page that shows where each one goes. <strong>Match your website</strong> takes the colours and the logo from your website's address.</li>
+<li><strong>CSS and JavaScript</strong>, in Solution Settings: your own, added to every page.</li>
+<li><strong>What to include:</strong> the projects of the solution and a short list of what the site shows besides your public code, each a tick; a tree with a tick per namespace, type and member; and namespace summaries. <code>&lt;exclude/&gt;</code> in a comment keeps code off every site.</li>
+<li><strong>Pages:</strong> the table of contents, your pages (Markdown or MAML), tokens, images and snippets; <strong>Draft with AI</strong> writes a page from an outline you approve, with compile-checked samples.</li>
+<li><strong>Build:</strong> build into an output folder, then <strong>Publish</strong> copies the site to a folder, a file share or a local IIS folder. <strong>Problems on the site</strong> lists broken links, missing images, hidden drafts and build warnings.</li>
+<li><strong>Log:</strong> the lines of the running or the last build, with a filter for warnings and errors.</li>
+<li><strong>The website:</strong> every page has a menu of the whole site with the current page marked, breadcrumbs, search, and a title that links to the home page. Guide pages have <strong>Previous</strong> and <strong>Next</strong>. The search of ShinyDoc's and DocFX's pages shows types and guide pages first, finds <code>Type.Member</code>, forgives typing errors and understands questions.</li>
+<li><strong>The command line:</strong> <code>shinydoc.exe</code> builds, checks and publishes sites on a build server, where the .NET SDK is <a href="howto-command-line.htm#what-it-needs">mostly all it needs</a>.</li>
+</ul>
+<p>How-tos: <a href="howto-build-site.htm">Build a help site</a> · <a href="howto-publish-site.htm">Publish it</a> · <a href="howto-choose-published.htm">Choose what is and isn't published</a> · <a href="howto-command-line.htm">Use ShinyDoc from the command line</a>. Reference: <a href="help-site.htm">Help site</a>, <a href="solution-settings.htm">Solution Settings</a>.</p>
+<h2 id="visual-studio-and-vs-code">Visual Studio and VS Code</h2>
+<p>ShinyDoc comes in two versions that write the same comments and have the same windows: for Visual Studio 2026, and for VS Code on Windows, Linux and macOS. They share their settings, so a team can use both on one solution.</p>
+<p>More: <a href="getting-started-vscode.htm">Getting started in VS Code</a> · <a href="editors.htm">Visual Studio and VS Code side by side</a>.</p>
+<h2 id="coming-from-ghostdoc">Coming from GhostDoc</h2>
+<p>When a solution has GhostDoc files, the Help site asks once whether to convert them: help configurations become site profiles, and the solution's settings, files to skip and dictionary come along. GhostDoc's files are only read.</p>
+<p>Tutorial: <a href="tutorial-from-ghostdoc.htm">Move from GhostDoc</a>. How-to: <a href="howto-import-ghostdoc.htm">Convert a solution's GhostDoc settings</a>. What ShinyDoc works with: <a href="compatibility.htm">GhostDoc, Sandcastle and DocFX</a>.</p>
+<h2 id="settings-and-teams">Settings and teams</h2>
+<ul>
+<li><strong>Solution Settings</strong> holds what belongs to the solution, on seven pages: the help site's texts, its builder and page style, its look, your CSS and JavaScript, the templates, how comments read, and the tags that mark code. Commit its folder, and your team has the same.</li>
+<li><strong>Settings</strong> holds what is yours: your AI, the theme and the editor. Its search finds every setting, wherever it is.</li>
+<li><strong>The team folder</strong> <code>.shinydoc\</code> beside the solution holds the team's settings, templates, style guide, dictionary, namespace summaries and site profiles. A team can lock settings so nobody loosens them.</li>
+<li><strong>The style guide:</strong> say in a sentence how your docs should read; ShinyDoc turns it into rules every AI action follows.</li>
+<li><strong>Settings bundles:</strong> export chosen settings to a file and import them elsewhere.</li>
+<li><strong>Nothing changes until you choose Save</strong>, and <strong>Earlier versions</strong> brings back what was saved before.</li>
+<li><strong>Help where you need it:</strong> point at a button or a box to read what it does, with an example. <strong>How this works</strong>, beside the <strong>Theme</strong> box of every window, opens this guide at the page about that window.</li>
+</ul>
+<p>How-tos: <a href="howto-style-guide.htm">Set your team's style guide</a> · <a href="howto-share-settings.htm">Share settings with your team</a>. Reference: <a href="solution-settings.htm">Solution Settings</a>, <a href="settings.htm">Settings</a>, <a href="style-guide.htm">Style guide assistant</a>.</p>
+<h2 id="themes-and-accessibility">Themes and accessibility</h2>
+<ul>
+<li><strong>Four themes</strong> for ShinyDoc's windows: <strong>Browncoat</strong> (warm dark), <strong>Alliance</strong> (light), <strong>Classic</strong> (Visual Studio dark) and <strong>Blend in</strong> (the default: follows Visual Studio's own theme). The <strong>Theme</strong> box at the right end of every ShinyDoc window's top row changes it at once. High-contrast themes are always followed.</li>
+<li><strong>Keyboard:</strong> everything can be reached with <strong>Tab</strong> in reading order, with a visible focus outline; the command palette (<strong>Ctrl+Shift+Alt+D</strong>) finds every command and setting by name.</li>
+<li><strong>Screen readers:</strong> every control has a name. <strong>Contrast</strong> meets WCAG ratios in every theme. Icons stay sharp at every display scale.</li>
+</ul>
+<p>How-to: <a href="howto-theme.htm">Change the theme</a>. Reference: <a href="settings.htm">Settings</a>, <a href="palette.htm">Command palette</a>.</p>
+<h2 id="privacy">Privacy</h2>
+<ul>
+<li>No telemetry and no accounts. ShinyDoc holds no AI keys and runs no AI inside Visual Studio.</li>
+<li>AI requests go only to the engine you choose, and each solution asks once per kind of data before anything is sent.</li>
+<li>Files on the list <strong>Files never sent</strong> are never sent; <code>**/Secrets/**</code> is on it by default. Secrets found in the code are blanked before sending.</li>
+<li>Every AI result says <strong>what was sent</strong>: the kind of data, the files and elements, the size and tokens, and how many secrets were blanked.</li>
+<li>The optional <strong>request log</strong> keeps every request exactly as it was sent, on your computer only.</li>
+</ul>
+<p>How-tos: <a href="howto-never-send.htm">Keep code away from AI</a> · <a href="howto-request-log.htm">See and clear what was sent</a>. Concepts: <a href="concepts.htm#how-ai-is-used">How AI is used</a>.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="tutorial-from-ghostdoc.htm"><small>Previous</small><span>4. Move from GhostDoc</span></a>
+<a class="sd-next" rel="next" href="editors.htm"><small>Next</small><span>Visual Studio and VS Code side by side</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

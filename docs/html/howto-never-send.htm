@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep code away from AI - ShinyDoc</title>
+<meta name="Help.Id" content="howto-never-send">
+<meta name="description" content="Some files must never leave your computer: keys, certificates, customer data, code under a stricter licence. Put them in the list Files never sent and no AI feature sends them, not even as context for another element.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-never-send.htm" aria-current="page">Keep code away from AI</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Keep code away from AI</h1>
+<div class="sd-summary sd-text">Some files must never leave your computer: keys, certificates, customer data, code under a stricter licence. Put them in the list <strong>Files never sent</strong> and no AI feature sends them, not even as context for another element.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#steps">Steps</a></li>
+<li><a href="#other-ways-to-send-less">Other ways to send less</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Settings</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/n14-settings-never-send.png" width="1100" height="724" alt="Files never sent, locked by the team"><figcaption>The team's patterns stay; you can add your own</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open <strong>Extensions ▸ Shiny Doc ▸ Settings</strong> and choose the <strong>AI</strong> category.</li>
+<li>Beside <strong>Files never sent</strong>, choose <strong>Edit list</strong>. <code>**/Secrets/**</code> is there by default, even before any settings file exists.</li>
+<li>
+<p>Type a pattern and press <strong>Enter</strong>:</p>
+<div class="sd-table"><table>
+<thead><tr><th>Pattern</th><th>Keeps away</th></tr></thead>
+<tbody>
+<tr><td><code>*.pfx</code></td><td>That kind of file in every folder</td></tr>
+<tr><td><code>Keys/</code></td><td>Every file in any folder named Keys</td></tr>
+<tr><td><code>src/Billing</code></td><td>That folder of the solution and everything below it</td></tr>
+<tr><td><code>C:\Certificates\signing.pfx</code></td><td>That one file</td></tr>
+</tbody></table></div>
+</li>
+<li>Choose <strong>Save</strong> at the top right. The list counts from then on.</li>
+<li>For your whole team, set <strong>Applies to</strong> to <strong>This solution</strong> first, then commit <code>.shinydoc\settings.json</code> (<a href="howto-share-settings.htm">Share settings</a>). The team's patterns and your own count together; each is changed where it was set.</li>
+</ol>
+<h2 id="other-ways-to-send-less">Other ways to send less</h2>
+<p>In <strong>Settings ▸ AI</strong>:</p>
+<ul>
+<li><strong>Hide passwords and keys before sending</strong> (on by default): passwords, keys, tokens and connection strings found in the code are replaced before anything is sent. What was sent then says how many were hidden, never their values.</li>
+<li><strong>What is sent with a request:</strong> <strong>The element and its type's signatures</strong> by default; <strong>The element only</strong> sends less.</li>
+<li><strong>Ask me before the first request from a solution:</strong> the consent question, once per solution, engine and kind of data.</li>
+</ul>
+<p>Ask sends documentation only, unless you choose <strong>Include code</strong> for a session.</p>
+<p>A solution's <code>.shinydoc\shinydoc.json</code> can limit all of this for everyone, including which engines are allowed (<a href="howto-share-settings.htm#the-solutions-ai-policy">the solution's AI policy</a>). ShinyDoc always applies the stricter value.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>Files to skip</strong> is not the same: it keeps files out of documentation runs, spelling and Health, but is not a privacy setting.</li>
+<li>Generated files are not sent as context.</li>
+<li>To check what actually left your computer, see <a href="howto-request-log.htm">See and clear what was sent</a>.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-import-ghostdoc.htm"><small>Previous</small><span>Import your GhostDoc settings</span></a>
+<a class="sd-next" rel="next" href="howto-request-log.htm"><small>Next</small><span>See and clear what was sent</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

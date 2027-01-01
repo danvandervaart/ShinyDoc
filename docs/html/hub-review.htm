@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs hub: Review - ShinyDoc</title>
+<meta name="Help.Id" content="hub-review">
+<meta name="description" content="Review is the one place where every proposed change waits for your decision: comments written with AI, improvements, examples, summaries, batch results, and also changes to the style guide, templates and settings. Nothing is written into your code before you accept it, and each accept is one undo step.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">Reference: the screens</span>
+<ul>
+<li><a class="sd-entry" href="hub-review.htm" aria-current="page">Docs hub: Review</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>Reference: the screens</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Docs hub: Review</h1>
+<div class="sd-summary sd-text">Review is the one place where every proposed change waits for your decision: comments written with AI, improvements, examples, summaries, batch results, and also changes to the style guide, templates and settings. Nothing is written into your code before you accept it, and each accept is one undo step.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#the-queue">The queue</a></li>
+<li><a href="#accept-all-or-reject-all">Accept all, or reject all</a></li>
+<li><a href="#improvements-go-through-review">Improvements go through Review</a></li>
+<li><a href="#the-sessions-queues">The session's queues</a></li>
+<li><a href="#the-job-bar">The job bar</a></li>
+<li><a href="#history">History</a></li>
+<li><a href="#usage">Usage</a><ul><li><a href="#the-request-log">The request log</a></li></ul></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Docs Hub</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/vscode-review.png" width="1180" height="902" alt="Review in VS Code"><figcaption>Three proposals wait for a yes, in VS Code</figcaption></figure>
+<p><strong>For example:</strong> a batch run with AI wrote comments for 12 methods. They wait here. Select one and choose <strong>Accept</strong>: the comment goes into your code. Choose <strong>Reject</strong>, and your code stays as it is.</p>
+<p>Open it from the <strong>Review</strong> tab of the Docs hub (the number on the tab is how many proposals wait), the palette's <strong>Review proposals</strong>, or the InfoBar that tells you proposals are ready.</p>
+<figure class="sd-image"><img src="../media/hub-review.png" width="1100" height="820" alt="Review with the proposals of a batch"><figcaption>Review: proposals by file, each part accepted or rejected</figcaption></figure>
+<h2 id="the-queue">The queue</h2>
+<ul>
+<li><strong>On the left</strong>, the proposals, grouped by file, with filters <strong>Ready</strong>, <strong>Applied</strong> and <strong>Failed</strong>. Each shows the element, what kind of change it is (new comment, update outdated comment, improve comment, code sample), how many parts it has, and how confident the engine is.</li>
+<li><strong>On the right</strong>, the selected proposal: one diff per part (per tag for a comment), each with <strong>Accept</strong> and <strong>Reject</strong>. The badge on a part says why it is there: <em>missing</em>, <em>from the code</em>, <em>clarity: ...</em>, <em>accuracy (fact F2: ...)</em>. A part that would overwrite text a person wrote is marked <em>suggestion only</em>.</li>
+<li><strong>Why</strong> lists the facts from the code the proposal rests on and any notes, for example a change that was dropped because it named no fact.</li>
+<li><strong>Regenerate</strong> writes the proposal again, with an optional instruction ("shorter", "mention thread safety").</li>
+</ul>
+<p>When AI corrects a comment that is there, only the parts that change are in the proposal. A comment that is still right makes no proposal at all.</p>
+<h2 id="accept-all-or-reject-all">Accept all, or reject all</h2>
+<p><strong>Accept all ... and save</strong>, under the list, takes every proposal that waits: ShinyDoc writes them into your code and saves the files. Its label says how many there are, for example <strong>Accept all 1,000 and save</strong>.</p>
+<ul>
+<li>A part you rejected stays out, and so does a proposal you rejected. Everything you did not decide on is accepted.</li>
+<li>You see how far it is (<em>Writing 312 of 1,000</em>), and you can go on working. <strong>Stop</strong> ends it after the file it is writing; the rest keeps waiting.</li>
+<li>It takes what is ready now. While the batch still runs, the comments that come later wait for the next time you press it.</li>
+<li>One message at the end says how many comments were written, in how many files. <strong>Undo all</strong> takes them all back and saves the files again. Each file is also one undo step in the editor (<strong>Ctrl+Z</strong>).</li>
+<li>A comment your code already has, word for word, is not written again. The message counts it as <em>already there</em>.</li>
+<li>What could not be written, for example because you changed that comment meanwhile, is under <strong>Failed</strong>, with the reason. <strong>Try again</strong> writes it again; <strong>Regenerate</strong> makes a new proposal.</li>
+</ul>
+<p><strong>Reject all</strong> turns down everything that waits. Your code stays as it is. For more than one proposal it asks first.</p>
+<p><strong>Keyboard:</strong> <strong>Up</strong> and <strong>Down</strong> move between proposals, <strong>Space</strong> toggles a part, <strong>Enter</strong> accepts, <strong>Del</strong> rejects.</p>
+<p>When you accept one proposal, an InfoBar says so with <strong>Undo</strong> and <strong>View in History</strong>. The comment is in your code then, but its file isn't saved yet: <strong>Save 1 file</strong> shows beside <strong>Accept all</strong>, and stays until you choose it.</p>
+<h2 id="improvements-go-through-review">Improvements go through Review</h2>
+<p><strong>Improve with AI</strong> (light bulb), <strong>Improve</strong> (Comment tab) and <strong>Make member comments consistent</strong> (on a type) always open here, even for a single element: they change text a person wrote, so you see each change and its reason first.</p>
+<figure class="sd-image"><img src="../media/hub-review-improve.png" width="1100" height="820" alt="An improvement in Review"><figcaption>Improve with AI: each change with its reason; an accuracy change names its fact</figcaption></figure>
+<h2 id="the-sessions-queues">The session's queues</h2>
+<p>Every queue has a chip in a row above the list, newest first: a batch, the improvement of one element, a consistency pass, a Health fix. Click a chip to switch; each queue keeps its own selection and the parts you already decided.</p>
+<ul>
+<li><strong>A proposal stays until you decide.</strong> Close Visual Studio or VS Code, or install a new ShinyDoc: open the Docs hub with the same solution again, and what was waiting is in Review, to accept, reject or regenerate. A proposal whose code changed meanwhile is refused, as always; regenerate it.</li>
+<li>Closing the editor ends a running batch: what it had finished waits in Review, the rest is not written. Parts you ticked or unticked without accepting the proposal start as proposed again.</li>
+<li>Of the queues with nothing left to decide, only the latest stay: beyond <strong>five</strong> queues the oldest of them goes.</li>
+<li>The waiting proposals are on your computer only, in your own ShinyDoc folder, never beside the solution. When all of a queue is decided, its file is deleted.</li>
+<li>A running batch shows its progress on its chip <strong>and in the Docs hub's header</strong>, whichever tab or queue you are looking at. Click the header chip to come back to it.</li>
+<li><strong>×</strong> removes a queue from the list (not while its batch runs); its proposals are deleted, not applied.</li>
+</ul>
+<figure class="sd-image"><img src="../media/hub-review-queues.png" width="1100" height="820" alt="The session's queues"><figcaption>The queues of the session; the running batch keeps its progress chip</figcaption></figure>
+<h2 id="the-job-bar">The job bar</h2>
+<p>A batch's queue has a job bar: progress, the element being written, time and usage so far, and <strong>Pause</strong>, <strong>Resume</strong>, <strong>Cancel</strong> (what is finished stays for review) and <strong>Retry failed</strong>. When the engine's usage limit is reached, the batch pauses and says when it can resume, instead of failing. <strong>Undo the whole job</strong> reverts every change of the job that was applied, as long as the text is still what was written.</p>
+<h2 id="history">History</h2>
+<p><strong>History</strong> lists every applied change, newest first: when, what, where, which job, AI or templates. Filter by member, job or source, and by kind (comments, examples, shared state, reverts). <strong>Revert</strong> is offered while the text is still what was written; otherwise the row says it changed since. History is kept for 90 days, on this computer only.</p>
+<figure class="sd-image"><img src="../media/hub-history.png" width="1100" height="820" alt="History"><figcaption>History: every applied change, with Revert</figcaption></figure>
+<h2 id="usage">Usage</h2>
+<p><strong>Usage</strong> shows the requests and tokens per engine this month and today, and per feature (comments, examples, style guide and settings, Ask). The engines run on your own subscriptions, so usage is counted in requests and tokens, not money.</p>
+<figure class="sd-image"><img src="../media/hub-usage.png" width="1100" height="820" alt="Usage"><figcaption>Usage per engine and per feature</figcaption></figure>
+<h3 id="the-request-log">The request log</h3>
+<p>To read exactly what was sent, turn on Settings ▸ AI ▸ <strong>Keep a log of what was sent</strong> (off by default). From then on every request is kept as it went to the engine, after secrets were blanked: when, engine and model, what it was for, the files and elements, the tokens and the full text; not the answers. <strong>Open folder</strong>, beside the switch, shows the files, one per day, and <strong>Clear...</strong> deletes them. They stay on this computer, in the solution's <code>.vs\ShinyDoc\requests</code> folder, for 30 days and 50 MB at most.</p>
+<p>While the log is on, <a href="hub-ask.htm">Ask</a> also keeps your questions and its answers, in <code>.vs\ShinyDoc\chat</code>. <strong>Clear...</strong> deletes them too, and so does turning the log off (in another solution, the next time you use the Docs window or AI there).</p>
+<p>A team can forbid the log in <code>.shinydoc\shinydoc.json</code> (<code>"allowRequestLog": false</code>).</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="hub-health.htm"><small>Previous</small><span>Docs hub: Health</span></a>
+<a class="sd-next" rel="next" href="hub-comment.htm"><small>Next</small><span>Docs hub: Comment</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch run - ShinyDoc</title>
+<meta name="Help.Id" content="batch-run">
+<meta name="description" content="Batch run documents many types and members at once, from the templates or with AI. The templates write into your code at once. What AI writes waits in Review until you accept it.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">Reference: the screens</span>
+<ul>
+<li><a class="sd-entry" href="batch-run.htm" aria-current="page">Batch run</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>Reference: the screens</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Batch run</h1>
+<div class="sd-summary sd-text"><strong>Batch run</strong> documents many types and members at once, from the templates or with AI. The templates write into your code at once. What AI writes waits in <a href="hub-review.htm">Review</a> until you accept it.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#start-a-run">Start a run</a></li>
+<li><a href="#what-ai-does-with-a-comment-that-is-there">What AI does with a comment that is there</a></li>
+<li><a href="#what-gets-an-example">What gets an example</a></li>
+<li><a href="#while-it-runs">While it runs</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Batch Run...</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/vscode-batch-run.png" width="1180" height="902" alt="Batch Run in VS Code"><figcaption>Batch Run in a tab of VS Code</figcaption></figure>
+<p><strong>For example:</strong> a project has 42 methods without a comment. Choose the project, tick <strong>Write missing comments</strong>, choose <strong>With AI</strong>, then <strong>Start</strong>. The 42 new comments wait in Review, where you accept them one by one, or all at once with <strong>Accept all 42 and save</strong>. With <strong>From the templates</strong>, the 42 comments are in your code when the run is done; <strong>Ctrl+Z</strong> takes them back.</p>
+<p>Open it from <strong>Extensions ▸ Shiny Doc ▸ Batch Run...</strong>, or with <strong>Batch Run...</strong> on the solution or a project in Solution Explorer.</p>
+<figure class="sd-image"><img src="../media/dialog-batch.png" width="659" height="589" alt="Batch run"><figcaption>One page: where, what to do, which code, and how</figcaption></figure>
+<h2 id="start-a-run">Start a run</h2>
+<ol>
+<li><strong>Where:</strong> the file you have open, a project, the solution, a namespace, or the files changed in Git or Subversion.</li>
+<li><strong>What to do:</strong> tick the jobs. The number behind each says how many there are. Grey ones have nothing to do there, or only AI can do them. An outdated comment that another job covers too is counted once in the last line. What already waits in <a href="hub-review.htm">Review</a> is not counted and not written again. With <strong>Add examples to public methods and types</strong> ticked, a list under it shows every one that would get an example. Look through it and untick what needs none; <strong>All</strong> ticks or unticks the whole list. The number and the time follow.</li>
+<li><strong>Which code</strong> and <strong>Which members</strong> narrow it down, for example to public code or to types only. <strong>Skip generated code</strong> leaves out files a tool writes, such as <code>Form1.Designer.cs</code>.</li>
+<li>
+<p><strong>How:</strong></p>
+<ul>
+<li><strong>From the templates</strong> writes the comments into your code at once. No AI. Undo with <strong>Ctrl+Z</strong>.</li>
+<li><strong>With AI</strong> puts proposals in <a href="hub-review.htm">Review</a>. Nothing is written before you accept. Point at it to read what is sent.</li>
+</ul>
+</li>
+<li>The last line says how much it is and about how long it takes, for example <em>96 comments, about 10 minutes</em>. Choose <strong>Start</strong>.</li>
+</ol>
+<figure class="sd-image"><img src="../media/dialog-batch-examples.png" width="659" height="687" alt="Batch run with its list of examples"><figcaption>Under Add examples: which methods and types get one</figcaption></figure>
+<h2 id="what-ai-does-with-a-comment-that-is-there">What AI does with a comment that is there</h2>
+<p><strong>Rewrite outdated comments</strong>, <strong>Replace comments still as the template wrote them</strong> and <strong>Improve existing comments</strong> look at the comment first. AI judges each part (the summary, each parameter, the return value) against the code. A part that is still right stays word for word; only what is wrong or missing is written. When everything is right, nothing goes to Review, and ShinyDoc does not offer that comment again until its code changes.</p>
+<p><strong>Write missing comments</strong> leaves every comment alone that is there.</p>
+<h2 id="what-gets-an-example">What gets an example</h2>
+<p>ShinyDoc asks for an example only where the signature does not show how to call it, and only when there is none yet. That is a public method where you</p>
+<ul>
+<li>build an object and fill it in first, for example <code>ShipmentService.Book(BookingRequest)</code>;</li>
+<li>pass a function, for example <code>Tracker.Watch(Action&lt;Status&gt;)</code>;</li>
+<li>get a result from an <code>out</code> or <code>ref</code> parameter;</li>
+<li>or give four values or more; optional ones do not count.</li>
+</ul>
+<p>A public class, struct or record that others create with <code>new</code> gets one when it has such a method. Of several overloads, the one with the most parameters gets the example; when one of them has an example, the others need none.</p>
+<p>A simple call such as <code>ZoneTable.IsValid(string)</code> or <code>Tracker.Find(int id, string language)</code> is not in the list, however long the method is. Neither is what nobody writes a call to: event handlers, lifecycle methods such as <code>OnLoad</code> and <code>Page_Load</code>, what a page calls in a postback, methods that are there to be overridden, interface members, abstract and empty methods, overrides, what implements an interface (<code>Dispose</code>, <code>CompareTo</code>), the actions of controllers, tests, and anything marked <code>[Obsolete]</code>. You can still give any single member an example: <a href="howto-add-example.htm">Add a code example with AI</a>.</p>
+<p>The summaries of your namespaces are not written here but in the Help site, under <a href="help-site.htm#namespaces">Namespaces</a>.</p>
+<p>An AI fix in <a href="hub-health.htm">Health</a> and <strong>Document the cited members</strong> in <a href="hub-ask.htm">Ask</a> start a run with AI too, without this window.</p>
+<h2 id="while-it-runs">While it runs</h2>
+<p>You see the progress, with <strong>Cancel</strong>, and with AI also <strong>Pause</strong>. You can close the window: the run goes on. The progress of a run with AI stays in the Docs hub's top row and in Review.</p>
+<ul>
+<li>With <strong>Save the files a batch run changed</strong> on (<strong>Settings ▸ Writing</strong>), a run from the templates saves the files it changed, and says so when one could not be saved.</li>
+<li>A large run with AI asks before it starts. A team can set how large in <code>.shinydoc\shinydoc.json</code> (<a href="howto-share-settings.htm#the-solutions-ai-policy">how</a>).</li>
+<li>If your engine's usage limit is reached, the run pauses and says when it can resume.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="hub-ask.htm"><small>Previous</small><span>Docs hub: Ask</span></a>
+<a class="sd-next" rel="next" href="help-site.htm"><small>Next</small><span>Help site</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

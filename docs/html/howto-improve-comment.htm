@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improve a comment - ShinyDoc</title>
+<meta name="Help.Id" content="howto-improve-comment">
+<meta name="description" content="Ask your AI engine to make an existing comment clearer, more accurate or more consistent. Because the comment is text a person wrote, every change waits in Review with its reason, and nothing changes until you accept it.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-improve-comment.htm" aria-current="page">Improve a comment</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Improve a comment</h1>
+<div class="sd-summary sd-text">Ask your AI engine to make an existing comment clearer, more accurate or more consistent. Because the comment is text a person wrote, every change waits in Review with its reason, and nothing changes until you accept it.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#steps">Steps</a></li>
+<li><a href="#make-a-types-members-consistent">Make a type's members consistent</a></li>
+<li><a href="#check-before-you-improve">Check before you improve</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Improve with AI</strong> is under right-click ▸ <strong>ShinyDoc</strong>. The new comment opens beside the old one, with <strong>Apply</strong> and <strong>Discard</strong>.</p>
+</blockquote>
+<p>You need an AI engine (<a href="getting-started.htm#choosing-an-ai-engine-or-none">Getting started</a>).</p>
+<figure class="sd-image"><img src="../media/hub-review-improve.png" width="1100" height="820" alt="An improvement in Review"><figcaption>Each change with its reason; an accuracy change names its fact from the code</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Put the caret on the member whose comment you want to improve.</li>
+<li>Choose <strong>Improve with AI</strong> in the light bulb (<strong>Ctrl+.</strong>), or open the Docs hub's <strong>Comment</strong> tab (code window ▸ <strong>Shiny Doc ▸ Edit Comment</strong>) and choose <strong>Improve</strong>.</li>
+<li>The proposal opens in the Docs hub's <strong>Review</strong> tab. Each changed part (summary, a parameter, the return value) shows the old and the new text and why: <em>grammar</em>, <em>clarity</em>, <em>consistency</em>, <em>terminology</em> or <em>accuracy</em>. An accuracy change names the fact from the code it rests on.</li>
+<li><strong>Accept</strong> or <strong>Reject</strong> each part, or select the proposal and press <strong>Enter</strong> to accept it whole.</li>
+<li>Not quite right? Type an instruction under the proposal ("shorter", "mention thread safety") and choose <strong>Regenerate</strong>.</li>
+</ol>
+<h2 id="make-a-types-members-consistent">Make a type's members consistent</h2>
+<p>On a class, struct, interface, record or enum, choose <strong>Make member comments consistent</strong> (light bulb, or the Comment tab). The type's documented members are sent together, and wording that should match is proposed in Review, for example "Sets" for every builder method instead of a mix of "Sets" and "Adds".</p>
+<h2 id="check-before-you-improve">Check before you improve</h2>
+<p><strong>Does it still fit?</strong> (light bulb or Comment tab) asks whether the comment still describes the code, without changing anything. When it does not, its <strong>Improve with Claude (opens in Review)</strong> sends the problems on as the instruction.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Improvements follow your team's <a href="howto-style-guide.htm">style guide</a>.</li>
+<li>An improvement that names no fact from the code for an accuracy change is dropped; the proposal's <strong>Why</strong> says so.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-add-example.htm"><small>Previous</small><span>Add a code example with AI</span></a>
+<a class="sd-next" rel="next" href="howto-review-proposals.htm"><small>Next</small><span>Review and accept AI proposals</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

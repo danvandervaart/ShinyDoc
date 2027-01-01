@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import your GhostDoc settings - ShinyDoc</title>
+<meta name="Help.Id" content="howto-import-ghostdoc">
+<meta name="description" content="When a solution has GhostDoc files (&lt;solution&gt;.GhostDoc.xml or its dictionary), the Help site asks once whether to convert them, the first time you open it. It does not ask when the solution has a ShinyDoc help site already, or when nothing in the files would convert.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-import-ghostdoc.htm" aria-current="page">Import your GhostDoc settings</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Import your GhostDoc settings</h1>
+<div class="sd-summary sd-text">When a solution has GhostDoc files (<code>&lt;solution&gt;.GhostDoc.xml</code> or its dictionary), the <a href="help-site.htm">Help site</a> asks once whether to convert them, the first time you open it. It does not ask when the solution has a ShinyDoc help site already, or when nothing in the files would convert.</div>
+</header>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> the same question comes when you open <strong>Build Help Site</strong>, behind the <strong>ShinyDoc icon in the left bar</strong>. The converted site is built with Sandcastle, which needs Windows; choose another builder to build it on Linux or macOS.</p>
+</blockquote>
+<ul>
+<li><strong>Convert</strong> converts them and says when it is done; <strong>Show details</strong> opens the report of what changed or has no equivalent.</li>
+<li><strong>Don't convert</strong> leaves everything as it is, and the question does not come back. To be asked again: <strong>Settings ▸ Team and files ▸ Messages you chose not to see again ▸ Reset</strong>.</li>
+</ul>
+<p>GhostDoc's files are only read, never changed.</p>
+<h2 id="where-things-go">Where things go</h2>
+<ul>
+<li>Each help configuration becomes a <a href="concepts.htm#help-site-profiles">help site</a> with its table of contents, pages, tokens, snippets and images. The page files stay where they are, and the site can keep its page names, so links to it keep working.</li>
+<li>The site is built with Sandcastle, as before, so it can still make compiled help. For ShinyDoc's own, faster builder, choose its box in <strong>Solution Settings ▸ Site builder</strong> (<a href="solution-settings.htm#site-builder">which builder?</a>).</li>
+<li>The site gets the <strong>Modern</strong> page style, whose menu shows the whole site. A configuration with GhostDoc's Classic theme that builds compiled help or a Help Viewer package gets <strong>Classic</strong>, which those formats need. Change it in <strong>Solution Settings ▸ Site builder</strong>, under <strong>Page style</strong> in the box <strong>Sandcastle</strong>. A theme of your own is not converted: set its logo and colours on <strong>Logo and colours</strong>, and put its own CSS on <a href="solution-settings.htm#css-and-javascript"><strong>CSS and JavaScript</strong></a>.</li>
+<li>The solution's settings and files to skip count for your whole team when GhostDoc's file sits beside the solution, and only for you, in this solution, when it is in <code>.vs</code>. What your team has already set in ShinyDoc is not replaced.</li>
+<li>The solution's dictionary becomes the team dictionary.</li>
+</ul>
+<p>Your personal GhostDoc settings are not touched.</p>
+<h2 id="afterwards">Afterwards</h2>
+<p>The first build replaces the old site: ShinyDoc's pages have the same names as GhostDoc's. To compare the two, set another output folder first.</p>
+<p>A help configuration can also be converted from the command line: <code>shinydoc import-site</code> (<a href="howto-command-line.htm">command line</a>).</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-share-settings.htm"><small>Previous</small><span>Share settings with your team</span></a>
+<a class="sd-next" rel="next" href="howto-never-send.htm"><small>Next</small><span>Keep code away from AI</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach a template by example - ShinyDoc</title>
+<meta name="Help.Id" content="howto-teach-template">
+<meta name="description" content="Show ShinyDoc a few comments you like, and AI writes the template that makes them. After that, Document This writes such comments without AI.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-teach-template.htm" aria-current="page">Teach a template by example</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Teach a template by example</h1>
+<div class="sd-summary sd-text">Show ShinyDoc a few comments you like, and AI writes the <a href="howto-customise-template.htm">template</a> that makes them. After that, <strong>Document This</strong> writes such comments <strong>without AI</strong>.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#one-example">One example</a></li>
+<li><a href="#steps">Steps</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Solution Settings...</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<h2 id="one-example">One example</h2>
+<p><strong>You show</strong> two properties, with the comment each should get:</p>
+<div class="sd-table"><table>
+<thead><tr><th>Property</th><th>The comment you type</th></tr></thead>
+<tbody>
+<tr><td><code>TrackingNumber</code></td><td><code>&lt;summary&gt;Holds the tracking number.&lt;/summary&gt;</code></td></tr>
+<tr><td><code>DeliveryDate</code></td><td><code>&lt;summary&gt;Holds the delivery date.&lt;/summary&gt;</code></td></tr>
+</tbody></table></div>
+<p><strong>AI writes</strong> the sentence behind them. An example of a result (yours can differ): <code>Holds [the name].</code></p>
+<p><strong>You get</strong> the same kind of comment on every other property. <code>TotalWeight</code> becomes:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;</span>
+<span class="sd-c">/// Holds the total weight.</span>
+<span class="sd-c">/// &lt;/summary&gt;</span>
+<span class="sd-k">public decimal</span> TotalWeight { <span class="sd-k">get</span>; <span class="sd-k">set</span>; }</code></pre>
+</figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open <strong>Solution Settings ▸ Templates</strong>, pick the kind of code, for example <strong>Property</strong>, and choose <strong>Teach by example...</strong>.</li>
+<li><strong>Examples:</strong> one to five elements of that kind, with the comment each should get. ShinyDoc suggests some that are well documented. <strong>Add an example</strong> adds the next one, the bin removes one. Change the comments until they read the way you want.</li>
+<li>
+<p><strong>Template:</strong> AI writes the template, and ShinyDoc runs it on your examples to check it. The badges say whether it <strong>compiles</strong>, how many examples it <strong>reproduces</strong>, and its <strong>revision</strong>. Below them, each example says:</p>
+<ul>
+<li><strong>reproduced</strong>: the template writes exactly your comment;</li>
+<li><strong>differs</strong>: the lines show what is different;</li>
+<li><strong>could not run</strong>: with the reason.</li>
+</ul>
+<p>Notes say, for example, why one example cannot be made exactly, and which AI wrote the template.</p>
+</li>
+<li><strong>Try it on more:</strong> what the template writes for 10 to 20 others. Those that look wrong are marked.</li>
+<li><strong>Refine:</strong> say what to change, for example <em>"use 'Determines whether' for Is methods"</em>. You see the template and your examples before and after.</li>
+<li><strong>Use this template</strong> puts it on the <strong>Templates</strong> page. Choose <strong>Save</strong> there to keep it.</li>
+</ol>
+<figure class="sd-image"><img src="../media/dialog-teach-template-checks.png" width="899" height="555" alt="The template checked on your examples"><figcaption>Two examples come out as you typed them; the third shows what differs</figcaption></figure>
+<figure class="sd-image"><img src="../media/dialog-teach-template.png" width="899" height="470" alt="Refining the template"><figcaption>Refine: the template and your examples, before and after</figcaption></figure>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>It replaces one text:</strong> the one of the template's last rule, which is for everything no other rule fits. Your other rules stay.</li>
+<li><strong>Changed your mind?</strong> <strong>Bring back the text before</strong> takes the new text away again. After a save, <strong>Earlier versions</strong> has the one before.</li>
+<li><strong>To change it by hand,</strong> use it first, then edit it on the page (<a href="howto-customise-template.htm#edit-a-template">how</a>).</li>
+<li><strong>If something goes wrong,</strong> for example the AI cannot be reached, the bottom of the dialog says so. Nothing is saved.</li>
+<li><strong>What was sent</strong> stands at the bottom too: <strong>Sent ...</strong> opens the details.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-customise-template.htm"><small>Previous</small><span>Customise a template</span></a>
+<a class="sd-next" rel="next" href="howto-ask.htm"><small>Next</small><span>Ask a question about your docs</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

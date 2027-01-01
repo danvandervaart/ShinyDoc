@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs hub: Ask - ShinyDoc</title>
+<meta name="Help.Id" content="hub-ask">
+<meta name="description" content="Ask answers questions about your API from your own documentation: the comments in your code and the pages of your help site. Every answer cites its sources as links, and when nothing in your docs supports an answer, it says so instead of guessing. Ask never edits anything.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">Reference: the screens</span>
+<ul>
+<li><a class="sd-entry" href="hub-ask.htm" aria-current="page">Docs hub: Ask</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>Reference: the screens</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Docs hub: Ask</h1>
+<div class="sd-summary sd-text"><strong>Ask</strong> answers questions about your API from your own documentation: the comments in your code and the pages of your help site. Every answer cites its sources as links, and when nothing in your docs supports an answer, it says so instead of guessing. Ask never edits anything.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#asking">Asking</a></li>
+<li><a href="#answers">Answers</a></li>
+<li><a href="#what-an-answer-took">What an answer took</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Docs Hub</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>.</p>
+</blockquote>
+<p><strong>For example:</strong> ask <em>How do I get a rate for an international parcel?</em> You get a short answer, often with a few lines of code. Under <strong>Sources</strong> stand the members and pages it comes from, such as <code>RateCalculator.CalculateAsync</code>. Click one to open it.</p>
+<p>Open it from the <strong>Ask</strong> tab of the Docs hub, <strong>Ask about this</strong> in the code window's Shiny Doc menu, or by typing a question in the <a href="palette.htm">command palette</a> ("Ask: ...").</p>
+<figure class="sd-image"><img src="../media/hub-ask-first.png" width="1100" height="820" alt="Ask, first use"><figcaption>First use: suggested questions; docs only</figcaption></figure>
+<h2 id="asking">Asking</h2>
+<p>Type a question and press <strong>Enter</strong>. The first time, a few questions about your solution are suggested. ShinyDoc reads your comments and help pages for them, on your computer; in a large solution that takes a while the first time, and a line shows how far it is. You can go on working, or ask right away. With no AI engine chosen for Ask, nothing is read or suggested: the tab offers <strong>Choose an AI engine</strong> instead, and a question typed anyway asks which engine to use before anything is sent.</p>
+<figure class="sd-image"><img src="../media/hub-ask-no-engine.png" width="1100" height="820" alt="Ask without an AI engine"><figcaption>No engine chosen: the tab offers to choose one</figcaption></figure>
+<ul>
+<li><strong>Docs only</strong> (the default): only comments, signatures and help pages are sent to your AI engine.</li>
+<li><strong>Include code</strong>: the method bodies of the members found for your question are sent too, for this session. <strong>New chat</strong> goes back to docs only.</li>
+<li><strong>New chat</strong> starts over; <strong>Clear history</strong> (the bin) clears the conversation and keeps the scope you chose.</li>
+</ul>
+<p>The conversation is kept on your computer only while Settings ▸ AI ▸ <strong>Keep a log of what was sent</strong> is on (<a href="hub-review.htm#the-request-log">the request log</a>); with it off, nothing of it is written to disk.</p>
+<h2 id="answers">Answers</h2>
+<figure class="sd-image"><img src="../media/hub-ask.png" width="1100" height="820" alt="An answer with sources"><figcaption>Answers cite their sources; with nothing to cite, Ask says so</figcaption></figure>
+<ul>
+<li>Members cited in the text are links; <strong>Sources</strong> lists every member and page the answer rests on, with what it is (type, method, constructor, property, event, help topic). A member opens its code; a page opens in the <a href="help-site.htm#pages">Help site</a> window. Hover a member for its full documentation ID, which tells overloads apart.</li>
+<li>An example put together from the cited comments is shown as code, with a note that it was not compiled.</li>
+<li><strong>Draft a how-to topic from this</strong> starts a new page in the Help site with your question, the answer and the namespaces of the cited members; <strong>Document the cited members</strong> has AI write their comments, which wait in <a href="hub-review.htm">Review</a>; <strong>Copy</strong> copies the answer.</li>
+<li>When nothing supports an answer, Ask offers <strong>Search the code for "..."</strong> (Visual Studio's Find in Files) and, in docs-only mode, <strong>Include code and ask again</strong>.</li>
+</ul>
+<h2 id="what-an-answer-took">What an answer took</h2>
+<p>Under each answer, a short line says what was searched ("Searched 1,240 members and 14 topics.") and what was sent: the number of passages, and the tokens, or, when the engine looked things up while answering, the lookups and requests ("2 lookups; 2 requests, 12,148 tokens"), and whether code was included.</p>
+<figure class="sd-image"><img src="../media/hub-ask-lookups.png" width="1100" height="820" alt="An answer that took lookups"><figcaption>Constructors and overloads are cited as people read them; the cost line shows the lookups</figcaption></figure>
+<blockquote>
+<p><strong>Tip:</strong> Questions that name the member you mean ("How do I use <code>TrackingWebhookHandler</code>?") get the shortest answers: the engine finds the right passages without extra lookups.</p>
+</blockquote>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="hub-comment.htm"><small>Previous</small><span>Docs hub: Comment</span></a>
+<a class="sd-next" rel="next" href="batch-run.htm"><small>Next</small><span>Batch run</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

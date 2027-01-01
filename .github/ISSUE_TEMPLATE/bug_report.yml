@@ -1,0 +1,81 @@
+name: Bug report
+description: Something in ShinyDoc isn't working as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Issues here are **public**, so leave out
+        anything private (code, paths, account details) you don't want the world to see.
+  - type: dropdown
+    id: editor
+    attributes:
+      label: Where does it happen?
+      options:
+        - Visual Studio
+        - VS Code on Windows
+        - VS Code on Linux
+        - VS Code on macOS
+        - The command line (shinydoc)
+        - On the pages of a help site
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a solution...
+        2. Put the caret on ...
+        3. Choose ...
+        4. See ...
+  - type: input
+    id: shinydoc-version
+    attributes:
+      label: ShinyDoc version
+      description: "Settings ▸ About, or the editor's list of installed extensions."
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: editor-version
+    attributes:
+      label: Version of Visual Studio or VS Code
+      description: "Help ▸ About."
+      placeholder: "Visual Studio 2026 18.13 / VS Code 1.106"
+  - type: dropdown
+    id: ai
+    attributes:
+      label: Which AI is on?
+      options:
+        - None
+        - Claude
+        - GitHub Copilot
+  - type: dropdown
+    id: builder
+    attributes:
+      label: If it is about a help site, which builder?
+      options:
+        - ShinyDoc
+        - Sandcastle
+        - DocFX
+  - type: textarea
+    id: log
+    attributes:
+      label: ShinyDoc's log
+      description: |
+        View ▸ Output, then ShinyDoc in the list: the lines around the problem. They can have
+        folder, file and member names. Read them over before posting.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Paste or drag images here if they help.

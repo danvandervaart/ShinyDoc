@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting and FAQ - ShinyDoc</title>
+<meta name="Help.Id" content="troubleshooting">
+<meta name="description" content="What to do when something does not work as expected, and answers to common questions. When ShinyDoc reports an error, its InfoBar has Copy details and Open log, and the details also go to the ShinyDoc pane of Visual Studio's Output window.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="troubleshooting.htm" aria-current="page">Troubleshooting and FAQ</a></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Troubleshooting and FAQ</h1>
+<div class="sd-summary sd-text">What to do when something does not work as expected, and answers to common questions. When ShinyDoc reports an error, its InfoBar has <strong>Copy details</strong> and <strong>Open log</strong>, and the details also go to the <strong>ShinyDoc</strong> pane of Visual Studio's Output window.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#writing-comments">Writing comments</a></li>
+<li><a href="#ai">AI</a></li>
+<li><a href="#help-sites">Help sites</a></li>
+<li><a href="#spelling">Spelling</a></li>
+<li><a href="#vs-code">VS Code</a></li>
+<li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<h2 id="writing-comments">Writing comments</h2>
+<p><strong>Ctrl+Shift+D does nothing.</strong> Another extension may own the shortcut. Open the command palette (<strong>Ctrl+Shift+Alt+D</strong>), find <strong>Document This</strong> and choose <strong>Change shortcut...</strong>; or use <strong>Extensions ▸ Shiny Doc ▸ Document This</strong>.</p>
+<p><strong>"Open a C# or Visual Basic file and put the caret on a type or member first."</strong> The commands work on C# and Visual Basic files, on the element at the caret. Put the caret on the declaration or inside its comment.</p>
+<p><strong>"The solution is still loading."</strong> Wait until Visual Studio has loaded the solution, then run the command again.</p>
+<p><strong>"... is still running."</strong> One documentation command runs at a time. Wait for the first, or cancel it.</p>
+<p><strong>Document This leaves an element unchanged and says its template is switched off.</strong> Turn the kind on in <strong>Solution Settings ▸ Templates</strong>. The file header and namespaces are off by default.</p>
+<p><strong>An existing comment is not updated and a warning suggests Re-Document This.</strong> The comment is not well-formed XML. <strong>Shiny Doc ▸ Comments ▸ Re-Document This</strong> or <strong>Document with AI...</strong> replaces it; <a href="hub-health.htm">Health</a> lists every one.</p>
+<p><strong>A whole run went wrong.</strong> One <strong>Ctrl+Z</strong> undoes a whole Document Project or Document Changed Files run. Changes applied from Review are in <strong>Review ▸ History</strong>, with <strong>Revert</strong>.</p>
+<p><strong>Sync comment with signature lost my text for a renamed parameter.</strong> Sync treats a renamed parameter as a new one. Press <strong>Ctrl+Z</strong>, then use Health's fix, which keeps the text (<a href="howto-stale-comments.htm">how</a>).</p>
+<p><strong>I want ShinyDoc to stay quiet in one solution.</strong> Turn on <strong>Settings ▸ Writing ▸ Pause for this solution</strong>: no findings in the editor, no <code>///</code> trigger and no ghost text there until you turn it off.</p>
+<h2 id="ai">AI</h2>
+<p><strong>ShinyDoc says Claude is not installed.</strong> Choose <strong>Get Claude Code</strong> in <strong>Extensions ▸ Shiny Doc ▸ Set Up AI...</strong>: it opens the official install page. Come back when it is installed, and choose <strong>Sign in</strong>.</p>
+<p><strong>An AI command says that I am not signed in.</strong> Choose <strong>Sign in</strong> in the message (<a href="welcome.htm#sign-in">how</a>). ShinyDoc then goes on with what you asked for. <strong>Settings ▸ AI ▸ Account</strong> shows who is signed in, and has the same button.</p>
+<p><strong>ShinyDoc says that my AI does not offer the model I chose.</strong> Your account does not have it, or not any more. The comment is written with the recommended model. Pick another one in <strong>Settings ▸ AI ▸ Model</strong> (<a href="welcome.htm#the-model">how</a>).</p>
+<p><strong>The model I want is not in the list.</strong> Type its name or id into the box. The list is what the AI names for your account; when it does not answer, you see the last list ShinyDoc got.</p>
+<p><strong>The sign-in window closed and I am still not signed in.</strong> The sign-in was not finished. Choose <strong>Sign in</strong> again, and finish it in the browser page that opens before you close the window.</p>
+<p><strong>It says that I am signed in, but the AI did not accept it.</strong> A sign-in can expire. Choose <strong>Sign in</strong> in the message once more: the same account is fine.</p>
+<p><strong>GitHub Copilot has no Sign in button.</strong> The program that signs you in, GitHub Copilot CLI, is not installed. <strong>Get GitHub Copilot CLI</strong> opens its official install page; the button is there once it is installed.</p>
+<p><strong>It says "Cannot be used now".</strong> The AI's program gave no clear answer. Choose <strong>Try again</strong>. With GitHub Copilot, the .NET runtime may be missing: see "GitHub Copilot says .NET must be installed" below.</p>
+<p><strong>I am signed in with the wrong account.</strong> Choose <strong>Settings ▸ AI ▸ Account ▸ Reauthorize...</strong>.</p>
+<p><strong>GitHub Copilot says .NET must be installed.</strong> Its helper needs the .NET 10 runtime, which every .NET workload of Visual Studio 2026 installs. On an Arm64 computer it needs the x64 runtime. The first time it runs, it downloads the runtime it needs, after asking you.</p>
+<p><strong>I answered No to the consent question by mistake.</strong> Open <strong>Settings ▸ AI</strong>: your answers for this solution are listed by engine and kind of data. <strong>Forget</strong> forgets them, and the next request asks again.</p>
+<p><strong>A batch paused by itself.</strong> Your engine's usage limit was reached, or nobody is signed in to it. The batch says when it can resume, or has a <strong>Sign in</strong> button; its proposals so far stay in Review.</p>
+<p><strong>An AI command asks which AI to use.</strong> AI is still off. Choose Claude or GitHub Copilot there, or in <strong>Settings ▸ AI</strong>.</p>
+<p><strong>Document with AI says "Put the caret on a declaration first."</strong> Put the caret on a type or a member, then choose the command again.</p>
+<p><strong>Ask shows "Choose an AI engine" instead of questions.</strong> No engine is chosen for Ask. Until one is, Ask reads nothing.</p>
+<p><strong>A file was sent that should not have been.</strong> Add it to <strong>Files never sent</strong> (<a href="howto-never-send.htm">how</a>). Files to skip keep files out of documentation runs, not away from AI.</p>
+<h2 id="help-sites">Help sites</h2>
+<p><strong>The build failed and I don't know why.</strong> Open <strong>Help site ▸ Log</strong>. Choose <strong>Only warnings and errors</strong> first, then <strong>Everything</strong> when that is not enough. <strong>Copy</strong> copies the lines shown; <strong>Open as a file</strong> opens the log in a file.</p>
+<p><strong>The site was not published, because a file of it cannot be replaced.</strong> Another program has a page of the old site open, or you may not write there. Close the program, or set another <strong>Output folder</strong> in <strong>Help site ▸ Build</strong>, and build again. The old site is as it was.</p>
+<p><strong>The site was not written, because a file there is not ShinyDoc's.</strong> The output folder, or the folder you publish to, has a file of yours with the name of a page, such as <code>index.html</code>. ShinyDoc never replaces it. Move the file away, or set another folder in <strong>Help site ▸ Build</strong>.</p>
+<p><strong>The site was not written, because the help site of another solution is there.</strong> Two sites cannot share a folder. Set another folder for one of them in <strong>Help site ▸ Build</strong>. When you no longer need the old one, empty its folder.</p>
+<p><strong>The site is not published because the disk is full.</strong> The message says how much room it needs. Make room, or set another <strong>Output folder</strong> in <strong>Help site ▸ Build</strong>, and build again. The old site is as it was.</p>
+<p><strong>"This help site is already being built."</strong> Another window or a script builds the same site. Wait until it is done. Two different sites can be built at the same time.</p>
+<p><strong>"... is not documented: it writes no XML documentation file."</strong> The comments reach the site through that file. The project's build setting <strong>Documentation file</strong> is off, as in every new project, and ShinyDoc then makes the file itself. When it does not, the message says why:</p>
+<ul>
+<li><strong>The build is not allowed to build your projects</strong> (<code>--build-projects never</code>, or <code>"buildFirst": "never"</code> in the site's file). Leave that out, or turn on <strong>Documentation file</strong> in the project and build it yourself.</li>
+<li><strong>ShinyDoc could not make the file.</strong> The message has the first error, and <strong>Help site ▸ Log</strong> has all of them. Turn on <strong>Documentation file</strong> in the project for the configuration the site uses (Release, unless you changed it) and build again.</li>
+</ul>
+<p><strong>The build says MSBuild was not found.</strong> Visual Studio 2026 has it: add the workload <strong>.NET desktop development</strong> in the Visual Studio Installer and build again. On a computer without Visual Studio, such as a build server, the .NET SDK is enough for sites built with ShinyDoc or DocFX (<a href="howto-command-line.htm#what-it-needs">what the command line needs</a>).</p>
+<p><strong>The build says "It is a project of the old style".</strong> The computer has the .NET SDK, but no Visual Studio, and many older projects, such as an ASP.NET Web Forms application, need Visual Studio to build. Install Visual Studio 2026 or its Build Tools there, or take the project out of the site in <strong>What to include</strong>.</p>
+<p><strong>The first build is slow or fails without internet.</strong> Sandcastle and DocFX are downloaded on the first build with them. Without internet, choose the box <strong>ShinyDoc</strong> in <strong>Solution Settings ▸ Site builder</strong>: it downloads nothing. To stay with the other one, put its package in a folder and name that folder in the site's file in <code>.shinydoc\sites\</code>, under <code>build</code>: <code>"packageSource": "\\\\server\\packages"</code>. The address of your own NuGet server works there too; ShinyDoc uses the sign-in NuGet has for it.</p>
+<p><strong>The build says it needs .NET 10, or ASP.NET Core 10.</strong> ShinyDoc's own builder and DocFX run on .NET 10 or later, which every .NET workload of Visual Studio 2026 installs; DocFX also needs ASP.NET Core. The message has the address of the download: the .NET SDK there has both. Install it and build again. Sandcastle needs neither.</p>
+<p><strong>The build says that </strong><strong><code>global.json</code></strong><strong> asks for a .NET SDK this computer does not have.</strong> That file in your solution's folder, or in one above it, names the version of the .NET SDK that builds the projects. Install that version, or change the version in the file.</p>
+<p><strong>Sandcastle stops with "An error occurred while parsing EntityName".</strong> The folder of your solution has <code>&amp;</code> in its path, such as <code>C:\R &amp; D</code>, and Sandcastle cannot work there. Move the solution, or choose the box <strong>ShinyDoc</strong> or <strong>DocFX</strong> in <strong>Solution Settings ▸ Site builder</strong>.</p>
+<p><strong>Sandcastle stops with BE0073 or BE0070.</strong> ShinyDoc 0.1.13 and older could not build a site of .NET or .NET Standard projects with Sandcastle. Update ShinyDoc and build again, or choose the box <strong>ShinyDoc</strong> in <strong>Solution Settings ▸ Site builder</strong>.</p>
+<p><strong>The build says that the reference assemblies of .NET were not found.</strong> The site is there, but in a site built with Sandcastle some members can be without their comments. Install the <a href="https://dotnet.microsoft.com/download">.NET SDK</a> of the version your project is for, build the project in Visual Studio, and build the site again.</p>
+<p><strong><code>shinydoc.exe</code></strong><strong> says "You must install or update .NET to run this application."</strong> It runs on .NET 10 or later, whatever builds the site. Install the <a href="https://dotnet.microsoft.com/download">.NET SDK</a>.</p>
+<p><strong>On Linux or macOS the build says that Sandcastle runs on Windows only.</strong> Add <code>--builder shinydoc</code>, or choose <strong>ShinyDoc</strong> or <strong>DocFX</strong> for the site (<a href="howto-command-line.htm#on-linux-and-macos">what is different there</a>).</p>
+<p><strong>I can't tick compiled help or Help Viewer.</strong> Only Sandcastle makes them. In <strong>Help site ▸ Build</strong>, choose <strong>Change</strong> beside <strong>Built with</strong>.</p>
+<p><strong>After I changed the builder, there are files in the output folder I don't know.</strong> They belong to the look of the builder you had before. Tick <strong>Delete the old pages first</strong> in <strong>Help site ▸ Build</strong> and build again.</p>
+<p><strong>The table of contents of my Word document has no page numbers.</strong> Word works them out: right-click the table of contents and choose <strong>Update Field</strong>.</p>
+<p><strong>The search finds nothing, or the menu is empty.</strong> Copy the whole folder of the site, not only its pages: the menu and the search are files of their own.</p>
+<p><strong>A project is missing from my site.</strong> Open <strong>Help site ▸ What to include</strong> and tick it. Test projects are left out unless you tick them. If it is ticked, the <strong>Log</strong> says why it is not on the site.</p>
+<p><strong>My site's menu shows only one section at a time.</strong> The site is built with Sandcastle in the classic page style. Choose <strong>Modern</strong> in <strong>Solution Settings ▸ Site builder</strong>, in the box <strong>Sandcastle</strong>, and build again. Compiled help and Help Viewer packages always use the classic style.</p>
+<p><strong>The build shows many warnings.</strong> Often these are links in your comments to members your types inherit from a third-party library, which has no page in your site. They do not stop the build.</p>
+<p><strong>I converted my GhostDoc help configuration. What happens to my old site?</strong> The first build replaces it: the pages have the same names. To compare the two, set another <strong>Output folder</strong> in <strong>Help site ▸ Build</strong> first.</p>
+<p><strong>A bar says my site "is made with a newer ShinyDoc".</strong> A teammate saved it with a newer version. Update yours (<a href="help-site.htm#a-site-made-with-a-newer-shinydoc">more</a>).</p>
+<p><strong>Publish did nothing.</strong> Publish copies the last <em>successful</em> build. Build first; a failed build never replaces what was published.</p>
+<h2 id="spelling">Spelling</h2>
+<p><strong>A correct word is flagged.</strong> Add it in the light bulb: to your dictionary, this solution's, or the team's (<a href="howto-spelling.htm#add-a-word">how</a>).</p>
+<p><strong>Nothing is checked.</strong> Choose <strong>Shiny Doc ▸ Spelling ▸ Turn Spell Checking On or Off</strong>: it may be off for you. If that is not it, look in <strong>Solution Settings ▸ Comments</strong>: under <strong>Spelling</strong>, <strong>Spell checker</strong> must not be <strong>No spell checking</strong>.</p>
+<h2 id="vs-code">VS Code</h2>
+<p><strong>ShinyDoc does nothing in a new folder.</strong> It works only in folders you trust, because a project can run programs while it loads. Choose <strong>Restricted Mode</strong> in the status bar, then <strong>Trust</strong>.</p>
+<p><strong>It works with the wrong solution.</strong> Choose <strong>Choose Solution...</strong> in ShinyDoc's list in the left bar. For the whole team, set <code>shinydoc.solution</code> in the folder's settings.</p>
+<p><strong>The status bar names something that is missing,</strong> such as the .NET SDK or packages that were never restored. Click it: it says what to do, and often does it.</p>
+<p><strong>Changes in a ShinyDoc tab are gone after closing VS Code.</strong> VS Code gives an extension no chance to ask when the whole window closes. Press <strong>Save</strong> before. Closing only the tab asks first.</p>
+<p><strong>Document Project went too far.</strong> Choose <strong>Undo all</strong> in the message at the end; a message that has gone is behind the bell. Up to 20 files are also one normal Undo.</p>
+<p><strong>What happened?</strong> <strong>View ▸ Output</strong>, then <em>ShinyDoc</em> in the list, has the log.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Do I need AI?</strong> No. Templates, Health, Review, spelling, help sites, and the command line work without it.</p>
+<p><strong>Does ShinyDoc send my code anywhere?</strong> Only to the AI engine you choose, only after you agreed for that solution and kind of data, and only for actions you start. The one exception is ghost text, which is off by default: while it is on, typing <code>///</code> sends that element's code. Nothing else leaves your computer: no telemetry, no accounts. See <a href="concepts.htm#how-ai-is-used">How AI is used</a>.</p>
+<p><strong>What does the AI cost?</strong> ShinyDoc charges nothing for AI: it uses your own Claude or GitHub Copilot subscription. <strong>Review ▸ Usage</strong> shows the requests and tokens.</p>
+<p><strong>Which builder should my help site use?</strong> ShinyDoc's own, unless you need compiled help or the look of DocFX (<a href="solution-settings.htm#site-builder">which builder?</a>). You can change it any time; your pages, colours and page addresses stay.</p>
+<p><strong>Do my old help sites change?</strong> No. A site you had before, or converted from GhostDoc, stays with Sandcastle until you choose another builder.</p>
+<p><strong>Which .NET do I need?</strong> .NET 10 or later for help sites built with ShinyDoc or DocFX and for <code>shinydoc.exe</code>; GitHub Copilot needs .NET 10 itself. Every .NET workload of Visual Studio 2026 installs it. The code you document can be for any .NET, also for .NET Framework.</p>
+<p><strong>Do my readers need a web server?</strong> No. A site also works opened from disk, except Sandcastle's <strong>Classic</strong> and <strong>Default 2022</strong> pages.</p>
+<p><strong>Which languages does ShinyDoc document?</strong> C# and Visual Basic. The spell checker also checks help pages.</p>
+<p><strong>Which Visual Studio?</strong> Visual Studio 2026, version 18.13 or later.</p>
+<p><strong>Can my team use different engines?</strong> Yes: each person chooses their own. A team can limit the engines allowed for a solution in <code>.shinydoc\shinydoc.json</code> (<a href="howto-share-settings.htm#the-solutions-ai-policy">how</a>).</p>
+<p><strong>Where does ShinyDoc keep things?</strong></p>
+<div class="sd-table"><table>
+<thead><tr><th>What</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Your settings</td><td><code>%APPDATA%\ShinyDoc</code></td></tr>
+<tr><td>The team's settings, templates, style guide, dictionary, site profiles</td><td><code>.shinydoc\</code> beside the solution (commit it)</td></tr>
+<tr><td>Your settings for one solution, History, the request log, Ask's index</td><td><code>.vs\ShinyDoc\</code> beside the solution (never committed)</td></tr>
+<tr><td>Your answers to the consent question, and your AI settings for one solution</td><td><code>%LOCALAPPDATA%\ShinyDoc\solutions</code></td></tr>
+<tr><td>ShinyDoc's own log of what it did and what failed (14 days)</td><td><code>%LOCALAPPDATA%\ShinyDoc\logs</code></td></tr>
+<tr><td>DocFX, once you built a site with it</td><td><code>%LOCALAPPDATA%\ShinyDoc\DocFx</code></td></tr>
+</tbody></table></div>
+<p><strong>My solution has a </strong><strong><code>.dockit</code></strong><strong> folder.</strong> It was the team folder's name in earlier ShinyDoc builds. When you open the solution, ShinyDoc copies it once to <code>.shinydoc</code> and uses that from then on. The old folder stays until your team deletes it; commit the new one.</p>
+<p><strong>How do I uninstall?</strong> <strong>Extensions ▸ Manage Extensions ▸ Installed ▸ ShinyDoc ▸ Uninstall</strong>, then restart Visual Studio. Your settings and the <code>.shinydoc</code> folders stay; delete them if you no longer want them.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="notifications.htm"><small>Previous</small><span>Notifications and progress</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

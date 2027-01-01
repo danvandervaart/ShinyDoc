@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document a member, a type, a file or a whole project - ShinyDoc</title>
+<meta name="Help.Id" content="howto-document">
+<meta name="description" content="Write XML documentation comments for one element or many at once. While AI is on, AI writes them; while it is off, your templates do. Every run can be undone. Turning AI on takes one click.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-document.htm" aria-current="page">Document a member, a type, a file or a whole project</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Document a member, a type, a file or a whole project</h1>
+<div class="sd-summary sd-text">Write XML documentation comments for one element or many at once. While AI is on, AI writes them; while it is off, your templates do. Every run can be undone. <a href="welcome.htm">Turning AI on</a> takes one click.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#type-">Type ///</a></li>
+<li><a href="#one-member">One member</a></li>
+<li><a href="#a-type-and-its-members">A type and its members</a></li>
+<li><a href="#a-file">A file</a></li>
+<li><a href="#a-whole-project">A whole project</a></li>
+<li><a href="#which-members-are-included">Which members are included</a></li>
+<li><a href="#undo">Undo</a></li>
+<li><a href="#with-ai">With AI</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Document This</strong> and <strong>Document with AI...</strong> are under right-click ▸ <strong>ShinyDoc</strong>, and <strong>Document Project</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>. There is no <strong>Ctrl+Shift+D</strong> until you give the command that key. After a run over more than 20 files, <strong>Undo all</strong> in the message takes it back.</p>
+</blockquote>
+<p><strong>For example</strong>, put the caret on this method and press <strong>Ctrl+Shift+D</strong>:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-k">public decimal</span> CalculateWeight(<span class="sd-t">Parcel</span> parcel)</code></pre>
+</figure>
+<p>Without AI, ShinyDoc makes a comment from the names:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;</span>
+<span class="sd-c">/// Calculates the weight.</span>
+<span class="sd-c">/// &lt;/summary&gt;</span>
+<span class="sd-c">/// &lt;param name="parcel"&gt;The parcel.&lt;/param&gt;</span>
+<span class="sd-c">/// &lt;returns&gt;The weight.&lt;/returns&gt;</span>
+<span class="sd-k">public decimal</span> CalculateWeight(<span class="sd-t">Parcel</span> parcel)</code></pre>
+</figure>
+<p>AI reads the method too, and can write <em>Calculates the weight of the parcel and its packaging, in kilograms.</em></p>
+<p>Other words? Tell AI <a href="welcome.htm">how to phrase your docs</a>, or <a href="howto-customise-template.htm">change the template</a>.</p>
+<figure class="sd-image"><img src="../media/n1-editor-document.png" width="1100" height="648" alt="Document This in the light bulb"><figcaption>The light bulb on a method without a comment, with the preview of Document This</figcaption></figure>
+<h2 id="type-">Type <code>///</code></h2>
+<p>Type <code>///</code> (or <code>'''</code> in Visual Basic) on the line above a declaration. That is all.</p>
+<ul>
+<li><strong>While AI is on</strong>, a grey note says that AI is writing the comment; it takes a few seconds. You can go on elsewhere in the code meanwhile. Type on in the comment, or press <strong>Esc</strong>, to write it yourself.</li>
+<li><strong>While AI is off</strong>, the comment from your templates is there at once.</li>
+</ul>
+<p>One Undo takes the comment back. In a solution where AI may not read your code yet, a message offers <strong>Document with AI...</strong>, which asks for your OK once.</p>
+<h2 id="one-member">One member</h2>
+<ol>
+<li>Put the caret on the member's declaration (or inside its comment).</li>
+<li>Press <strong>Ctrl+Shift+D</strong>, or use the code window's <strong>Shiny Doc</strong> submenu, the <strong>Extensions ▸ Shiny Doc</strong> menu, or the light bulb (<strong>Ctrl+.</strong>). The command is called <strong>Document with AI...</strong> while AI is on, and <strong>Document This</strong> while it is off.</li>
+</ol>
+<p>Both keep the parts of an existing comment that still apply and add what is missing. To write the comment again from scratch from your templates, use <strong>Re-Document This</strong> (<strong>Shiny Doc ▸ Comments</strong>).</p>
+<h2 id="a-type-and-its-members">A type and its members</h2>
+<blockquote>
+<p><strong>While AI is on</strong>, <strong>Document Type</strong>, <strong>Document File</strong>, <strong>Document Project</strong> and <strong>Document Changed Files</strong> open <a href="batch-run.htm">Batch Run</a> for the same code, with AI chosen: it says how many comments that is before anything is sent. The steps below are what they do while AI is off.</p>
+</blockquote>
+<ol>
+<li>Put the caret anywhere in the type (on the type itself or on one of its members).</li>
+<li>Choose <strong>Document Type</strong> (code window ▸ <strong>Shiny Doc</strong>, or <strong>Extensions ▸ Shiny Doc</strong>). On a type, the light bulb offers <strong>Document Type</strong>, too.</li>
+</ol>
+<p>The type and every member in this file are written, including nested types. For a partial type, only the part in the open file changes.</p>
+<h2 id="a-file">A file</h2>
+<p>Choose <strong>Document File</strong> (code window ▸ <strong>Shiny Doc</strong>, or <strong>Extensions ▸ Shiny Doc</strong>). Every namespace, type and member of the file is written, and the file header when the file header template is on.</p>
+<h2 id="a-whole-project">A whole project</h2>
+<p><strong>Document Project</strong> writes the comments of every file of one project. For example, right-click <code>Pelican.Shipping.Rates</code> and choose it: <code>RateCalculator.cs</code>, <code>Zone.cs</code> and all its other files are done in one run.</p>
+<ol>
+<li>Select the project in Solution Explorer (or open a file of it).</li>
+<li>Right-click the project and choose <strong>Document Project</strong>, or use <strong>Extensions ▸ Shiny Doc ▸ Document Project</strong>. The command names the project it will document.</li>
+<li>When you did not start it on the project itself, a question says how many files that is: choose <strong>Yes</strong>. A progress window shows the file being documented, with <strong>Cancel</strong>.</li>
+</ol>
+<p>At the end a summary tells you how many comments were written in how many files, and which files could not be written, for example read-only ones. Generated files and the <a href="howto-exclude.htm#keep-files-out-of-batch-runs">files to skip</a> are left out and not counted.</p>
+<h2 id="which-members-are-included">Which members are included</h2>
+<p><strong>Settings ▸ Writing ▸ Which members Document Type and Document File cover</strong> decides how far down these commands go: <strong>Public only</strong>, <strong>Public and protected</strong> (the default), <strong>Public, protected and internal</strong> or <strong>All, private too</strong>. A kind of element whose template is switched off (by default the file header and namespaces) is left alone.</p>
+<h2 id="undo">Undo</h2>
+<p>Each command is one undo step, however many files it changed: press <strong>Ctrl+Z</strong> once to take back a whole Document Project run. Files are not saved during a run unless you turn on <strong>Settings ▸ Writing ▸ Save the files a batch run changed</strong>.</p>
+<h2 id="with-ai">With AI</h2>
+<p>Your AI engine writes the comment from facts in the code.</p>
+<ol>
+<li>Put the caret on the declaration.</li>
+<li>Press <strong>Ctrl+Shift+D</strong>, or choose <strong>Document with AI...</strong> in one of the menus. A small popup names the element.</li>
+<li><strong>Use AI</strong> is ticked. Take the tick away when you want the text of your templates this once.</li>
+<li>Tick <strong>Include an example</strong> if you want a code example too. ShinyDoc remembers this tick for the next time.</li>
+<li>One line says which AI writes the comment and how it phrases your docs. To use the other AI or another phrasing, choose <strong>Change</strong>.</li>
+<li>Press <strong>Enter</strong> or choose <strong>Document</strong>. The comment is written into your code as one undo step.</li>
+</ol>
+<p>The example is compiled before it goes into the comment, as its own undo step; one that does not compile is not inserted (<a href="howto-add-example.htm">more</a>).</p>
+<figure class="sd-image"><img src="../media/dialog-document-ai.png" width="659" height="256" alt="Document with AI"><figcaption>Use AI is ticked; without it your templates write the comment</figcaption></figure>
+<figure class="sd-image"><img src="../media/dialog-document-ai-off.png" width="659" height="567" alt="Document with AI while AI is off"><figcaption>While AI is off, the popup turns it on</figcaption></figure>
+<p>While AI is off, the same popup asks which AI to use and how it should phrase your docs, and its button is <strong>Turn on AI and document</strong>.</p>
+<p>The light bulb (<strong>Ctrl+.</strong>) has the same command. In the Docs hub's <strong>Comment</strong> tab the action names your engine, for example <strong>Document with Claude</strong>, and writes the comment at once, without the popup.</p>
+<p>For many elements, use <a href="batch-run.htm">Batch Run...</a> with <strong>With AI</strong> chosen under <strong>How</strong>; the batch's results wait in <a href="howto-review-proposals.htm">Review</a>.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="compatibility.htm"><small>Previous</small><span>Works with GhostDoc, Sandcastle and DocFX</span></a>
+<a class="sd-next" rel="next" href="howto-changed-files.htm"><small>Next</small><span>Document only the files you changed</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

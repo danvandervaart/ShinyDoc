@@ -1,0 +1,62 @@
+# Publishes a GitHub release's shinydoc-vscode.vsix to its VS Code Marketplace listing with Trusted Publishing (OIDC): no token or
+# password is stored anywhere. The Marketplace accepts it only because the publisher's Trusted Publishing policy names the
+# repository, this workflow file and the "marketplace" environment.
+#
+# It runs when a release is published, or by hand (Actions > Publish to VS Code Marketplace > Run workflow) for an existing release
+# tag. The package is built and checked outside GitHub; the workflow only uploads the release's own asset.
+
+name: Publish to VS Code Marketplace
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v1.0.0)"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: vscode-marketplace-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: marketplace
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      # The version the package is made with (vscode/package.json). Change both together.
+      VSCE_VERSION: "4.1.1"
+    steps:
+      - name: Download the release's package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern shinydoc-vscode.vsix
+          echo "SHA-256 of shinydoc-vscode.vsix: $(sha256sum shinydoc-vscode.vsix | cut -d' ' -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the package is this listing's extension and this release's version
+        run: |
+          unzip -p shinydoc-vscode.vsix extension/package.json > package.json
+          # Never change: another publisher or name is another extension, which installs won't update to.
+          id="$(jq -r '.publisher + "." + .name' package.json)"
+          version="$(jq -r .version package.json)"
+          [ "$id" = "Keep-Flying.shinydoc" ] || { echo "Unexpected extension $id"; exit 1; }
+          [ "v$version" = "$TAG" ] || { echo "Package version $version doesn't match the tag $TAG"; exit 1; }
+          [ "${version%%.*}" -ge 1 ] || { echo "Version $version is an internal preview; the first Marketplace release is 1.0.0"; exit 1; }
+          echo "Publishing $id $version" | tee -a "$GITHUB_STEP_SUMMARY"
+          rm package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Publish to the VS Code Marketplace
+        run: |
+          npx --yes "@vscode/vsce@$VSCE_VERSION" publish --oidc --packagePath shinydoc-vscode.vsix
+          echo "Published: https://marketplace.visualstudio.com/items?itemName=Keep-Flying.shinydoc" | tee -a "$GITHUB_STEP_SUMMARY"

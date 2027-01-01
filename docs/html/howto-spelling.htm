@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check spelling and add words - ShinyDoc</title>
+<meta name="Help.Id" content="howto-spelling">
+<meta name="description" content="ShinyDoc checks the spelling of your comments and help pages as you work. It understands code: ShipmentBuilder is checked as Shipment and Builder, and words with numbers or web addresses are skipped.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-spelling.htm" aria-current="page">Check spelling and add words</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Check spelling and add words</h1>
+<div class="sd-summary sd-text">ShinyDoc checks the spelling of your comments and help pages as you work. It understands code: <code>ShipmentBuilder</code> is checked as <em>Shipment</em> and <em>Builder</em>, and words with numbers or web addresses are skipped.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#fix-a-misspelling-in-the-editor">Fix a misspelling in the editor</a></li>
+<li><a href="#add-a-word">Add a word</a></li>
+<li><a href="#check-a-whole-document-project-or-solution">Check a whole document, project or solution</a></li>
+<li><a href="#choose-what-is-checked">Choose what is checked</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> misspelled words are in the <strong>Problems</strong> panel, and the commands under right-click ▸ <strong>ShinyDoc ▸ Spelling</strong>.</p>
+</blockquote>
+<p><strong>For example:</strong> you type <em>Recieves the parcel.</em> A squiggle shows under <em>Recieves</em>. Press <strong>Ctrl+.</strong> and choose <strong>Change to 'Receives'</strong>.</p>
+<figure class="sd-image"><img src="../media/solution-comments-spelling.png" width="1100" height="724" alt="Spelling in Solution Settings"><figcaption>Your dictionaries, and the spell checker</figcaption></figure>
+<h2 id="fix-a-misspelling-in-the-editor">Fix a misspelling in the editor</h2>
+<p>About two seconds after you stop typing, a possible misspelling gets a squiggle and a line in the Error List.</p>
+<ol>
+<li>Put the caret on the word and press <strong>Ctrl+.</strong> (or hover it).</li>
+<li>Choose a suggestion, for example <strong>Change to 'Receives'</strong>.</li>
+</ol>
+<h2 id="add-a-word">Add a word</h2>
+<p>A dictionary holds words that are right, so they are not flagged any more. For example, <em>Parcelito</em> is the name of your product: put the caret on it, press <strong>Ctrl+.</strong> and choose one of these:</p>
+<ul>
+<li><strong>Add "..." to my dictionary</strong>: accepted for you, in every solution;</li>
+<li><strong>Add "..." to my dictionary for this solution</strong>: for you, in this solution only;</li>
+<li><strong>Add "..." to the team dictionary</strong>: for everyone who works on this solution. It is the file <code>.shinydoc\dictionary.txt</code> beside the solution, one word per line; commit it with your code.</li>
+<li><strong>Ignore "..." in this file</strong>: not flagged in this file again.</li>
+</ul>
+<p>To edit the three dictionaries as lists, open <strong>Solution Settings ▸ Comments ▸ Spelling</strong> and choose <strong>Edit</strong> beside <strong>Dictionaries</strong>. Type one word per line.</p>
+<h2 id="check-a-whole-document-project-or-solution">Check a whole document, project or solution</h2>
+<p>This finds the misspellings in files you don't have open. For example, right-click a project before a release and choose <strong>Check Spelling</strong>.</p>
+<ul>
+<li><strong>Shiny Doc ▸ Spelling ▸ Check Spelling in Document</strong> (code window or <strong>Extensions ▸ Shiny Doc</strong>) checks the open file; <strong>Check Spelling in Solution</strong> checks every file.</li>
+<li>In Solution Explorer, right-click the solution (<strong>Check Spelling in Solution</strong>), a project, a folder or files (<strong>Check Spelling</strong>).</li>
+</ul>
+<p>The results show in the Docs hub's <strong>Health</strong> tab, filtered to spelling. <strong>Word is right</strong> on a row puts the word in your dictionary, and every finding about it goes. For many at once, tick them and press <strong>12 words are right</strong> under the list; <strong>Undo</strong> in the message takes them out again. To correct a word, click it: the code opens there.</p>
+<h2 id="choose-what-is-checked">Choose what is checked</h2>
+<p>In <strong>Solution Settings ▸ Comments</strong>:</p>
+<ul>
+<li><strong>Language</strong>, at the top, is the language comments are written in, and the spelling follows it.</li>
+<li><strong>Spell checker</strong>, under <strong>Spelling:</strong> <strong>Built-in checker</strong> (the default; it also covers help pages, Health and the command line), <strong>Visual Studio's spell checker</strong> (open documents only) or <strong>No spell checking</strong>.</li>
+</ul>
+<p>To use another language, <strong>Add a language...</strong> in <strong>Dictionaries</strong> takes a Hunspell dictionary you have (its <code>.aff</code> file, with the <code>.dic</code> file beside it) and shows its licence first.</p>
+<p><strong>Shiny Doc ▸ Spelling ▸ Turn Spell Checking On or Off</strong> switches the checker for you, without changing the team's settings.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-ask.htm"><small>Previous</small><span>Ask a question about your docs</span></a>
+<a class="sd-next" rel="next" href="howto-build-site.htm"><small>Next</small><span>Build a help site</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

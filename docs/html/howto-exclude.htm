@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exclude members or files - ShinyDoc</title>
+<meta name="Help.Id" content="howto-exclude">
+<meta name="description" content="One line in an element's comment says who its page is for. Put the caret on the element and choose the command in the light bulb (Ctrl+.) or under Shiny Doc ▸ Comments. It adds the line at the end of the comment and keeps the rest.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-exclude.htm" aria-current="page">Exclude members or files</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Exclude members or files</h1>
+<div class="sd-summary sd-text">One line in an element's comment says who its page is for. Put the caret on the element and choose the command in the light bulb (<strong>Ctrl+.</strong>) or under <strong>Shiny Doc ▸ Comments</strong>. It adds the line at the end of the comment and keeps the rest.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#leave-code-out-of-the-help">Leave code out of the help</a></li>
+<li><a href="#mark-developer-docs">Mark developer docs</a></li>
+<li><a href="#keep-files-out-of-batch-runs">Keep files out of batch runs</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Exclude from Documentation</strong> and <strong>Mark as Developer Docs</strong> are under right-click ▸ <strong>ShinyDoc ▸ Comments</strong>.</p>
+</blockquote>
+<h2 id="leave-code-out-of-the-help">Leave code out of the help</h2>
+<p><strong>Exclude from Documentation</strong> adds <code>&lt;exclude/&gt;</code>:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;Empties the cache between two tests.&lt;/summary&gt;</span>
+<span class="sd-c">/// &lt;exclude/&gt;</span>
+<span class="sd-k">public void</span> ResetForTests()</code></pre>
+</figure>
+<p>The help site leaves the element out, and Health and the editor's hints ignore it. In Health and on the Docs hub's <strong>Comment</strong> tab, <strong>Leave out of the site</strong> does the same. To bring the element back, delete the line.</p>
+<h2 id="mark-developer-docs">Mark developer docs</h2>
+<p><strong>Mark as Developer Docs</strong> adds <code>&lt;developer/&gt;</code>, for pages that only the people who work on the code need:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;summary&gt;Writes the cache to disk.&lt;/summary&gt;</span>
+<span class="sd-c">/// &lt;developer/&gt;</span>
+<span class="sd-k">public class</span> <span class="sd-t">CacheWriter</span></code></pre>
+</figure>
+<ul>
+<li>The help site leaves it out, unless its box, <code>&lt;developer/&gt;</code>, is ticked in <strong>Build Help Site ▸ What to include</strong>, under <strong>Code with these tags</strong>.</li>
+<li>On a class it counts for everything in it.</li>
+<li>You document it like any other code: ShinyDoc's commands, the AI and Health treat it as usual and keep the line.</li>
+<li>GhostDoc's <code>&lt;tags&gt;Developer&lt;/tags&gt;</code> counts the same. <code>&lt;tags&gt;API;Developer&lt;/tags&gt;</code> stays on the site: it is for everybody. So does <code>&lt;developer/&gt;</code> beside <code>&lt;tags&gt;API&lt;/tags&gt;</code>; the command tells you when it finds that.</li>
+</ul>
+<p>Obsolete code needs no line: the box <code>[Obsolete]</code>, next to <code>&lt;developer/&gt;</code>, decides about it. More about these boxes: <a href="howto-choose-published.htm">Choose what is and isn't published</a>.</p>
+<h2 id="keep-files-out-of-batch-runs">Keep files out of batch runs</h2>
+<p>Here you list files ShinyDoc leaves alone. For example, add <code>Legacy/</code>, and no run writes comments into your old code. Open the list with <strong>Edit</strong> beside <strong>Files to skip</strong> in <strong>Solution Settings ▸ Comments</strong>.</p>
+<div class="sd-table"><table>
+<thead><tr><th>Pattern</th><th>Matches</th></tr></thead>
+<tbody>
+<tr><td><code>*.Designer.cs</code></td><td>That file name in every folder</td></tr>
+<tr><td><code>Legacy/</code></td><td>Every file in any folder named Legacy</td></tr>
+<tr><td><code>src/Old</code></td><td>That folder of the solution and everything below it</td></tr>
+<tr><td><code>C:\Shared\Imported.cs</code></td><td>That one file</td></tr>
+</tbody></table></div>
+<p>Three ticks beside each pattern say who skips the files: <strong>Documenting</strong>, <strong>Spelling</strong> and <strong>Health</strong>. <strong>Matches</strong> counts the files it finds now.</p>
+<p>Generated code is left out by itself. To keep a file away from AI, use <strong>Never send</strong> instead (<a href="howto-never-send.htm">Keep code away from AI</a>).</p>
+<p>To leave out whole projects or single types without touching the code, see <a href="howto-choose-published.htm">Choose what is and isn't published</a>, too.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-review-proposals.htm"><small>Previous</small><span>Review and accept AI proposals</span></a>
+<a class="sd-next" rel="next" href="howto-external-file.htm"><small>Next</small><span>Move comments to an external file</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

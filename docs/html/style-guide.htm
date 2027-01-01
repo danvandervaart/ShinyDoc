@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style guide assistant - ShinyDoc</title>
+<meta name="Help.Id" content="style-guide">
+<meta name="description" content="Tell ShinyDoc in plain words how your documentation should read, and it turns that into a style guide: readable rules that every AI action follows (and that Health checks against). You see the rules, and their effect on your own code, before anything changes.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">Reference: the screens</span>
+<ul>
+<li><a class="sd-entry" href="style-guide.htm" aria-current="page">Style guide assistant</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>Reference: the screens</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Style guide assistant</h1>
+<div class="sd-summary sd-text">Tell ShinyDoc in plain words how your documentation should read, and it turns that into a <strong>style guide</strong>: readable rules that every AI action follows (and that Health checks against). You see the rules, and their effect on your own code, before anything changes.</div>
+</header>
+<div class="sd-body sd-text">
+<p><strong>For example:</strong> write <em>say "sign in", not "log in"</em>. The proposal has the rule <em>use "sign in", avoid "log in"</em>. Accept it, and AI writes "sign in" in every new comment.</p>
+<p>Open it from <strong>Solution Settings ▸ </strong><a href="solution-settings.htm#comments"><strong>Comments</strong></a>: choose <strong>Edit the style guide</strong> beside <strong>Tone, person and tense</strong>. You never have to: for everyday use, a few words in the box <strong>How your docs should read</strong> are enough.</p>
+<figure class="sd-image"><img src="../media/dialog-style-guide.png" width="899" height="665" alt="The style guide assistant, the proposal"><figcaption>The proposal, section by section, with a diff against the current version</figcaption></figure>
+<h2 id="the-steps">The steps</h2>
+<ol>
+<li><strong>Describe:</strong> write how your docs should read, for example <em>"Like the .NET API docs: short summaries, third person, say 'sign in', document exceptions for public members, an example for every public method"</em>. Or click <strong>Derive from my existing comments</strong>: ShinyDoc measures your existing comments (no model needed for that) and AI turns the figures into rules.</li>
+<li><strong>Proposal:</strong> the style guide as sections (language and tone, terminology, tags, templates), each with a diff against the current version and its own <strong>Accept</strong> and <strong>Reject</strong>. <strong>Accept all</strong> and <strong>Reject all</strong> decide every section at once; sections you leave undecided are accepted. Notes under the list tell you what follows, for example how many comments use a word you now avoid. <strong>Show as file</strong> opens the style guide file (<code>.shinydoc\style.json</code>).</li>
+<li><strong>Preview:</strong> three to five real elements of your solution, before and after the new style guide.</li>
+<li><strong>Done:</strong> the style guide is saved as a new version; earlier versions stay in History.</li>
+</ol>
+<p><strong>Refine</strong> with another sentence at any point, or <strong>Discard</strong> to leave everything as it was.</p>
+<p>Tags can only be added. The summary, type parameters, parameters, return value and exceptions are always written, whatever the style guide says.</p>
+<p>The footer says what is sent: your description and statistics about your comments, no code.</p>
+<h2 id="describe-a-rule">Describe a rule</h2>
+<p>A rule says how comments of a certain kind of element should read, for example <em>"Boolean properties start with 'Gets or sets a value indicating whether'"</em>. <strong>Describe a rule...</strong> on the <a href="solution-settings.htm#templates">Templates</a> page opens the same kind of panel for one rule:</p>
+<figure class="sd-image"><img src="../media/dialog-add-rule.png" width="659" height="613" alt="Adding a rule"><figcaption>A rule from a description: what it applies to, the text it writes, and the elements it matches</figcaption></figure>
+<ol>
+<li><strong>Describe:</strong> write the rule, or start from one of the examples.</li>
+<li><strong>Proposal:</strong> what the rule applies to and where it goes in its template, the template text it writes (as a diff against what the template writes today), how many elements of your solution it matches, and a few of them with their comment before and after. Refine it with a sentence ("only public properties").</li>
+<li><strong>Add the rule</strong> puts it onto the <strong>Templates</strong> page, where it waits for <strong>Save</strong>. New comments use it from then on; existing comments are not changed, and Health lists those that differ.</li>
+</ol>
+<p>The rule goes before the template's other rules, which stay as they are. Describing a rule needs AI; with AI off, the dialog says so.</p>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="settings.htm"><small>Previous</small><span>Settings</span></a>
+<a class="sd-next" rel="next" href="teach-template.htm"><small>Next</small><span>Teach a template</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

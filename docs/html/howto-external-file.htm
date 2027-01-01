@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move comments to an external file - ShinyDoc</title>
+<meta name="Help.Id" content="howto-external-file">
+<meta name="description" content="Long comments can crowd the code. ShinyDoc can move an element's comment into an XML file beside the project and leave one &lt;include&gt; line in the code. The C# and Visual Basic compilers read the comment from the file, so IntelliSense and the help site still show it. You can move it back at any time.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-external-file.htm" aria-current="page">Move comments to an external file</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Move comments to an external file</h1>
+<div class="sd-summary sd-text">Long comments can crowd the code. ShinyDoc can move an element's comment into an XML file beside the project and leave one <code>&lt;include&gt;</code> line in the code. The C# and Visual Basic compilers read the comment from the file, so IntelliSense and the help site still show it. You can move it back at any time.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#move-one-comment">Move one comment</a></li>
+<li><a href="#move-all-the-comments-of-a-file">Move all the comments of a file</a></li>
+<li><a href="#bring-comments-back">Bring comments back</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> the commands are under right-click ▸ <strong>ShinyDoc ▸ Comments</strong>.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/n1-editor-external.png" width="1100" height="648" alt="Moving a comment to the external file"><figcaption>The comment goes to the project's external file; the code keeps one include line</figcaption></figure>
+<h2 id="move-one-comment">Move one comment</h2>
+<ol>
+<li>Put the caret on the documented element.</li>
+<li>Choose <strong>Move Comment to External File</strong> in the light bulb (<strong>Ctrl+.</strong>) or under <strong>Shiny Doc ▸ Comments</strong>.</li>
+</ol>
+<p>The comment's content goes into <code>&lt;project name&gt;.xml</code> in the project's folder (for the project <code>Pelican.Shipping.Rates</code>, <code>Pelican.Shipping.Rates.xml</code>), under the element's documentation ID. The file is created when it does not exist. The code keeps a line like this:</p>
+<figure class="sd-code" data-lang="C#">
+<figcaption>C#</figcaption>
+<pre><code><span class="sd-c">/// &lt;include file="Pelican.Shipping.Rates.xml" path="doc/members/member[@name='M:Pelican.Shipping.Rates.RateCalculator.Surcharge(Pelican.Shipping.ServiceLevel)']/*"/&gt;</span></code></pre>
+</figure>
+<h2 id="move-all-the-comments-of-a-file">Move all the comments of a file</h2>
+<p><strong>Shiny Doc ▸ Comments ▸ Move File Comments to External File</strong> moves the comments of every namespace, type and member of the open file (within the members setting of <a href="howto-document.htm#which-members-are-included">Document a type or file</a>).</p>
+<h2 id="bring-comments-back">Bring comments back</h2>
+<ul>
+<li><strong>Shiny Doc ▸ Comments ▸ Merge Comment from External File</strong> puts the element's comment back into the code, exactly as it was, in place of the <code>&lt;include&gt;</code> line. The entry stays in the external file.</li>
+<li><strong>Merge File Comments from External File</strong> does it for the whole file.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Each command is one undo step.</li>
+<li>Document This on an element whose comment is in the external file updates the entry in the file and leaves the code line as it is.</li>
+<li>To write every new comment to the external file from the start, turn on <strong>Settings ▸ Writing ▸ Write new comments to an external file</strong>.</li>
+<li>Commit the external file with your code.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-exclude.htm"><small>Previous</small><span>Exclude members or files</span></a>
+<a class="sd-next" rel="next" href="howto-style-guide.htm"><small>Next</small><span>Set your team's style guide</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

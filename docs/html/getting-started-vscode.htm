@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started in VS Code - ShinyDoc</title>
+<meta name="Help.Id" content="getting-started-vscode">
+<meta name="description" content="From installing ShinyDoc to your first documented member, in Visual Studio Code on Windows, Linux or macOS. You need a C# or Visual Basic solution and the .NET SDK; an AI engine is optional.">
+<meta name="generator" content="ShinyDoc 0.1.26">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><a class="sd-entry" href="getting-started-vscode.htm" aria-current="page">Getting started in VS Code</a></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Getting started in VS Code</h1>
+<div class="sd-summary sd-text">From installing ShinyDoc to your first documented member, in Visual Studio Code on Windows, Linux or macOS. You need a C# or Visual Basic solution and the .NET SDK; an AI engine is optional.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#find-your-way-around">Find your way around</a></li>
+<li><a href="#turn-on-ai-or-dont">Turn on AI, or don't</a></li>
+<li><a href="#your-first-comment">Your first comment</a></li>
+<li><a href="#the-windows">The windows</a></li>
+<li><a href="#next">Next</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p>Working in Visual Studio 2026? Board by the other ramp: <a href="getting-started.htm">Getting started</a>.</p>
+</blockquote>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li><strong>VS Code 1.106 or later</strong>, on Windows, Linux or macOS, x64 or Arm64. Linux and macOS are new: our own tests ran on Windows only so far, so <a href="https://github.com/danvandervaart/ShinyDoc/issues">tell us</a> when something is off there.</li>
+<li><strong>The .NET SDK</strong>, as for any C# work. ShinyDoc itself runs on .NET 10 or later. When your computer has none, Microsoft's .NET Install Tool, which is installed with ShinyDoc, gets it.</li>
+<li><strong>For AI, one of:</strong> Claude Code, or a GitHub Copilot subscription. You can add either later.</li>
+</ul>
+<h2 id="install">Install</h2>
+<ol>
+<li>Download <code>shinydoc-vscode.vsix</code> from the <a href="https://github.com/danvandervaart/ShinyDoc/releases/latest">latest release</a>.</li>
+<li>In VS Code, open <strong>Extensions</strong>, choose <strong>...</strong> at the top of that view, then <strong>Install from VSIX...</strong>, and pick the file.</li>
+<li>Open the folder of your solution. When VS Code asks whether you trust it, say yes if you do: ShinyDoc works in trusted folders only, because a project can run programs while it loads.</li>
+</ol>
+<p>A folder with several solutions? ShinyDoc asks once which one to use. <strong>Choose Solution...</strong> in its list changes that.</p>
+<h2 id="find-your-way-around">Find your way around</h2>
+<figure class="sd-image"><img src="../media/vscode-left-bar.png" width="1180" height="902" alt="ShinyDoc's list in the left bar of VS Code"><figcaption>The icon in the left bar: everything ShinyDoc can do</figcaption></figure>
+<ul>
+<li><strong>The ShinyDoc icon in the left bar</strong> lists everything ShinyDoc can do. Its first line says whether AI is on.</li>
+<li><strong>Right-click in the code ▸ ShinyDoc</strong> has the commands for the type or member at the caret.</li>
+<li><strong>The status bar</strong> at the bottom says the same as that first line. Click it to set up AI, or to hear what is missing.</li>
+<li><strong>Ctrl+Shift+Alt+D</strong> (on a Mac <strong>Cmd+Shift+Alt+D</strong>) opens ShinyDoc's own <a href="palette.htm">command palette</a>.</li>
+<li><strong>F1</strong>, then <em>ShinyDoc</em>, finds every command in VS Code's palette.</li>
+</ul>
+<h2 id="turn-on-ai-or-dont">Turn on AI, or don't</h2>
+<p>Click <strong>ShinyDoc</strong> in the status bar. One small screen asks which AI writes your comments, Claude or GitHub Copilot, and how it should phrase them (<a href="welcome.htm">more</a>). Without AI, your templates write the comments, and everything except the AI commands works.</p>
+<figure class="sd-image"><img src="../media/vscode-set-up-ai.png" width="1180" height="902" alt="Set up AI in VS Code"><figcaption>Which AI, and how it should phrase your docs</figcaption></figure>
+<h2 id="your-first-comment">Your first comment</h2>
+<ol>
+<li>Open a C# or Visual Basic file and go to the line above a method that has no comment.</li>
+<li>Type <code>///</code> (or <code>'''</code> in Visual Basic).</li>
+<li>ShinyDoc writes the comment: AI in a few seconds when it is on, your templates at once when it is off.</li>
+</ol>
+<p>One Undo takes it back. Microsoft's C# extension writes an empty comment at the same place; ShinyDoc fills it.</p>
+<h2 id="the-windows">The windows</h2>
+<p>Docs Hub, Batch Run, Build Help Site, Solution Settings and Settings open as tabs. They are the same windows as in Visual Studio, so every page of this guide counts for both.</p>
+<figure class="sd-image"><img src="../media/vscode-docs-hub.png" width="1180" height="902" alt="The Docs Hub in VS Code"><figcaption>The Docs Hub beside your code: the comment as your readers see it</figcaption></figure>
+<blockquote>
+<p><strong>Tip:</strong> Press <strong>Save</strong> before you close all of VS Code. Closing one ShinyDoc tab asks whether to save; VS Code gives an extension no chance to ask when the whole window closes.</p>
+</blockquote>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="tutorial-first-comments.htm">Your first comments</a>: a short tutorial, with and without AI.</li>
+<li><a href="editors.htm">Visual Studio and VS Code side by side</a>: where each command is, and what differs.</li>
+<li><a href="troubleshooting.htm#vs-code">Troubleshooting in VS Code</a>.</li>
+</ul>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="getting-started.htm"><small>Previous</small><span>Getting started</span></a>
+<a class="sd-next" rel="next" href="tutorials.htm"><small>Next</small><span>Tutorials</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>
