@@ -55,7 +55,7 @@ body:
     attributes:
       label: Which AI is on?
       options:
-        - None
+        - AI is off
         - Claude
         - GitHub Copilot
   - type: dropdown
