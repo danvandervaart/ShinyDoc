@@ -7,7 +7,7 @@ Visual Basic solution and the .NET SDK; an AI engine is optional.
 
 ## What you need
 
-- **VS Code 1.106 or later**, on Windows, Linux or macOS, x64 or Arm64. Linux and macOS are new: our own tests ran on Windows only
+- **VS Code 1.106 or later**, on Windows, Linux or macOS, x64 or Arm64. Linux and macOS are new: our own tests ran on Windows, and only the site builder on Linux
   so far, so [tell us](https://github.com/danvandervaart/ShinyDoc/issues) when something is off there.
 - **The .NET SDK**, as for any C# work. ShinyDoc itself runs on .NET 10 or later. When your computer has none, Microsoft's .NET
   Install Tool, which is installed with ShinyDoc, gets it.

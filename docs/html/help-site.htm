@@ -6,7 +6,7 @@
 <title>Help site - ShinyDoc</title>
 <meta name="Help.Id" content="help-site">
 <meta name="description" content="The Build Help Site window is where you build your help website: what is in it, your own pages, the build and publishing. The site is made of your XML comments and your pages. Its title, logo and colours, and what builds it, are in Solution Settings.">
-<meta name="generator" content="ShinyDoc 0.1.27">
+<meta name="generator" content="ShinyDoc 1.0.10">
 <link rel="icon" href="../icons/favicon.ico">
 <link rel="stylesheet" href="../css/shinydoc.css">
 <link rel="stylesheet" href="../css/site.css">
@@ -194,6 +194,9 @@
 <li><strong>Publish</strong> copies the last built site to the folder in <strong>Publish to</strong>, below. <strong>Cancel</strong> stops between files; what was copied stays. The card then says how many files went where, or why it stopped. After you change <strong>Publish to</strong>, save first. Other unsaved changes are not in the published site; build to put them in.</li>
 </ul>
 <figure class="sd-image"><img src="../media/helpsite-overview-published.png" width="1100" height="724" alt="Published"><figcaption>Publish copies the last built site to the publish location</figcaption></figure>
+<ul>
+<li><strong>Build server</strong> lets GitHub or Azure build the site after every push. <strong>Set up a build server</strong> first shows which files go into your repository; <strong>Add these files</strong> writes them, and you commit and push them. Later the card says who builds the site, and offers <strong>Update it</strong> when the ShinyDoc in your repository is older than yours (<a href="howto-build-server.htm">step by step</a>).</li>
+</ul>
 <p>Below the cards are the choices for the build. Point at one to read more about it.</p>
 <ul>
 <li><strong>Output folder:</strong> where the built site goes. Only a successful build changes it. Give each site a folder of its own: the build stops before it would replace another site or a file of yours.</li>
@@ -219,7 +222,7 @@
 <li>The end of the log lists the settings of the build and how much code each tag left out.</li>
 </ul>
 <h2 id="build-from-the-command-line">Build from the command line</h2>
-<p>On a build server, <code>shinydoc.exe</code> builds the same site without Visual Studio's window, also on Linux and macOS (<a href="howto-command-line.htm">what it needs, and more</a>):</p>
+<p><code>shinydoc.exe</code> builds the same site without Visual Studio's window, also on Linux and macOS (<a href="howto-command-line.htm">what it needs, and more</a>). For GitHub and Azure, <a href="howto-build-server.htm">a button</a> sets it up.</p>
 <div class="sd-table"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>

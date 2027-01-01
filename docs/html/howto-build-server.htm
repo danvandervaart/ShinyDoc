@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let GitHub or Azure build your site - ShinyDoc</title>
+<meta name="Help.Id" content="howto-build-server">
+<meta name="description" content="A build server builds your help site after every push, so the site always matches your code and nobody has to press Build. One button adds what it needs to your repository.">
+<meta name="generator" content="ShinyDoc 1.0.10">
+<link rel="icon" href="../icons/favicon.ico">
+<link rel="stylesheet" href="../css/shinydoc.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/custom.css">
+<script src="../scripts/shinydoc.js"></script>
+<script src="../scripts/custom.js" defer></script>
+</head>
+<body>
+<a class="sd-skip" href="#content">Skip to content</a>
+<header class="sd-header">
+<div class="sd-brand" data-logo="left" data-align="left">
+<a class="sd-logo" href="../index.html" tabindex="-1" aria-hidden="true"><img src="../icons/mark-shinydoc-64.png" alt="" height="36"></a>
+<a class="sd-title" href="../index.html">ShinyDoc</a>
+</div>
+<form class="sd-search" role="search" action="../search.html"><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+<a class="sd-website" href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+</header>
+<div class="sd-page">
+<nav class="sd-menu" id="menu" aria-label="Contents">
+<ul>
+<li><a class="sd-entry" href="index.htm">ShinyDoc user guide</a>
+<ul>
+<li><span class="sd-entry sd-branch">How-to articles</span>
+<ul>
+<li><a class="sd-entry" href="howto-build-server.htm" aria-current="page">Let GitHub or Azure build your site</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<main class="sd-main" id="content" tabindex="-1">
+<nav class="sd-crumbs" aria-label="You are here">
+<ol>
+<li><a href="index.htm">ShinyDoc user guide</a></li>
+<li><span>How-to articles</span></li>
+</ol>
+</nav>
+<header class="sd-head">
+<h1>Let GitHub or Azure build your site</h1>
+<div class="sd-summary sd-text">A build server builds your help site after every push, so the site always matches your code and nobody has to press <strong>Build</strong>. One button adds what it needs to your repository.</div>
+</header>
+<details class="sd-onpage">
+<summary>On this page</summary>
+<ul>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#steps">Steps</a><ul><li><a href="#azure-make-the-pipeline-once">Azure: make the pipeline, once</a></li></ul></li>
+<li><a href="#find-the-site">Find the site</a></li>
+<li><a href="#put-the-site-on-the-web">Put the site on the web</a></li>
+<li><a href="#what-is-added">What is added</a></li>
+<li><a href="#after-an-update-of-shinydoc">After an update of ShinyDoc</a></li>
+<li><a href="#linux-or-windows">Linux or Windows?</a></li>
+<li><a href="#if-it-does-not-work">If it does not work</a></li>
+</ul>
+</details>
+<div class="sd-body sd-text">
+<blockquote>
+<p><strong>In VS Code:</strong> <strong>Build Help Site</strong> is behind the <strong>ShinyDoc icon in the left bar</strong>. The button and the steps are the same.</p>
+</blockquote>
+<figure class="sd-image"><img src="../media/helpsite-build-server.png" width="1100" height="724" alt="The card Build server"><figcaption>What goes into your repository shows before anything is added</figcaption></figure>
+<p><strong>For example:</strong> you add a method, write its comment and push. A few minutes later GitHub has a new site with the page of that method, and has checked every link in it.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>A solution in a <strong>Git repository</strong> that you push to <strong>GitHub</strong> or <strong>Azure DevOps</strong>.</li>
+<li>A help site that <a href="howto-build-site.htm">builds on your own computer</a>. Press <strong>Build</strong> once first: what goes wrong here goes wrong there too.</li>
+</ul>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Choose <strong>Extensions ▸ Shiny Doc ▸ Build Help Site</strong> and open the <strong>Build</strong> tab.</li>
+<li>In the card <strong>Build server</strong>, choose <strong>Set up a build server</strong>.</li>
+<li>Under <strong>Where is your code?</strong>, the right box is ticked already when your repository has an address on GitHub or Azure. Otherwise tick <strong>GitHub Actions</strong> or <strong>Azure Pipelines</strong>.</li>
+<li>Look at the list under <strong>This goes into your repository</strong>, and choose <strong>Add these files</strong>. Nothing is added before that.</li>
+<li>Commit the new files together with the folder <code>.shinydoc</code>, and push. ShinyDoc never commits or pushes for you.</li>
+</ol>
+<figure class="sd-image"><img src="../media/helpsite-build-server-added.png" width="1100" height="724" alt="The files are added"><figcaption>The card says what to do next</figcaption></figure>
+<p>On GitHub that is all: the push starts the first build. Azure needs one more step, once.</p>
+<h3 id="azure-make-the-pipeline-once">Azure: make the pipeline, once</h3>
+<ol>
+<li>In Azure DevOps, open <strong>Pipelines</strong> and choose <strong>New pipeline</strong> (<strong>Create Pipeline</strong> when it is your first).</li>
+<li>Choose where your code is, and your repository.</li>
+<li>Choose <strong>Existing Azure Pipelines YAML file</strong>, and the file <code>/azure-pipelines-help-site.yml</code>.</li>
+<li>Choose <strong>Run</strong>. From now on every push starts it.</li>
+</ol>
+<h2 id="find-the-site">Find the site</h2>
+<p>The build server keeps each site with the build that made it.</p>
+<ul>
+<li><strong>GitHub:</strong> open <strong>Actions</strong>, then the newest run of <strong>Help site</strong> (with your site's name behind it, if it has another). At the bottom, under <strong>Artifacts</strong>, is <strong>help-site</strong>.</li>
+<li><strong>Azure:</strong> open <strong>Pipelines</strong>, then the newest run. Under <strong>Related</strong>, the published artifact holds <strong>help-site</strong>.</li>
+</ul>
+<p>Download it, unpack it and open <code>index.html</code>. To start a build without a push, choose <strong>Run workflow</strong> on GitHub or <strong>Run pipeline</strong> in Azure.</p>
+<p>A red build means that the site could not be built or that a link in it is broken. Open the step <strong>Build the help site</strong> to read which.</p>
+<h2 id="put-the-site-on-the-web">Put the site on the web</h2>
+<p>The button does not publish anything: where your readers find the site is your choice. To publish it after every build, add a step to the end of the file. The file is yours, and ShinyDoc does not change it again.</p>
+<p><strong>To GitHub Pages</strong>, in <code>.github/workflows/help-site.yml</code>:</p>
+<ol>
+<li>On GitHub, open <strong>Settings ▸ Pages</strong>, and choose <strong>GitHub Actions</strong> as the <strong>Source</strong>. A Pages site can be read by everybody, also when the repository is private, unless your GitHub plan can limit that.</li>
+<li>Put these lines at the end of the file, with the spaces they have here.</li>
+</ol>
+<figure class="sd-code" data-lang="YAML">
+<figcaption>YAML</figcaption>
+<pre><code>      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+  publish:
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v5</code></pre>
+</figure>
+<p><strong>To a folder that the build server can reach</strong>, such as on a build server of your own: copy the site there. In the GitHub file, add this line under the two that start with <code>dotnet</code>; in the Azure file, write <code>$(Agent.TempDirectory)</code> in place of <code>$RUNNER_TEMP</code>:</p>
+<figure class="sd-code" data-lang="Bash">
+<figcaption>Bash</figcaption>
+<pre><code>cp <span class="sd-a">-r</span> <span class="sd-s">"$RUNNER_TEMP/site/."</span> <span class="sd-s">'/srv/docs/pelican'</span></code></pre>
+</figure>
+<h2 id="what-is-added">What is added</h2>
+<div class="sd-table"><table>
+<thead><tr><th>In your repository</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>tools/shinydoc/</code></td><td>ShinyDoc's <a href="howto-command-line.htm">command line</a>, about 18 MB. The build server needs no ShinyDoc of its own, only the .NET SDK, which the file below gets.</td></tr>
+<tr><td><code>.github/workflows/help-site.yml</code></td><td>What GitHub Actions does: build the site, check its links, keep it.</td></tr>
+<tr><td><code>azure-pipelines-help-site.yml</code></td><td>The same for Azure Pipelines.</td></tr>
+<tr><td><code>.shinydoc/sites/</code></td><td>The settings of your site, when they were not saved yet.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Your own files are never overwritten.</strong> If there is a <code>help-site.yml</code> of yours, ShinyDoc's file is called <code>help-site-2.yml</code>.</li>
+<li><strong>Several help sites:</strong> choose the site at the top of the window and set it up the same way. Each gets a file of its own, and they share <code>tools/shinydoc/</code>.</li>
+<li><strong>The branch</strong> is the main branch of your repository. Another one? Change it in the file, behind <code>branches</code> or <code>include</code>.</li>
+</ul>
+<h2 id="after-an-update-of-shinydoc">After an update of ShinyDoc</h2>
+<p>The card says so when the ShinyDoc in your repository is older than yours. Choose <strong>Update it</strong>, then commit and push the folder <code>tools/shinydoc</code>. Your build server then builds the same site as you do.</p>
+<p>Is the one in the repository newer, because a teammate updated it? Then the card asks you to update ShinyDoc on your computer.</p>
+<h2 id="linux-or-windows">Linux or Windows?</h2>
+<p>The build server uses <strong>Linux</strong> when it can, because that starts sooner and costs less. It uses <strong>Windows</strong> when your site needs it, and the file says why:</p>
+<ul>
+<li>the site is built with <strong>Sandcastle</strong>, which runs on Windows only;</li>
+<li>the site has <strong>commands of its own</strong> before or after the build, written for Windows;</li>
+<li>a project is of the <strong>old style</strong>, such as ASP.NET Web Forms, which only Visual Studio's MSBuild builds.</li>
+</ul>
+<p>Did you change one of these later? Delete the <code>.yml</code> file and set it up again.</p>
+<blockquote>
+<p><strong>Good to know:</strong> we tried it on GitHub, where the sites built on Linux were the same as those built on Windows. Does a build of yours fail on Linux only? Write <code>windows-latest</code> in place of <code>ubuntu-latest</code> in the file, commit and push.</p>
+</blockquote>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<div class="sd-table"><table>
+<thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><em>This solution is not in a Git repository yet</em></td><td>Create the repository and push it to GitHub or Azure. Then choose <strong>Set up a build server</strong> again.</td></tr>
+<tr><td>Nothing happens after a push</td><td>Were the new files in that push? Did you push to the branch in the file? In Azure, is <a href="#azure-make-the-pipeline-once">the pipeline made</a>?</td></tr>
+<tr><td><em>... tools/shinydoc/shinydoc.dll does not exist</em></td><td>The folder <code>tools/shinydoc</code> is not in the repository. Commit all of it, the <code>.dll</code> files too.</td></tr>
+<tr><td><em>Site profile ... not found</em></td><td>Commit the folder <code>.shinydoc</code> and push.</td></tr>
+<tr><td>A package cannot be found</td><td>Your projects use a package source that asks for a password. Give the build server that password, as for your other builds.</td></tr>
+<tr><td><em>broken links</em></td><td>The log names each page and link. They are also under <strong>Problems on the site</strong> in the <strong>Build</strong> tab.</td></tr>
+</tbody></table></div>
+</div>
+<nav class="sd-pages" aria-label="Previous and next page">
+<a class="sd-previous" rel="prev" href="howto-choose-published.htm"><small>Previous</small><span>Choose what is and isn't published</span></a>
+<a class="sd-next" rel="next" href="howto-command-line.htm"><small>Next</small><span>Use ShinyDoc from the command line</span></a>
+</nav>
+</main>
+<footer class="sd-footer">
+<div class="sd-footer-text">Keep flyin'. ShinyDoc is independent of Anthropic, GitHub, Microsoft and the makers of GhostDoc, Sandcastle and DocFX. Firefly is a trademark of its owners, and this theme a fan's tribute.</div>
+<span>Copyright (c) 2026 Dan Vandervaart</span>
+<a href="https://github.com/danvandervaart/ShinyDoc">github.com</a>
+<span>Built with ShinyDoc</span>
+</footer>
+</div>
+</body>
+</html>

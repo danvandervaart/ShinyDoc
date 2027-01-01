@@ -236,6 +236,10 @@ a build, **Publish** copies the site there.
 
 ![Published](images/helpsite-overview-published.png "Publish copies the last built site to the publish location")
 
+- **Build server** lets GitHub or Azure build the site after every push. **Set up a build server** first shows which files go into your
+  repository; **Add these files** writes them, and you commit and push them. Later the card says who builds the site, and offers
+  **Update it** when the ShinyDoc in your repository is older than yours ([step by step](howto-build-server.md)).
+
 Below the cards are the choices for the build. Point at one to read more about it.
 
 - **Output folder:** where the built site goes. Only a successful build changes it. Give each site a folder of its own: the build
@@ -276,8 +280,8 @@ While a build runs, its lines appear here as they come. After that, the log of t
 
 ## Build from the command line
 
-On a build server, `shinydoc.exe` builds the same site without Visual Studio's window, also on Linux and macOS
-([what it needs, and more](howto-command-line.md)):
+`shinydoc.exe` builds the same site without Visual Studio's window, also on Linux and macOS
+([what it needs, and more](howto-command-line.md)). For GitHub and Azure, [a button](howto-build-server.md) sets it up.
 
 | Command | What it does |
 |---|---|

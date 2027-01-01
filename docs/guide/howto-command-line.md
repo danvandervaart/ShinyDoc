@@ -28,8 +28,10 @@ $shinydoc = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\VisualStudio" -Recurse -F
 ```
 
 A newer ShinyDoc replaces that folder, so look the path up again after an update, or copy the `Cli` folder somewhere
-of your own. For a build server without ShinyDoc, copy it there. Always copy the whole folder: `shinydoc.exe` needs the files
-beside it.
+of your own. Always copy the whole folder: `shinydoc.exe` needs the files beside it. For a build server you need not look for it:
+[one button](howto-build-server.md) puts it into your repository.
+
+The program has the version of the extension it came with. **Properties ▸ Details** of `shinydoc.exe` shows it.
 
 On a computer with an Arm64 processor, start `shinydoc.dll` in the same folder instead, for example
 `dotnet <folder>\shinydoc.dll list-sites`. ShinyDoc for VS Code has the same files in its folder `server`.
@@ -91,62 +93,19 @@ Paths in a site's file may have `/` or `\`, whatever system reads them.
 
 ## Build a site on GitHub or Azure
 
-Copy the `Cli` folder of the extension into your repository, here to `tools/shinydoc`. Then a build server needs nothing but the .NET SDK. Both
-examples build the site on Linux, check its links and keep it with the build. They stop at the first command that fails.
+You don't have to copy or write anything yourself. In **Build Help Site**, on the **Build** tab, choose **Set up a build server**: it puts the
+command line into your repository and writes the file for GitHub Actions or Azure Pipelines. [Let GitHub or Azure build your
+site](howto-build-server.md) shows each step.
 
-GitHub Actions, for example in `.github/workflows/help-site.yml`:
+**For another build server**, such as GitLab, Jenkins or TeamCity, choose the button too: the folder `tools/shinydoc` it adds is the same
+for all. Leave its `.yml` file out, and let your build server run these two lines, with your own solution and site:
 
-```yaml
-name: Help site
-on:
-  push:
-    branches: [main]
-
-permissions:
-  contents: read
-
-jobs:
-  site:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.x
-      - name: Build the help site
-        run: |
-          shinydoc="dotnet tools/shinydoc/shinydoc.dll"
-          $shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API" --output "$RUNNER_TEMP/site"
-          $shinydoc check-site --solution Pelican.Shipping.sln --site "$RUNNER_TEMP/site"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: help-site
-          path: ${{ runner.temp }}/site
+```sh
+dotnet tools/shinydoc/shinydoc.dll build-site --solution Pelican.Shipping.sln --profile "Public API" --output site
+dotnet tools/shinydoc/shinydoc.dll check-site --solution Pelican.Shipping.sln --site site
 ```
 
-Azure Pipelines, for example in `azure-pipelines.yml`:
-
-```yaml
-trigger:
-  - main
-
-pool:
-  vmImage: ubuntu-latest
-
-steps:
-  - task: UseDotNet@2
-    inputs:
-      version: 10.0.x
-  - script: |
-      set -e
-      shinydoc="dotnet tools/shinydoc/shinydoc.dll"
-      $shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API" --output "$(Agent.TempDirectory)/site"
-      $shinydoc check-site --solution Pelican.Shipping.sln --site "$(Agent.TempDirectory)/site"
-    displayName: Build the help site
-  - publish: $(Agent.TempDirectory)/site
-    artifact: help-site
-```
-
-To put the site where your readers find it, add `publish-site --to <folder>`, or a step of your web host after these.
+The site is then in the folder `site`. Keep it with the build, or copy it to your web server. `publish-site` copies a site from the profile's own
+output folder, so leave `--output` out when you use it.
 
 Run `shinydoc` without arguments to see every option.

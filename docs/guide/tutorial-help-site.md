@@ -80,13 +80,8 @@ The site is a folder of plain files, so anything that can serve files can serve 
 3. Commit and push.
 4. On GitHub, open **Settings ▸ Pages**, choose **Deploy from a branch**, your branch and the folder `/docs`, and save.
 
-**From a build server:** one command builds the same site on Windows, Linux or macOS:
-
-```
-shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API"
-```
-
-[The command line](howto-command-line.md) says where to find the program and what it needs.
+**From a build server:** on **Build**, choose **Set up a build server**, then **Add these files**. Commit and push them, and GitHub or Azure builds
+the site after every push ([step by step](howto-build-server.md)).
 
 ## Next
 

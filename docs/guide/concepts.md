@@ -146,7 +146,7 @@ also shows internal types. Add the second one in Solution Settings, with **Add a
 this solution**. With more than one site, a **Help site** list at the top of the Help site window switches between them.
 
 Profiles are saved in `.shinydoc\sites\` beside the solution, so your team builds the same sites, and the command line
-(`shinydoc.exe`) builds them on a build server. The title, version, header and footer text, builder, page style, logo, fonts and colours are in
+(`shinydoc.exe`) builds them [on a build server](howto-build-server.md). The title, version, header and footer text, builder, page style, logo, fonts and colours are in
 [Solution Settings](solution-settings.md). The rest has its own tab in the Help site window:
 
 - **What to include:** the projects, and which of their namespaces, types and members are published;

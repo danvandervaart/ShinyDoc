@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to publish (for example v1.0.0)"
+        description: "Release tag to publish (for example v1.0.10)"
         required: true
 
 permissions:
@@ -48,7 +48,7 @@ jobs:
           version="$(jq -r .version package.json)"
           [ "$id" = "Keep-Flying.shinydoc" ] || { echo "Unexpected extension $id"; exit 1; }
           [ "v$version" = "$TAG" ] || { echo "Package version $version doesn't match the tag $TAG"; exit 1; }
-          [ "${version%%.*}" -ge 1 ] || { echo "Version $version is an internal preview; the first Marketplace release is 1.0.0"; exit 1; }
+          [ "${version%%.*}" -ge 1 ] || { echo "Version $version is an internal preview; the first Marketplace release is 1.0.10"; exit 1; }
           echo "Publishing $id $version" | tee -a "$GITHUB_STEP_SUMMARY"
           rm package.json
 

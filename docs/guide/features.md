@@ -127,11 +127,14 @@ The **Build Help Site** window turns your XML comments and the pages you write y
 - **The website:** every page has a menu of the whole site with the current page marked, breadcrumbs, search, and a title
   that links to the home page. Guide pages have **Previous** and **Next**. The search of ShinyDoc's and DocFX's pages shows types and
   guide pages first, finds `Type.Member`, forgives typing errors and understands questions.
+- **A build server:** **Set up a build server** adds what GitHub or Azure needs to your repository. They then build the site after
+  every push and check its links ([how](howto-build-server.md)).
 - **The command line:** `shinydoc.exe` builds, checks and publishes sites on a build server, where the .NET SDK is
   [mostly all it needs](howto-command-line.md#what-it-needs).
 
 How-tos: [Build a help site](howto-build-site.md) · [Publish it](howto-publish-site.md) ·
 [Choose what is and isn't published](howto-choose-published.md) ·
+[Let GitHub or Azure build it](howto-build-server.md) ·
 [Use ShinyDoc from the command line](howto-command-line.md). Reference: [Help site](help-site.md),
 [Solution Settings](solution-settings.md).
 

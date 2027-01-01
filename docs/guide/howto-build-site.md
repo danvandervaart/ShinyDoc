@@ -66,6 +66,6 @@ compiled. A new page is hidden until you tick **Published**.
 ## Next
 
 - [Publish the site](howto-publish-site.md) to a folder, a file share or IIS.
-- Build on a build server with [the command line](howto-command-line.md).
+- [Let GitHub or Azure build it](howto-build-server.md) after every push, or use [the command line](howto-command-line.md).
 - Several sites for one solution (a public reference and an internal handbook): choose **Add another help site to this
   solution** in **Solution Settings**, on the first page ([more](help-site.md#more-than-one-site)).

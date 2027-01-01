@@ -24,9 +24,14 @@ The site works opened from disk and from any web server.
 
 **Publish** shows once **Publish to** is filled in, and works once that is saved.
 
+## From a build server
+
+[Let GitHub or Azure build your site](howto-build-server.md) sets up a build after every push, and shows how to
+[put that site on the web](howto-build-server.md#put-the-site-on-the-web).
+
 ## From the command line
 
-On a build server, publish after the build:
+In a script of your own, publish after the build:
 
 ```
 shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API"

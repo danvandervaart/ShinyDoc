@@ -6,7 +6,7 @@
 <title>Publish your help site - ShinyDoc</title>
 <meta name="Help.Id" content="howto-publish-site">
 <meta name="description" content="Publish copies the last built site to where your readers find it: a folder, a file share or a local IIS folder. The site works opened from disk and from any web server.">
-<meta name="generator" content="ShinyDoc 0.1.27">
+<meta name="generator" content="ShinyDoc 1.0.10">
 <link rel="icon" href="../icons/favicon.ico">
 <link rel="stylesheet" href="../css/shinydoc.css">
 <link rel="stylesheet" href="../css/site.css">
@@ -52,6 +52,7 @@
 <ul>
 <li><a href="#set-the-publish-location-once">Set the publish location (once)</a></li>
 <li><a href="#publish">Publish</a></li>
+<li><a href="#from-a-build-server">From a build server</a></li>
 <li><a href="#from-the-command-line">From the command line</a></li>
 <li><a href="#good-to-know">Good to know</a></li>
 </ul>
@@ -75,8 +76,10 @@
 <li>The card says how many files went where, or why it stopped.</li>
 </ol>
 <p><strong>Publish</strong> shows once <strong>Publish to</strong> is filled in, and works once that is saved.</p>
+<h2 id="from-a-build-server">From a build server</h2>
+<p><a href="howto-build-server.htm">Let GitHub or Azure build your site</a> sets up a build after every push, and shows how to <a href="howto-build-server.htm#put-the-site-on-the-web">put that site on the web</a>.</p>
 <h2 id="from-the-command-line">From the command line</h2>
-<p>On a build server, publish after the build:</p>
+<p>In a script of your own, publish after the build:</p>
 <figure class="sd-code">
 <pre><code>shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API"
 shinydoc publish-site --solution Pelican.Shipping.sln --profile "Public API"</code></pre>

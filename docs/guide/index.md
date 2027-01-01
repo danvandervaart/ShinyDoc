@@ -60,6 +60,7 @@ Step-by-step answers to "how do I ...?".
 - [Build a help site](howto-build-site.md)
 - [Publish it](howto-publish-site.md)
 - [Choose what is and isn't published](howto-choose-published.md)
+- [Let GitHub or Azure build it](howto-build-server.md)
 - [Use ShinyDoc from the command line](howto-command-line.md)
 
 **Teams, settings and privacy**

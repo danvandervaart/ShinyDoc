@@ -1,7 +1,25 @@
 # Changelog
 
 All notable changes to ShinyDoc. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-versions are `major.minor.build`: 0.x for the previews, 1.0.0 for the first release in the Marketplace.
+versions are `major.minor.build`: 0.x for the previews, 1.0.10 for the first release in the Marketplace.
+
+## [1.0.10] - 2027-01-01
+
+The first release. What the previews before it brought is below.
+
+### Added
+
+- **Build Help Site ▸ Build has a button Set up a build server.** It puts ShinyDoc's command line into your repository and writes the file for GitHub Actions or Azure Pipelines, which then build the site after every push and check its links. You see what is added first, no file of yours is overwritten, and you commit and push yourself. The card says so when the ShinyDoc in the repository is older than yours, and **Update it** replaces it.
+- **A guide for it:** *Let GitHub or Azure build your site*.
+
+### Changed
+
+- **The command line has the version of the extension it comes with.** It said 0.1.0.
+- **The preview marks are gone.**
+
+### Fixed
+
+- **The guide to the command line said to use `publish-site` after a build with `--output`.** That does not find the site; the guide now says what does.
 
 ## [0.1.27] - 2026-12-31
 
@@ -578,3 +596,5 @@ versions are `major.minor.build`: 0.x for the previews, 1.0.0 for the first rele
 - Help websites in the modern style fade briefly from page to page when you follow a link, instead of jumping (served
   or opened from disk; off when Windows is set to show fewer animations). Long names in their table of contents stay on
   one line.
+
+[1.0.10]: https://github.com/danvandervaart/ShinyDoc/releases/tag/v1.0.10

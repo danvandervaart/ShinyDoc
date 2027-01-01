@@ -3,7 +3,7 @@
 ShinyDoc collects nothing about you, has no accounts and sends nothing on its own. Its AI features are opt-in and run
 through your own Claude Code or GitHub Copilot.
 
-> ShinyDoc is in development. This statement describes how it is built to behave; it is reviewed with every release.
+> This statement is reviewed with every release.
 
 ## No telemetry
 
@@ -103,6 +103,14 @@ The proposals that wait in Review are kept until you decide, so that closing the
 comment text, an example's code, the names and files they are for, and what the summary under a proposal shows, in the folder
 `review` of the solution's folder under `%LOCALAPPDATA%\ShinyDoc\solutions\`. They are never sent or put beside the
 solution. When every proposal of a queue is accepted or rejected, or you remove the queue with ×, its file is deleted.
+
+VS Code can close without asking. What you changed in Settings, Solution Settings or Build Help Site and did not save is therefore kept in
+`unsaved.json` in the same folder of the solution under `%LOCALAPPDATA%\ShinyDoc\solutions\`, never beside the solution and never sent. It
+is deleted when you save or discard the changes.
+
+**Set up a build server**, in Build Help Site, writes ShinyDoc's command line, a file for GitHub Actions or Azure Pipelines and, when it has none yet,
+the settings file of your site into your repository, after it has shown you the list. They hold the names of your solution, site and branch, and nothing
+about you. ShinyDoc sends nothing to GitHub or Azure: you commit and push yourself.
 
 Comment fingerprints are kept in `.vs\ShinyDoc\fingerprints\` beside the solution (those an earlier beta kept in
 `.vs\DocKit\` are moved there): element names and hashes of their

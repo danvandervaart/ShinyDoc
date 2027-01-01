@@ -61,7 +61,7 @@ you already have: **GhostDoc**, **Sandcastle** and **DocFX**.
 | **Three builders, eight page styles** | ShinyDoc's own fast one, Sandcastle or DocFX. Take colours and logo from your website with one button. |
 | **Word, Markdown and compiled help** | A Word document with every page, Markdown files, and with Sandcastle also `.chm`. |
 | **Your team's way** | Templates, style guide, dictionary and help sites live in one folder beside the solution. Commit it, and everybody has them, in both editors. |
-| **A site that updates itself** | You don't have to press Build. ShinyDoc comes with a small program, `shinydoc`, that GitHub Actions or Azure can run after every commit, so the site always matches the code. [How to set it up](docs/guide/howto-command-line.md#build-a-site-on-github-or-azure). Tested on Windows; Linux and macOS are new. |
+| **A site that updates itself** | One button, **Set up a build server**, and GitHub or Azure builds the site after every push, so it always matches the code. [How it works](docs/guide/howto-build-server.md). Tried on GitHub, on Linux. |
 | **Themes** | Browncoat, Alliance and Classic, or blend in with the editor's own colours. |
 | **No telemetry** | ShinyDoc collects nothing, and every AI answer says what was sent for it. |
 
@@ -107,7 +107,7 @@ The details: [Works with GhostDoc, Sandcastle and DocFX](docs/guide/compatibilit
 
 **For AI (optional), one of:** Claude Code with your own account, or a GitHub Copilot subscription.
 
-Linux and macOS are new. Our own tests ran on Windows only so far, so reports from there are extra welcome.
+Linux and macOS are new. Our own tests run on Windows, and the site builder is tried on Linux, so reports from there are extra welcome.
 
 ## Install and first run
 
@@ -137,6 +137,7 @@ Each release names the SHA-256 of both files.
 | [How-to articles](docs/guide/index.md#how-to-articles) | One task each: style guide, templates, spelling, publishing, sharing with your team. |
 | [What ShinyDoc does](docs/guide/features.md) · [Concepts](docs/guide/concepts.md) | Every feature in plain words, and the ideas behind them. |
 | [The screens](docs/guide/index.md#reference-the-screens) | Every window, part by part. |
+| [A site that updates itself](docs/guide/howto-build-server.md) | Let GitHub or Azure build it after every push. |
 | [The command line](docs/guide/howto-command-line.md) | Building and publishing on a build server. |
 | [Troubleshooting and FAQ](docs/guide/troubleshooting.md) | What each message means and what to do about it. |
 | [Changelog](CHANGELOG.md) | What's new in each release. |

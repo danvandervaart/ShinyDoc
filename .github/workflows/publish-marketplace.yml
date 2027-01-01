@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to publish (for example v1.0.0)"
+        description: "Release tag to publish (for example v1.0.10)"
         required: true
 
 permissions:
@@ -69,7 +69,7 @@ jobs:
           # Never change: a different Id is a different extension that installs won't update to.
           if ($identity.Id -ne "ShinyDoc.6b37872b-a2e9-41b2-a8d7-f84bd308e81b") { throw "Unexpected VSIX Id $($identity.Id)" }
           if ("v$($identity.Version)" -ne $env:TAG) { throw "VSIX version $($identity.Version) doesn't match the tag $env:TAG" }
-          if (([version]$identity.Version).Major -lt 1) { throw "Version $($identity.Version) is an internal preview; the first Marketplace release is 1.0.0" }
+          if (([version]$identity.Version).Major -lt 1) { throw "Version $($identity.Version) is an internal preview; the first Marketplace release is 1.0.10" }
           $listing = Get-Content "tools\marketplace\publishManifest.json" -Raw | ConvertFrom-Json
           if ($listing.identity.internalName -cne "ShinyDocVS") { throw "Unexpected internal name $($listing.identity.internalName)" }
           if ($listing.publisher -notmatch '^[A-Za-z0-9-]+$') { throw "The publisher in publishManifest.json is not filled in" }

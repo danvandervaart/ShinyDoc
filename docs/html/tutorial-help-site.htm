@@ -6,7 +6,7 @@
 <title>3. Build and publish a help site - ShinyDoc</title>
 <meta name="Help.Id" content="tutorial-help-site">
 <meta name="description" content="Can't stop the signal. You turn your comments into a website, give it your logo and colours, add a page of your own and put it where your readers are.">
-<meta name="generator" content="ShinyDoc 0.1.27">
+<meta name="generator" content="ShinyDoc 1.0.10">
 <link rel="icon" href="../icons/favicon.ico">
 <link rel="stylesheet" href="../css/shinydoc.css">
 <link rel="stylesheet" href="../css/site.css">
@@ -115,11 +115,7 @@ var rate = new RateCalculator().CalculateRate(2.5m, isExpress: true);
 <li>Commit and push.</li>
 <li>On GitHub, open <strong>Settings ▸ Pages</strong>, choose <strong>Deploy from a branch</strong>, your branch and the folder <code>/docs</code>, and save.</li>
 </ol>
-<p><strong>From a build server:</strong> one command builds the same site on Windows, Linux or macOS:</p>
-<figure class="sd-code">
-<pre><code>shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API"</code></pre>
-</figure>
-<p><a href="howto-command-line.htm">The command line</a> says where to find the program and what it needs.</p>
+<p><strong>From a build server:</strong> on <strong>Build</strong>, choose <strong>Set up a build server</strong>, then <strong>Add these files</strong>. Commit and push them, and GitHub or Azure builds the site after every push (<a href="howto-build-server.htm">step by step</a>).</p>
 <h2 id="next">Next</h2>
 <ul>
 <li>Commit <code>.shinydoc\sites\</code>, and your team can build the site too.</li>

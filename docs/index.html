@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShinyDoc</title>
 <meta name="description" content="Write, keep and publish the documentation of your C# and Visual Basic code, in Visual Studio 2026 and in VS Code. ShinyDoc works with GhostDoc, Sandcastle and DocFX.">
-<meta name="generator" content="ShinyDoc 0.1.27">
+<meta name="generator" content="ShinyDoc 1.0.10">
 <link rel="icon" href="icons/favicon.ico">
 <link rel="stylesheet" href="css/shinydoc.css">
 <link rel="stylesheet" href="css/site.css">
@@ -59,6 +59,7 @@
 <div><dt><a href="html/howto-build-site.htm">Build a help site</a></dt><dd>Turn your XML comments and the pages you write yourself into a help website. ShinyDoc builds it by itself, on .NET 10 or later, which every .NET workload of Visual Studio 2026 installs. For compiled help or another look, choose <a href="html/solution-settings.htm#site-builder">another builder</a>.</dd></div>
 <div><dt><a href="html/howto-publish-site.htm">Publish your help site</a></dt><dd><strong>Publish</strong> copies the last built site to where your readers find it: a folder, a file share or a local IIS folder. The site works opened from disk and from any web server.</dd></div>
 <div><dt><a href="html/howto-choose-published.htm">Choose what is and isn't published</a></dt><dd>On the Help site's <strong>What to include</strong> tab you choose which parts of your code appear in the site, without changing the code.</dd></div>
+<div><dt><a href="html/howto-build-server.htm">Let GitHub or Azure build your site</a></dt><dd>A build server builds your help site after every push, so the site always matches your code and nobody has to press <strong>Build</strong>. One button adds what it needs to your repository.</dd></div>
 <div><dt><a href="html/howto-command-line.htm">Use ShinyDoc from the command line</a></dt><dd><code>shinydoc.exe</code> builds, checks and publishes your help sites outside Visual Studio, for example on a build server. It uses the same site profiles as the Help site editor (<code>.shinydoc\sites\</code>), so a site you set up in Visual Studio builds the same way from a script. It needs no Visual Studio window, and it runs on Windows, <a href="#on-linux-and-macos">Linux and macOS</a>.</dd></div>
 <div><dt><a href="html/howto-share-settings.htm">Share settings with your team</a></dt><dd>Everything your team should agree on (the templates, the style guide, word lists, the team dictionary, the privacy rules, the help site) can live in one folder beside the solution, <strong><code>.shinydoc\</code></strong>, committed with your code. Everyone who opens the solution gets it, and a team can lock privacy settings so nobody loosens them.</dd></div>
 <div><dt><a href="html/howto-import-ghostdoc.htm">Import your GhostDoc settings</a></dt><dd>When a solution has GhostDoc files (<code>&lt;solution&gt;.GhostDoc.xml</code> or its dictionary), the <a href="html/help-site.htm">Help site</a> asks once whether to convert them, the first time you open it. It does not ask when the solution has a ShinyDoc help site already, or when nothing in the files would convert.</dd></div>

@@ -6,7 +6,7 @@
 <title>Use ShinyDoc from the command line - ShinyDoc</title>
 <meta name="Help.Id" content="howto-command-line">
 <meta name="description" content="shinydoc.exe builds, checks and publishes your help sites outside Visual Studio, for example on a build server. It uses the same site profiles as the Help site editor (.shinydoc\sites\), so a site you set up in Visual Studio builds the same way from a script. It needs no Visual Studio window, and it runs on Windows, Linux and macOS.">
-<meta name="generator" content="ShinyDoc 0.1.27">
+<meta name="generator" content="ShinyDoc 1.0.10">
 <link rel="icon" href="../icons/favicon.ico">
 <link rel="stylesheet" href="../css/shinydoc.css">
 <link rel="stylesheet" href="../css/site.css">
@@ -74,7 +74,8 @@
 <figcaption>PowerShell</figcaption>
 <pre><code><span class="sd-a">$shinydoc</span> = Get-ChildItem <span class="sd-s">"$env:LOCALAPPDATA\Microsoft\VisualStudio"</span> <span class="sd-a">-Recurse</span> <span class="sd-a">-Filter</span> shinydoc.exe | Select-Object <span class="sd-a">-First</span> <span class="sd-n">1</span> <span class="sd-a">-ExpandProperty</span> FullName</code></pre>
 </figure>
-<p>A newer ShinyDoc replaces that folder, so look the path up again after an update, or copy the <code>Cli</code> folder somewhere of your own. For a build server without ShinyDoc, copy it there. Always copy the whole folder: <code>shinydoc.exe</code> needs the files beside it.</p>
+<p>A newer ShinyDoc replaces that folder, so look the path up again after an update, or copy the <code>Cli</code> folder somewhere of your own. Always copy the whole folder: <code>shinydoc.exe</code> needs the files beside it. For a build server you need not look for it: <a href="howto-build-server.htm">one button</a> puts it into your repository.</p>
+<p>The program has the version of the extension it came with. <strong>Properties ▸ Details</strong> of <code>shinydoc.exe</code> shows it.</p>
 <p>On a computer with an Arm64 processor, start <code>shinydoc.dll</code> in the same folder instead, for example <code>dotnet &lt;folder&gt;\shinydoc.dll list-sites</code>. ShinyDoc for VS Code has the same files in its folder <code>server</code>.</p>
 <h2 id="build-and-publish-a-site">Build and publish a site</h2>
 <figure class="sd-code">
@@ -119,63 +120,18 @@ shinydoc publish-site --solution Pelican.Shipping.sln --profile "Public API"</co
 </ul>
 <p>Paths in a site's file may have <code>/</code> or <code>\</code>, whatever system reads them.</p>
 <h2 id="build-a-site-on-github-or-azure">Build a site on GitHub or Azure</h2>
-<p>Copy the <code>Cli</code> folder of the extension into your repository, here to <code>tools/shinydoc</code>. Then a build server needs nothing but the .NET SDK. Both examples build the site on Linux, check its links and keep it with the build. They stop at the first command that fails.</p>
-<p>GitHub Actions, for example in <code>.github/workflows/help-site.yml</code>:</p>
-<figure class="sd-code" data-lang="YAML">
-<figcaption>YAML</figcaption>
-<pre><code>name: Help site
-on:
-  push:
-    branches: [main]
-
-permissions:
-  contents: read
-
-jobs:
-  site:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.x
-      - name: Build the help site
-        run: |
-          shinydoc="dotnet tools/shinydoc/shinydoc.dll"
-          $shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API" --output "$RUNNER_TEMP/site"
-          $shinydoc check-site --solution Pelican.Shipping.sln --site "$RUNNER_TEMP/site"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: help-site
-          path: ${{ runner.temp }}/site</code></pre>
+<p>You don't have to copy or write anything yourself. In <strong>Build Help Site</strong>, on the <strong>Build</strong> tab, choose <strong>Set up a build server</strong>: it puts the command line into your repository and writes the file for GitHub Actions or Azure Pipelines. <a href="howto-build-server.htm">Let GitHub or Azure build your site</a> shows each step.</p>
+<p><strong>For another build server</strong>, such as GitLab, Jenkins or TeamCity, choose the button too: the folder <code>tools/shinydoc</code> it adds is the same for all. Leave its <code>.yml</code> file out, and let your build server run these two lines, with your own solution and site:</p>
+<figure class="sd-code" data-lang="Bash">
+<figcaption>Bash</figcaption>
+<pre><code>dotnet tools/shinydoc/shinydoc.dll build-site <span class="sd-a">--solution</span> Pelican.Shipping.sln <span class="sd-a">--profile</span> <span class="sd-s">"Public API"</span> <span class="sd-a">--output</span> site
+dotnet tools/shinydoc/shinydoc.dll check-site <span class="sd-a">--solution</span> Pelican.Shipping.sln <span class="sd-a">--site</span> site</code></pre>
 </figure>
-<p>Azure Pipelines, for example in <code>azure-pipelines.yml</code>:</p>
-<figure class="sd-code" data-lang="YAML">
-<figcaption>YAML</figcaption>
-<pre><code>trigger:
-  - main
-
-pool:
-  vmImage: ubuntu-latest
-
-steps:
-  - task: UseDotNet@2
-    inputs:
-      version: 10.0.x
-  - script: |
-      set -e
-      shinydoc="dotnet tools/shinydoc/shinydoc.dll"
-      $shinydoc build-site --solution Pelican.Shipping.sln --profile "Public API" --output "$(Agent.TempDirectory)/site"
-      $shinydoc check-site --solution Pelican.Shipping.sln --site "$(Agent.TempDirectory)/site"
-    displayName: Build the help site
-  - publish: $(Agent.TempDirectory)/site
-    artifact: help-site</code></pre>
-</figure>
-<p>To put the site where your readers find it, add <code>publish-site --to &lt;folder&gt;</code>, or a step of your web host after these.</p>
+<p>The site is then in the folder <code>site</code>. Keep it with the build, or copy it to your web server. <code>publish-site</code> copies a site from the profile's own output folder, so leave <code>--output</code> out when you use it.</p>
 <p>Run <code>shinydoc</code> without arguments to see every option.</p>
 </div>
 <nav class="sd-pages" aria-label="Previous and next page">
-<a class="sd-previous" rel="prev" href="howto-choose-published.htm"><small>Previous</small><span>Choose what is and isn't published</span></a>
+<a class="sd-previous" rel="prev" href="howto-build-server.htm"><small>Previous</small><span>Let GitHub or Azure build your site</span></a>
 <a class="sd-next" rel="next" href="howto-share-settings.htm"><small>Next</small><span>Share settings with your team</span></a>
 </nav>
 </main>

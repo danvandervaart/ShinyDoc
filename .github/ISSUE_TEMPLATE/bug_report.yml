@@ -41,7 +41,7 @@ body:
     attributes:
       label: ShinyDoc version
       description: "Settings ▸ About, or the editor's list of installed extensions."
-      placeholder: "1.0.0"
+      placeholder: "1.0.10"
     validations:
       required: true
   - type: input

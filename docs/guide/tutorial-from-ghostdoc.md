@@ -56,7 +56,8 @@ Open **Docs Hub ▸ Health** and choose **Scan**. Comments that no longer match 
 ## 6. Switch over
 
 1. Set **Output folder** back to the old one, if your readers should find the new site at the old address.
-2. Tell your build server: `shinydoc build-site` replaces the old step ([the command line](howto-command-line.md)).
+2. Tell your build server: `shinydoc build-site` replaces the old step. For GitHub and Azure, [a button](howto-build-server.md) sets
+   it up; for others, see [the command line](howto-command-line.md).
 3. Commit the `.shinydoc` folder.
 
 Keep GhostDoc's files as long as somebody on the team still uses them.
